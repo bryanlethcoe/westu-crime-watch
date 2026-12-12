@@ -49,30 +49,101 @@
     padding: 16px; margin: 14px 0;
   }
   .panel h2 { margin: 0 0 10px; font-size: 15px; color: var(--muted); font-weight: 600; }
+  .panel h2 .hint { font-weight: 400; }
   .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .controls input[type="search"] {
     flex: 1 1 260px; padding: 9px 12px; border: 1px solid var(--line);
-    border-radius: 6px; font-size: 15px;
+    border-radius: 6px; font-size: 15px; min-width: 0;
   }
   .controls select {
     padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px;
-    background: #fff; font-size: 14px;
+    background: #fff; font-size: 14px; min-height: 40px;
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .chip {
-    border: 1px solid var(--line); background: #fff; border-radius: 999px;
-    padding: 4px 12px; font-size: 13px; cursor: pointer; user-select: none;
-    color: var(--muted);
+  #year, #sortdir { flex: 0 1 auto; }
+  .controls input:focus-visible,
+  .controls select:focus-visible,
+  .catmenu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .catmenu { position: relative; flex: 1 1 220px; max-width: 340px; min-width: 0; }
+  .catmenu-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 14px;
+    text-align: left; cursor: pointer;
   }
-  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .chip .ct { opacity: .65; font-size: 11px; margin-left: 4px; }
+  .catmenu-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .catmenu-caret {
+    width: 0; height: 0; flex: 0 0 auto;
+    border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-top: 5px solid var(--muted);
+  }
+  .catmenu-panel {
+    position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0;
+    display: flex; flex-direction: column; max-height: min(320px, 60vh);
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(26, 35, 51, .12);
+  }
+  .catmenu-panel[hidden] { display: none; }
+  .catmenu-bar {
+    display: flex; justify-content: space-between; gap: 8px; flex: 0 0 auto;
+    padding: 8px 10px; border-bottom: 1px solid var(--line);
+  }
+  .catmenu-bar button {
+    background: none; border: 0; color: var(--accent); font: inherit; font-size: 13px;
+    padding: 4px 2px; cursor: pointer; text-decoration: underline;
+  }
+  .catmenu-bar button[aria-pressed="true"] { font-weight: 700; text-decoration: none; color: var(--ink); }
+  .catmenu-bar button:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+  .catmenu-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .catmenu-list { overflow-y: auto; padding: 4px 0; }
+  .catopt {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 8px 10px; cursor: pointer; font-size: 14px; line-height: 1.3;
+  }
+  .catopt:hover { background: var(--accent-soft); }
+  .catopt input { width: 16px; height: 16px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--accent); }
+  .catopt input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .catopt-name { flex: 1 1 auto; min-width: 0; }
+  .catopt-n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .panel-filter { position: relative; z-index: 2; }
   button.linklike {
     background: none; border: none; color: var(--accent); cursor: pointer;
     font-size: 13px; padding: 4px 6px; text-decoration: underline;
   }
-  svg.chart { width: 100%; height: 180px; display: block; }
-  svg.chart .bar { fill: var(--accent); opacity: .8; }
-  svg.chart .bar:hover { opacity: 1; }
+  .charthead {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 8px 12px; margin-bottom: 4px;
+  }
+  .charthead h2 { margin: 0; }
+  .chart-note { margin: 0 0 8px; color: var(--muted); font-size: 12.5px; }
+  .periods {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 6px;
+    overflow: hidden; background: #fff; flex: 0 0 auto;
+  }
+  .periods button {
+    appearance: none; border: 0; border-right: 1px solid var(--line);
+    background: #fff; color: var(--ink); font: inherit; font-size: 13px;
+    line-height: 1.2; padding: 7px 12px; cursor: pointer;
+  }
+  .periods button:last-child { border-right: 0; }
+  .periods button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .periods button:hover:not([aria-pressed="true"]) { background: var(--accent-soft); }
+  .periods button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .periods button[aria-pressed="true"]:focus-visible { outline-color: #fff; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  svg.chart[hidden] { display: none; }
+  svg.chart .bar { fill: var(--accent); opacity: .85; }
+  svg.chart g:hover .bar { opacity: 1; }
+  svg.chart .hit { fill: transparent; }
+  svg.chart g:hover .hit { fill: rgba(31, 78, 121, .06); }
+  svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+  svg.chart .baseline { stroke: #c5ced6; stroke-width: 1; }
+  svg.chart .axis, svg.chart .ticklabel {
+    fill: var(--muted);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  svg.chart .axis { font-size: 11px; }
+  svg.chart .ticklabel { font-size: 12px; }
+  .chart-empty { color: var(--muted); text-align: center; padding: 36px 10px; margin: 0; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th {
     text-align: left; font-size: 12px; text-transform: uppercase;
@@ -107,9 +178,30 @@
   footer a { color: var(--accent); }
   .empty { color: var(--muted); padding: 30px 10px; text-align: center; }
   .catlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 18px; }
-  .catrow { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 3px 0; border-bottom: 1px dotted var(--line); cursor: pointer; }
-  .catrow:hover { color: var(--accent); }
-  .catrow .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  button.catrow {
+    display: flex; justify-content: space-between; gap: 10px; width: 100%;
+    font: inherit; font-size: 13.5px; text-align: left; color: inherit;
+    padding: 4px 8px; border: 0; border-bottom: 1px dotted var(--line);
+    border-radius: 4px; background: transparent; cursor: pointer;
+  }
+  button.catrow:hover { color: var(--accent); }
+  button.catrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button.catrow.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  button.catrow .n { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+  button.catrow.on .n { color: var(--accent); }
+  @media (max-width: 700px) {
+    header { padding: 22px 16px 18px; }
+    header h1 { font-size: 22px; }
+    .controls { flex-direction: column; align-items: stretch; }
+    .controls input[type="search"],
+    .controls select,
+    .catmenu { width: 100%; max-width: none; flex: 1 1 auto; }
+    .catmenu-panel { max-height: min(280px, 50vh); }
+    #reset { align-self: flex-start; }
+    .charthead { align-items: stretch; }
+    .periods { display: flex; width: 100%; }
+    .periods button { flex: 1 1 0; padding: 8px 4px; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -127,27 +219,49 @@
 <main class="wrap">
   <div class="stats" id="stats"></div>
 
-  <div class="panel">
+  <div class="panel panel-filter">
     <h2>Filter</h2>
     <div class="controls">
-      <input type="search" id="q" placeholder="Search offense, summary, case number&hellip;" autocomplete="off">
-      <select id="year"></select>
-      <select id="sortdir">
+      <input type="search" id="q" placeholder="Search offense, summary, case number&hellip;" autocomplete="off" aria-label="Search incidents">
+      <div class="catmenu" id="category">
+        <button type="button" class="catmenu-btn" id="category-btn" aria-haspopup="true" aria-expanded="false" aria-controls="category-panel" aria-label="Crime categories, All categories">
+          <span class="catmenu-label" id="category-label">All categories</span>
+          <span class="catmenu-caret" aria-hidden="true"></span>
+        </button>
+        <div class="catmenu-panel" id="category-panel" role="group" aria-label="Crime categories" hidden>
+          <div class="catmenu-bar">
+            <button type="button" id="category-all" aria-pressed="true">All categories</button>
+            <button type="button" id="category-clear" disabled>Clear</button>
+          </div>
+          <div class="catmenu-list" id="category-list"></div>
+        </div>
+      </div>
+      <select id="year" aria-label="Year"></select>
+      <select id="sortdir" aria-label="Sort">
         <option value="desc">Newest first</option>
         <option value="asc">Oldest first</option>
       </select>
-      <button class="linklike" id="reset">Reset filters</button>
+      <button class="linklike" id="reset" type="button">Reset filters</button>
     </div>
-    <div class="chips" id="cats"></div>
+  </div>
+
+  <div class="panel" id="trend-panel">
+    <div class="charthead">
+      <h2 id="trend-title">Incidents per week</h2>
+      <div class="periods" role="group" aria-label="Chart time period">
+        <button type="button" data-period="week" aria-pressed="true">Week</button>
+        <button type="button" data-period="month" aria-pressed="false">Month</button>
+        <button type="button" data-period="quarter" aria-pressed="false">Quarter</button>
+        <button type="button" data-period="year" aria-pressed="false">Year</button>
+      </div>
+    </div>
+    <p class="chart-note" id="trend-note">Each bar is one published weekly report. Counts follow the filters above.</p>
+    <svg class="chart" id="trend" role="img" aria-labelledby="trend-title"></svg>
+    <p class="chart-empty" id="trend-empty" hidden>No incidents match the current filters.</p>
   </div>
 
   <div class="panel">
-    <h2>Incidents per week</h2>
-    <svg class="chart" id="trend" preserveAspectRatio="none"></svg>
-  </div>
-
-  <div class="panel">
-    <h2>Incidents by category <span style="font-weight:400">(click to filter)</span></h2>
+    <h2>Incidents by category <span class="hint">(click to add or remove)</span></h2>
     <div class="catlist" id="catlist"></div>
   </div>
 
@@ -165,9 +279,9 @@
       </table>
     </div>
     <div class="pager">
-      <button id="prev">&larr; Prev</button>
+      <button id="prev" type="button">&larr; Prev</button>
       <span class="info" id="pageinfo"></span>
-      <button id="next">Next &rarr;</button>
+      <button id="next" type="button">Next &rarr;</button>
     </div>
   </div>
 </main>
@@ -207,8 +321,9 @@
       report: row[7]
     };
   }
+  var PERIODS = ["week", "month", "quarter", "year"];
   var PAGE = 100;
-  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, sortDate: true };
+  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, period: "week" };
   var incidents = D.incidents.map(fields);
   var years = {};
   incidents.forEach(function (r) {
@@ -220,33 +335,321 @@
   var qEl = document.getElementById("q");
   var yearEl = document.getElementById("year");
   var sortEl = document.getElementById("sortdir");
-  var catsEl = document.getElementById("cats");
+  var categoryEl = document.getElementById("category");
+  var categoryBtn = document.getElementById("category-btn");
+  var categoryPanel = document.getElementById("category-panel");
+  var categoryLabelEl = document.getElementById("category-label");
+  var categoryListEl = document.getElementById("category-list");
+  var categoryAllBtn = document.getElementById("category-all");
+  var categoryClearBtn = document.getElementById("category-clear");
   var catlistEl = document.getElementById("catlist");
   var rowsEl = document.getElementById("rows");
+  var periodsEl = document.querySelector(".periods");
+  var trendEl = document.getElementById("trend");
+  var trendEmptyEl = document.getElementById("trend-empty");
+  var resizeTimer = 0;
 
   yearEl.innerHTML = '<option value="">All years</option>' + yearList.map(function (y) {
     return '<option value="' + y + '">' + y + " (" + years[y] + ")</option>";
   }).join("");
 
-  function renderCatChips() {
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function nextMonth(ym) {
+    var y = +ym.slice(0, 4);
+    var m = +ym.slice(5, 7);
+    if (!(m >= 1 && m <= 12)) return "";
+    m += 1;
+    if (m > 12) { m = 1; y += 1; }
+    return y + "-" + pad2(m);
+  }
+
+  function nextQuarter(q) {
+    var y = +q.slice(0, 4);
+    var n = +q.slice(6);
+    if (!(n >= 1 && n <= 4)) return "";
+    n += 1;
+    if (n > 4) { n = 1; y += 1; }
+    return y + "-Q" + n;
+  }
+
+  function bucketOf(row, period) {
+    if (period === "week") return row.week || "";
+    var d = row.date || "";
+    if (d.length < 7) return "";
+    if (period === "month") return d.slice(0, 7);
+    if (period === "year") return d.slice(0, 4);
+    if (period === "quarter") {
+      var m = +d.slice(5, 7);
+      if (!(m >= 1 && m <= 12)) return "";
+      return d.slice(0, 4) + "-Q" + (Math.floor((m - 1) / 3) + 1);
+    }
+    return "";
+  }
+
+  function fillBuckets(counts, period) {
+    var keys = Object.keys(counts).sort();
+    if (!keys.length) return [];
+    if (period === "week") {
+      return keys.map(function (key) { return { key: key, n: counts[key] }; });
+    }
+    var out = [];
+    if (period === "year") {
+      var y0 = +keys[0];
+      var y1 = +keys[keys.length - 1];
+      var y;
+      if (!(y1 >= y0)) return [];
+      for (y = y0; y <= y1 && out.length < 500; y++) {
+        out.push({ key: String(y), n: counts[String(y)] || 0 });
+      }
+      return out;
+    }
+    var cur = keys[0];
+    var end = keys[keys.length - 1];
+    var guard = 0;
+    while (cur <= end && guard < 2400) {
+      out.push({ key: cur, n: counts[cur] || 0 });
+      var nxt = period === "quarter" ? nextQuarter(cur) : nextMonth(cur);
+      if (!nxt || nxt <= cur) break;
+      cur = nxt;
+      guard++;
+    }
+    return out;
+  }
+
+  function countBuckets(rows, period) {
+    var counts = {};
+    rows.forEach(function (row) {
+      var key = bucketOf(row, period);
+      if (!key) return;
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    return fillBuckets(counts, period);
+  }
+
+  function periodTitle(period) {
+    if (period === "month") return "Incidents per month";
+    if (period === "quarter") return "Incidents per quarter";
+    if (period === "year") return "Incidents per year";
+    return "Incidents per week";
+  }
+
+  function periodNote(period) {
+    var grain = "Each bar is one published weekly report.";
+    if (period === "month") grain = "Calendar months by incident date. Empty months stay on the axis.";
+    else if (period === "quarter") grain = "Calendar quarters by incident date. Empty quarters stay on the axis.";
+    else if (period === "year") grain = "Calendar years by incident date. Empty years stay on the axis.";
+    return grain + " Counts follow the filters above.";
+  }
+
+  function monthShort(index) {
+    return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][index];
+  }
+
+  function monthFull(index) {
+    return ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][index];
+  }
+
+  function fullDate(iso) {
+    var m = +iso.slice(5, 7);
+    var day = +iso.slice(8, 10);
+    return monthFull(m - 1) + " " + day + ", " + iso.slice(0, 4);
+  }
+
+  function fullMonth(ym) {
+    return monthFull((+ym.slice(5, 7)) - 1) + " " + ym.slice(0, 4);
+  }
+
+  function tickLabel(key, period, prevKey, few) {
+    if (period === "year") return key;
+    var year = key.slice(0, 4);
+    var showYear = !prevKey || prevKey.slice(0, 4) !== year;
+    if (period === "quarter") {
+      var q = "Q" + key.charAt(6);
+      return showYear ? q + " " + year : q;
+    }
+    var month = monthShort((+key.slice(5, 7)) - 1);
+    if (period === "week" && few) {
+      var day = String(+key.slice(8, 10));
+      return showYear ? month + " " + day + ", " + year : month + " " + day;
+    }
+    return showYear ? month + " " + year : month;
+  }
+
+  function tooltipText(key, period, n) {
+    var noun = n === 1 ? "incident" : "incidents";
+    var label = key;
+    if (period === "week") label = "Week of " + fullDate(key);
+    else if (period === "month") label = fullMonth(key);
+    else if (period === "quarter") label = "Q" + key.charAt(6) + " " + key.slice(0, 4);
+    return label + ": " + n + " " + noun;
+  }
+
+  function chooseTicks(count, plotW, minGap) {
+    if (count <= 0) return [];
+    if (count === 1) return [0];
+    var gap = minGap > 0 ? minGap : 72;
+    var approx = Math.max(2, Math.floor(plotW / gap));
+    var step = Math.max(1, Math.ceil((count - 1) / (approx - 1)));
+    var ticks = [];
+    var i;
+    for (i = 0; i < count; i += step) ticks.push(i);
+    var last = count - 1;
+    if (ticks[ticks.length - 1] !== last) {
+      var slot = plotW / count;
+      if ((last - ticks[ticks.length - 1]) * slot < gap * 0.65) ticks[ticks.length - 1] = last;
+      else ticks.push(last);
+    }
+    return ticks;
+  }
+
+  function categorySummary(selectedNames) {
+    if (!selectedNames.length) return "All categories";
+    if (selectedNames.length === 1) return selectedNames[0];
+    return selectedNames.length + " categories";
+  }
+
+  function incidentMatchesCategories(categoryIndexes, selected) {
+    if (!selected.length) return true;
+    var i, j;
+    for (i = 0; i < categoryIndexes.length; i++) {
+      for (j = 0; j < selected.length; j++) {
+        if (categoryIndexes[i] === selected[j]) return true;
+      }
+    }
+    return false;
+  }
+
+  function selectedIndexes() {
+    var list = [];
+    state.cats.forEach(function (i) { list.push(i); });
+    return list;
+  }
+
+  function renderCategorySelect() {
     var counts = {};
     incidents.forEach(function (r) {
       r.categories.forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; });
     });
-    catsEl.innerHTML = D.categories.map(function (name, i) {
-      var on = state.cats.has(i);
-      return '<span class="chip' + (on ? " on" : "") + '" data-i="' + i + '">' +
-        esc(name) + '<span class="ct">' + (counts[i] || 0) + "</span></span>";
+    var options = D.categories.map(function (name, i) {
+      return { name: name, i: i, n: counts[i] || 0 };
+    });
+    options.sort(function (a, b) {
+      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+    });
+    categoryListEl.innerHTML = options.map(function (o) {
+      return '<label class="catopt"><input type="checkbox" value="' + o.i + '"><span class="catopt-name">' +
+        esc(o.name) + '</span><span class="catopt-n">' + o.n.toLocaleString() + "</span></label>";
     }).join("");
   }
 
-  catsEl.addEventListener("click", function (e) {
-    var t = e.target.closest(".chip");
-    if (!t) return;
-    var i = +t.dataset.i;
-    if (state.cats.has(i)) state.cats.delete(i); else state.cats.add(i);
+  function syncCategoryMenu() {
+    var boxes = categoryListEl.querySelectorAll('input[type="checkbox"]');
+    var i;
+    for (i = 0; i < boxes.length; i++) boxes[i].checked = state.cats.has(+boxes[i].value);
+    var names = [];
+    state.cats.forEach(function (idx) { names.push(D.categories[idx]); });
+    names.sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+    var label = categorySummary(names);
+    categoryLabelEl.textContent = label;
+    categoryBtn.setAttribute("aria-label", "Crime categories, " + label);
+    categoryAllBtn.setAttribute("aria-pressed", state.cats.size ? "false" : "true");
+    categoryClearBtn.disabled = state.cats.size === 0;
+  }
+
+  function toggleCategory(index) {
+    var i = +index;
+    if (state.cats.has(i)) state.cats.delete(i);
+    else state.cats.add(i);
     state.page = 0;
-    renderCatChips(); render();
+    render();
+  }
+
+  function clearCategories() {
+    if (!state.cats.size) return;
+    state.cats.clear();
+    state.page = 0;
+    if (document.activeElement === categoryClearBtn) categoryAllBtn.focus();
+    render();
+  }
+
+  function setMenuOpen(open) {
+    if (open) categoryPanel.removeAttribute("hidden");
+    else categoryPanel.setAttribute("hidden", "");
+    categoryBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function focusMenuItem(which) {
+    var nodes = categoryPanel.querySelectorAll("button, input");
+    var items = [];
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      if (!nodes[i].disabled) items.push(nodes[i]);
+    }
+    if (!items.length) return;
+    items[which === "last" ? items.length - 1 : 0].focus();
+  }
+
+  function menuIsOpen() {
+    return !categoryPanel.hasAttribute("hidden");
+  }
+
+  categoryBtn.addEventListener("click", function () {
+    setMenuOpen(!menuIsOpen());
+  });
+  categoryBtn.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menuIsOpen()) {
+      e.preventDefault();
+      setMenuOpen(false);
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    if (!menuIsOpen()) setMenuOpen(true);
+    focusMenuItem(e.key === "ArrowUp" ? "last" : "first");
+  });
+  categoryPanel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setMenuOpen(false);
+      categoryBtn.focus();
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var nodes = categoryPanel.querySelectorAll("button, input");
+    var items = [];
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      if (!nodes[i].disabled) items.push(nodes[i]);
+    }
+    if (!items.length) return;
+    var idx = items.indexOf(document.activeElement);
+    if (idx === -1) idx = e.key === "ArrowDown" ? 0 : items.length - 1;
+    else idx = e.key === "ArrowDown" ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+    e.preventDefault();
+    items[idx].focus();
+  });
+  categoryListEl.addEventListener("change", function (e) {
+    var input = e.target;
+    if (!input || input.type !== "checkbox") return;
+    var i = +input.value;
+    if (input.checked) state.cats.add(i);
+    else state.cats.delete(i);
+    state.page = 0;
+    render();
+  });
+  categoryAllBtn.addEventListener("click", clearCategories);
+  categoryClearBtn.addEventListener("click", clearCategories);
+  document.addEventListener("mousedown", function (e) {
+    if (!menuIsOpen() || categoryEl.contains(e.target)) return;
+    setMenuOpen(false);
+  });
+  categoryEl.addEventListener("focusout", function (e) {
+    if (!menuIsOpen()) return;
+    if (e.relatedTarget && categoryEl.contains(e.relatedTarget)) return;
+    setMenuOpen(false);
   });
 
   qEl.addEventListener("input", function () { state.q = qEl.value.trim().toLowerCase(); state.page = 0; render(); });
@@ -255,7 +658,29 @@
   document.getElementById("reset").addEventListener("click", function () {
     state.q = ""; state.year = ""; state.cats.clear(); state.page = 0; state.dir = "desc";
     qEl.value = ""; yearEl.value = ""; sortEl.value = "desc";
-    renderCatChips(); render();
+    render();
+  });
+
+  function setPeriod(period) {
+    if (PERIODS.indexOf(period) === -1) return;
+    state.period = period;
+    renderTrend(filtered());
+  }
+
+  periodsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-period]");
+    if (!btn) return;
+    setPeriod(btn.getAttribute("data-period"));
+  });
+  periodsEl.addEventListener("keydown", function (e) {
+    var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir) return;
+    var idx = PERIODS.indexOf(state.period);
+    var next = PERIODS[(idx + dir + PERIODS.length) % PERIODS.length];
+    e.preventDefault();
+    setPeriod(next);
+    var btn = periodsEl.querySelector('[data-period="' + next + '"]');
+    if (btn) btn.focus();
   });
 
   document.querySelectorAll("th[data-sort]").forEach(function (th) {
@@ -265,10 +690,10 @@
   });
 
   function filtered() {
-    var q = state.q, yr = state.year, cats = state.cats;
+    var q = state.q, yr = state.year, selected = selectedIndexes();
     var out = incidents.filter(function (r) {
       if (yr && !(r.date && r.date.slice(0, 4) === yr)) return false;
-      if (cats.size && !r.categories.some(function (ci) { return cats.has(ci); })) return false;
+      if (!incidentMatchesCategories(r.categories, selected)) return false;
       if (q) {
         var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -286,6 +711,7 @@
   }
 
   function render() {
+    syncCategoryMenu();
     var rows = filtered();
     document.getElementById("count").textContent =
       "(" + rows.length.toLocaleString() + " of " + incidents.length.toLocaleString() + " incidents)";
@@ -309,22 +735,92 @@
     return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + label + "</div></div>";
   }
 
+  function chartPixelWidth() {
+    var host = document.getElementById("trend-panel");
+    var measured = trendEl.clientWidth;
+    if (!measured && host) measured = host.clientWidth - 32;
+    if (!measured) measured = 640;
+    return Math.max(240, Math.round(measured));
+  }
+
   function renderTrend(rows) {
-    var svg = document.getElementById("trend");
-    var byWeek = {};
-    rows.forEach(function (r) { if (r.week) byWeek[r.week] = (byWeek[r.week] || 0) + 1; });
-    var keys = Object.keys(byWeek).sort();
-    if (!keys.length) { svg.innerHTML = ""; return; }
-    var W = 1000, H = 180, pad = 4;
-    var max = Math.max.apply(null, keys.map(function (k) { return byWeek[k]; }));
-    var bw = Math.max(1.5, (W - pad * 2) / keys.length - 1);
-    var bars = keys.map(function (k, i) {
-      var h = Math.max(1, (byWeek[k] / max) * (H - 24));
-      var x = pad + i * ((W - pad * 2) / keys.length);
-      return '<rect class="bar" x="' + x.toFixed(1) + '" y="' + (H - h) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '"><title>' + k + ": " + byWeek[k] + "</title></rect>";
-    }).join("");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    svg.innerHTML = bars;
+    var period = PERIODS.indexOf(state.period) === -1 ? "week" : state.period;
+    var title = periodTitle(period);
+    document.getElementById("trend-title").textContent = title;
+    document.getElementById("trend-note").textContent = periodNote(period);
+    var buttons = periodsEl.querySelectorAll("button[data-period]");
+    var b;
+    for (b = 0; b < buttons.length; b++) {
+      buttons[b].setAttribute("aria-pressed", buttons[b].getAttribute("data-period") === period ? "true" : "false");
+    }
+    var buckets = countBuckets(rows, period);
+    if (!buckets.length) {
+      trendEl.innerHTML = "";
+      trendEl.removeAttribute("viewBox");
+      trendEl.setAttribute("hidden", "");
+      trendEl.setAttribute("aria-label", title + ". No incidents match the current filters.");
+      trendEmptyEl.hidden = false;
+      return;
+    }
+    trendEmptyEl.hidden = true;
+    trendEl.removeAttribute("hidden");
+    var W = chartPixelWidth();
+    var max = 0;
+    var i;
+    for (i = 0; i < buckets.length; i++) if (buckets[i].n > max) max = buckets[i].n;
+    var padL = Math.max(36, 12 + String(max).length * 8);
+    var padR = 8;
+    var padT = 16;
+    var padB = 28;
+    var H = 220;
+    var plotW = Math.max(40, W - padL - padR);
+    var plotH = H - padT - padB;
+    var slot = plotW / buckets.length;
+    var few = slot >= 80;
+    var minGap = period === "year" ? 44 : period === "quarter" ? 58 : 72;
+    var ticks = chooseTicks(buckets.length, plotW, minGap);
+    var tickSet = {};
+    for (i = 0; i < ticks.length; i++) tickSet[ticks[i]] = 1;
+    var baseY = padT + plotH;
+    var parts = [];
+    parts.push('<line class="baseline" x1="' + padL + '" y1="' + baseY + '" x2="' + (padL + plotW) + '" y2="' + baseY + '"></line>');
+    if (max >= 4) {
+      var mid = Math.max(1, Math.round(max / 2));
+      var midY = padT + plotH - (mid / max) * plotH;
+      parts.push('<line class="grid" x1="' + padL + '" y1="' + midY.toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + midY.toFixed(1) + '"></line>');
+      parts.push('<text class="axis" x="4" y="' + (midY + 4).toFixed(1) + '">' + mid + "</text>");
+    }
+    parts.push('<text class="axis" x="4" y="' + (padT + 4) + '">' + max + "</text>");
+    for (i = 0; i < buckets.length; i++) {
+      var n = buckets[i].n;
+      var h = n === 0 ? 0 : Math.max(2, (n / max) * plotH);
+      var bw = slot < 3 ? Math.max(0.6, slot * 0.8) : Math.min(72, slot * 0.7);
+      var x = padL + i * slot + (slot - bw) / 2;
+      var tip = tooltipText(buckets[i].key, period, n);
+      parts.push('<g><title>' + esc(tip) + "</title>");
+      parts.push('<rect class="hit" x="' + (padL + i * slot).toFixed(1) + '" y="' + padT + '" width="' + Math.max(slot, 0.5).toFixed(1) + '" height="' + plotH + '"></rect>');
+      if (h > 0) {
+        var rx = bw >= 8 ? 2 : 0;
+        parts.push('<rect class="bar" x="' + x.toFixed(1) + '" y="' + (baseY - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + rx + '"></rect>');
+      }
+      parts.push("</g>");
+    }
+    var prevTickKey = "";
+    for (i = 0; i < ticks.length; i++) {
+      var index = ticks[i];
+      var label = tickLabel(buckets[index].key, period, prevTickKey, few);
+      prevTickKey = buckets[index].key;
+      var anchor = "middle";
+      var lx = padL + (index + 0.5) * slot;
+      if (buckets.length > 1 && index === 0) { anchor = "start"; lx = padL; }
+      else if (buckets.length > 1 && index === buckets.length - 1) { anchor = "end"; lx = padL + plotW; }
+      parts.push('<text class="ticklabel" text-anchor="' + anchor + '" x="' + lx.toFixed(1) + '" y="' + (H - 8) + '">' + esc(label) + "</text>");
+    }
+    trendEl.setAttribute("viewBox", "0 0 " + W + " " + H);
+    trendEl.setAttribute("preserveAspectRatio", "xMinYMin meet");
+    var grain = period === "week" ? "reporting weeks" : period + "s";
+    trendEl.setAttribute("aria-label", title + ", " + buckets.length + " " + grain + ", highest " + max + ".");
+    trendEl.innerHTML = parts.join("");
   }
 
   function renderCatList(rows) {
@@ -333,17 +829,21 @@
     var items = D.categories.map(function (name, i) { return [name, counts[i] || 0, i]; })
       .filter(function (x) { return x[1] > 0; })
       .sort(function (a, b) { return b[1] - a[1]; });
+    var active = document.activeElement;
+    var restore = active && catlistEl.contains(active) ? active.getAttribute("data-i") : "";
     catlistEl.innerHTML = items.map(function (x) {
-      return '<div class="catrow" data-i="' + x[2] + '"><span>' + esc(x[0]) + '</span><span class="n">' + x[1].toLocaleString() + "</span></div>";
+      var on = state.cats.has(x[2]);
+      return '<button type="button" class="catrow' + (on ? " on" : "") + '" data-i="' + x[2] + '" aria-pressed="' + (on ? "true" : "false") + '"><span>' + esc(x[0]) + '</span><span class="n">' + x[1].toLocaleString() + "</span></button>";
     }).join("") || '<div class="empty">No matching incidents.</div>';
+    if (restore) {
+      var again = catlistEl.querySelector('[data-i="' + restore + '"]');
+      if (again) again.focus();
+    }
   }
   catlistEl.addEventListener("click", function (e) {
     var t = e.target.closest(".catrow");
     if (!t) return;
-    var i = +t.dataset.i;
-    if (state.cats.has(i)) state.cats.delete(i); else state.cats.add(i);
-    state.page = 0;
-    renderCatChips(); render();
+    toggleCategory(t.getAttribute("data-i"));
   });
 
   function renderTable(rows) {
@@ -387,8 +887,13 @@
   document.getElementById("prev").addEventListener("click", function () { if (state.page > 0) { state.page--; renderTable(filtered()); } });
   document.getElementById("next").addEventListener("click", function () { state.page++; renderTable(filtered()); });
 
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { renderTrend(filtered()); }, 120);
+  });
+
   document.getElementById("generated").textContent = (D.meta.generated || "").replace("T", " ");
-  renderCatChips();
+  renderCategorySelect();
   render();
 })();
 </script>
