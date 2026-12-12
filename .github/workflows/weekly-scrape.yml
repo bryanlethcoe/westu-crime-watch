@@ -1,0 +1,59 @@
+name: weekly-scrape
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Friday 18:00 UTC = 12:00 PM CST / 1:00 PM CDT, after West U PD's Friday
+    # morning post (usually before 10:00 AM America/Chicago). One UTC hour
+    # covers both standard time and daylight time.
+    - cron: "0 18 * * 5"
+    # Saturday 14:00 UTC = 8:00 AM CST / 9:00 AM CDT. Fallback when Friday's
+    # report was posted late. Still Saturday morning in Chicago either way.
+    - cron: "0 14 * * 6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Scrape new reports
+        run: python pipeline/scrape_westu.py run
+
+      - name: Publish data.js and data.csv
+        run: python pipeline/publish.py
+
+      - name: Validate data contract, incident fields, and sort affordance
+        run: |
+          python scripts/check_data.py
+          python scripts/check_fields.py
+          python scripts/check_sort.py
+          python -m unittest discover -s tests -v
+
+      - name: Commit and push updated data
+        run: |
+          git add data/crime.db data.js data.csv
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update West U crime data"
+          # checkout leaves a detached HEAD; push the current commit to the
+          # branch this workflow was started from (main, on the schedule).
+          git push origin "HEAD:${GITHUB_REF_NAME}"

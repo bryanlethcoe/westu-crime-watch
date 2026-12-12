@@ -1,0 +1,15 @@
+# Vercel uses this file instead of .gitignore when deciding what to upload.
+# The static site is index.html, data.js, data.csv, and any other root assets.
+# The database, scraper, tests, and workflow must not be served publicly.
+data/
+pipeline/
+scripts/
+tests/
+.github/
+requirements.txt
+**/__pycache__/
+*.pyc
+*.pyo
+*.db-journal
+*.db-wal
+*.db-shm

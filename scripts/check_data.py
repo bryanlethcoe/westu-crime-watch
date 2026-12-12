@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail the build when data.csv and data.js disagree about an incident.
 
-publish.py (kept in the private working copy) writes both files. The public
+pipeline/publish.py writes both files. The public
 site's "Download CSV" link serves data.csv as named columns. A header that
 does not name the report id shifts offense, category, and summary by one.
 """
