@@ -306,7 +306,7 @@
   var D = window.WESTU_DATA;
   if (!D) {
     document.getElementById("rows").innerHTML =
-      '<tr><td class="empty">Data file not found. Run <code>python3 publish.py</code> first.</td></tr>';
+      '<tr><td class="empty">Data file not found. Run <code>python3 pipeline/publish.py</code> first.</td></tr>';
     return;
   }
   function fields(row) {
