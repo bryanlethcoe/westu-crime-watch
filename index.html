@@ -194,19 +194,28 @@
       '<tr><td class="empty">Data file not found. Run <code>python3 publish.py</code> first.</td></tr>';
     return;
   }
+  function fields(row) {
+    return {
+      date: row[0],
+      time: row[1],
+      caseNo: row[2],
+      offense: row[3],
+      categories: row[4],
+      summary: row[5],
+      week: row[6],
+      report: row[7]
+    };
+  }
   var PAGE = 100;
   var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, sortDate: true };
-
-  // ---- derived indexes -------------------------------------------------
-  var incidents = D.incidents; // [date, time, case, offIdx, catIdxs, sumIdx, week, rid]
+  var incidents = D.incidents.map(fields);
   var years = {};
   incidents.forEach(function (r) {
-    var y = r[0] ? r[0].slice(0, 4) : "unknown";
+    var y = r.date ? r.date.slice(0, 4) : "unknown";
     years[y] = (years[y] || 0) + 1;
   });
   var yearList = Object.keys(years).sort();
 
-  // ---- controls ------------------------------------------------------------
   var qEl = document.getElementById("q");
   var yearEl = document.getElementById("year");
   var sortEl = document.getElementById("sortdir");
@@ -221,7 +230,7 @@
   function renderCatChips() {
     var counts = {};
     incidents.forEach(function (r) {
-      r[4].forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; });
+      r.categories.forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; });
     });
     catsEl.innerHTML = D.categories.map(function (name, i) {
       var on = state.cats.has(i);
@@ -254,14 +263,13 @@
     });
   });
 
-  // ---- filtering ------------------------------------------------------------
   function filtered() {
     var q = state.q, yr = state.year, cats = state.cats;
     var out = incidents.filter(function (r) {
-      if (yr && !(r[0] && r[0].slice(0, 4) === yr)) return false;
-      if (cats.size && !r[4].some(function (ci) { return cats.has(ci); })) return false;
+      if (yr && !(r.date && r.date.slice(0, 4) === yr)) return false;
+      if (cats.size && !r.categories.some(function (ci) { return cats.has(ci); })) return false;
       if (q) {
-        var hay = (D.offenses[r[3]] + " " + D.summaries[r[5]] + " " + r[2]).toLowerCase();
+        var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -270,7 +278,6 @@
     return out;
   }
 
-  // ---- rendering ----------------------------------------------------------------
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -289,8 +296,8 @@
 
   function renderStats(rows) {
     var weeks = {};
-    rows.forEach(function (r) { if (r[6]) weeks[r[6]] = 1; });
-    var withCase = rows.filter(function (r) { return r[2]; }).length;
+    rows.forEach(function (r) { if (r.week) weeks[r.week] = 1; });
+    var withCase = rows.filter(function (r) { return r.caseNo; }).length;
     document.getElementById("stats").innerHTML =
       stat(rows.length.toLocaleString(), "incidents match") +
       stat(Object.keys(weeks).length.toLocaleString(), "reporting weeks") +
@@ -304,7 +311,7 @@
   function renderTrend(rows) {
     var svg = document.getElementById("trend");
     var byWeek = {};
-    rows.forEach(function (r) { if (r[6]) byWeek[r[6]] = (byWeek[r[6]] || 0) + 1; });
+    rows.forEach(function (r) { if (r.week) byWeek[r.week] = (byWeek[r.week] || 0) + 1; });
     var keys = Object.keys(byWeek).sort();
     if (!keys.length) { svg.innerHTML = ""; return; }
     var W = 1000, H = 180, pad = 4;
@@ -321,7 +328,7 @@
 
   function renderCatList(rows) {
     var counts = {};
-    rows.forEach(function (r) { r[4].forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; }); });
+    rows.forEach(function (r) { r.categories.forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; }); });
     var items = D.categories.map(function (name, i) { return [name, counts[i] || 0, i]; })
       .filter(function (x) { return x[1] > 0; })
       .sort(function (a, b) { return b[1] - a[1]; });
@@ -350,22 +357,22 @@
       return;
     }
     rowsEl.innerHTML = slice.map(function (r, i) {
-      var date = r[0] || "(undated)";
-      var time = r[1] ? " " + esc(r[1]) : "";
-      var cats = r[4].map(function (ci) { return D.categories[ci]; });
-      var offense = cats.length ? cats.join(", ") : D.offenses[r[3]] || "(none listed)";
-      var sum = D.summaries[r[5]] || "";
-      var rid = r[7];
+      var date = r.date || "(undated)";
+      var time = r.time ? " " + esc(r.time) : "";
+      var cats = r.categories.map(function (ci) { return D.categories[ci]; });
+      var offense = cats.length ? cats.join(", ") : D.offenses[r.offense] || "(none listed)";
+      var sum = D.summaries[r.summary] || "";
+      var rid = r.report;
       return '<tr class="incident" data-k="' + (start + i) + '">' +
         '<td class="date">' + esc(date) + time + "</td>" +
         '<td class="offense">' + esc(offense) + "</td>" +
-        '<td class="case">' + (r[2] ? esc(r[2]) : "&mdash;") + "</td>" +
+        '<td class="case">' + (r.caseNo ? esc(r.caseNo) : "&mdash;") + "</td>" +
         '<td class="summary">' + esc(sum.slice(0, 180)) + (sum.length > 180 ? "&hellip;" : "") + "</td></tr>" +
         '<tr class="detailrow" data-k="' + (start + i) + '" style="display:none"><td colspan="4"><div class="detailbox">' +
         (sum ? esc(sum) : "<em>No summary recorded in the source report.</em>") +
-        '<div class="meta">Raw offense as posted: ' + esc(D.offenses[r[3]] || "(blank)") +
+        '<div class="meta">Raw offense as posted: ' + esc(D.offenses[r.offense] || "(blank)") +
         (rid ? ' &middot; <a href="https://www.westutx.gov/m/newsflash/Home/Detail/' + rid + '" target="_blank" rel="noopener">source report #' + rid + "</a>" : "") +
-        " &middot; week of " + esc(r[6] || "?") + "</div></div></td></tr>";
+        " &middot; week of " + esc(r.week || "?") + "</div></div></td></tr>";
     }).join("");
   }
 
