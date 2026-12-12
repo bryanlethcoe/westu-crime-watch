@@ -77,9 +77,10 @@
   th {
     text-align: left; font-size: 12px; text-transform: uppercase;
     letter-spacing: .04em; color: var(--muted); padding: 8px 10px;
-    border-bottom: 2px solid var(--line); cursor: pointer; user-select: none;
+    border-bottom: 2px solid var(--line); user-select: none;
     white-space: nowrap;
   }
+  th[data-sort] { cursor: pointer; }
   td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   tr.incident:hover { background: var(--accent-soft); cursor: pointer; }
   td.date { white-space: nowrap; color: var(--muted); }
@@ -156,8 +157,8 @@
       <table>
         <thead><tr>
           <th data-sort="date">Date</th>
-          <th data-sort="offense">Offense</th>
-          <th data-sort="case">Case #</th>
+          <th>Offense</th>
+          <th>Case #</th>
           <th>Summary</th>
         </tr></thead>
         <tbody id="rows"></tbody>
