@@ -1,4 +1,4 @@
-week_start,incident_date,incident_time,case_number,offense_raw,categories,summary
+week_start,incident_date,incident_time,case_number,report_id,offense_raw,categories,summary
 2021-12-16,2020-12-28,,21-0855,1327,Identity Theft,Fraud / Identity Theft,"An officer was dispatched to 3900 block of Coleridge in regards to an identity theft that already occurred. Upon arrival, it was discovered an unknown suspect(s) used the victim’s personal information to open credit cards without consent."
 2021-06-18,2021-06-17,08:40 AM,21-0503,1232,Identity Theft,Fraud / Identity Theft,"At approximately 08:40 AM, an officer was dispatched to the 3700 block of Tangley to speak with a victim. The victim stated that an unknown person(s) used her identifying information to open two electricity accounts. Information was gathered and a report for Identity Theft was generated."
 2021-06-18,2021-06-17,,21-0504,1232,Theft,Theft,An officer was dispatched to the 4200 block of University for a theft of a motor vehicle part that had already occurred. The victim said an unknown person(s) stole a catalytic converter from underneath their vehicle. A report was made.
