@@ -33,6 +33,8 @@ FUNCTIONS = [
     "tickLabel",
     "tooltipText",
     "chooseTicks",
+    "categorySummary",
+    "incidentMatchesCategories",
 ]
 
 
@@ -63,13 +65,19 @@ class ViewerControlsTest(unittest.TestCase):
 
     def test_category_dropdown_replaces_pills(self) -> None:
         self.assertIn('id="category"', self.html)
-        self.assertIn('aria-label="Crime category"', self.html)
+        self.assertIn('aria-haspopup="true"', self.html)
+        self.assertIn('aria-expanded="false"', self.html)
+        self.assertIn('type="checkbox"', self.html)
+        self.assertIn('id="category-all"', self.html)
+        self.assertIn('id="category-clear"', self.html)
         self.assertIn("All categories", self.html)
-        self.assertIn('categoryEl.value = ""', self.html)
+        self.assertIn("state.cats.clear()", self.html)
+        self.assertIn("incidentMatchesCategories", self.html)
+        self.assertIn('e.key === "Escape"', self.html)
         self.assertNotIn('class="chips"', self.html)
         self.assertNotIn('class="chip', self.html)
-        self.assertNotIn("state.cats", self.html)
         self.assertNotIn("renderCatChips", self.html)
+        self.assertNotIn("<select id=\"category\"", self.html)
 
     def test_period_selector_offers_week_month_quarter_year(self) -> None:
         for period in ("week", "month", "quarter", "year"):
@@ -146,6 +154,16 @@ const yearTicks = chooseTicks(7, 800, 44);
 assert.strictEqual(yearTicks[0], 0);
 assert.strictEqual(yearTicks[yearTicks.length - 1], 6);
 assert.strictEqual(yearTicks.length, 7);
+assert.strictEqual(categorySummary([]), "All categories");
+assert.strictEqual(categorySummary(["Burglary"]), "Burglary");
+assert.strictEqual(categorySummary(["Burglary", "Theft"]), "2 categories");
+assert.strictEqual(categorySummary(["Assault", "Drugs", "Theft"]), "3 categories");
+assert.strictEqual(incidentMatchesCategories([1, 4], []), true);
+assert.strictEqual(incidentMatchesCategories([1, 4], [4]), true);
+assert.strictEqual(incidentMatchesCategories([1, 4], [2, 9]), false);
+assert.strictEqual(incidentMatchesCategories([0], [0, 2]), true);
+assert.strictEqual(incidentMatchesCategories([], [1]), false);
+assert.strictEqual(incidentMatchesCategories([3, 8], [8, 3]), true);
 """
         result = subprocess.run(
             ["node", "-e", script],

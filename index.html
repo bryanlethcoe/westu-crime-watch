@@ -59,10 +59,52 @@
     padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px;
     background: #fff; font-size: 14px; min-height: 40px;
   }
-  #category { flex: 1 1 220px; max-width: 340px; min-width: 0; }
   #year, #sortdir { flex: 0 1 auto; }
   .controls input:focus-visible,
-  .controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .controls select:focus-visible,
+  .catmenu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .catmenu { position: relative; flex: 1 1 220px; max-width: 340px; min-width: 0; }
+  .catmenu-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 14px;
+    text-align: left; cursor: pointer;
+  }
+  .catmenu-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .catmenu-caret {
+    width: 0; height: 0; flex: 0 0 auto;
+    border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-top: 5px solid var(--muted);
+  }
+  .catmenu-panel {
+    position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0;
+    display: flex; flex-direction: column; max-height: min(320px, 60vh);
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(26, 35, 51, .12);
+  }
+  .catmenu-panel[hidden] { display: none; }
+  .catmenu-bar {
+    display: flex; justify-content: space-between; gap: 8px; flex: 0 0 auto;
+    padding: 8px 10px; border-bottom: 1px solid var(--line);
+  }
+  .catmenu-bar button {
+    background: none; border: 0; color: var(--accent); font: inherit; font-size: 13px;
+    padding: 4px 2px; cursor: pointer; text-decoration: underline;
+  }
+  .catmenu-bar button[aria-pressed="true"] { font-weight: 700; text-decoration: none; color: var(--ink); }
+  .catmenu-bar button:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+  .catmenu-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .catmenu-list { overflow-y: auto; padding: 4px 0; }
+  .catopt {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 8px 10px; cursor: pointer; font-size: 14px; line-height: 1.3;
+  }
+  .catopt:hover { background: var(--accent-soft); }
+  .catopt input { width: 16px; height: 16px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--accent); }
+  .catopt input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .catopt-name { flex: 1 1 auto; min-width: 0; }
+  .catopt-n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .panel-filter { position: relative; z-index: 2; }
   button.linklike {
     background: none; border: none; color: var(--accent); cursor: pointer;
     font-size: 13px; padding: 4px 6px; text-decoration: underline;
@@ -153,7 +195,8 @@
     .controls { flex-direction: column; align-items: stretch; }
     .controls input[type="search"],
     .controls select,
-    #category { width: 100%; max-width: none; flex: 1 1 auto; }
+    .catmenu { width: 100%; max-width: none; flex: 1 1 auto; }
+    .catmenu-panel { max-height: min(280px, 50vh); }
     #reset { align-self: flex-start; }
     .charthead { align-items: stretch; }
     .periods { display: flex; width: 100%; }
@@ -176,11 +219,23 @@
 <main class="wrap">
   <div class="stats" id="stats"></div>
 
-  <div class="panel">
+  <div class="panel panel-filter">
     <h2>Filter</h2>
     <div class="controls">
       <input type="search" id="q" placeholder="Search offense, summary, case number&hellip;" autocomplete="off" aria-label="Search incidents">
-      <select id="category" aria-label="Crime category"></select>
+      <div class="catmenu" id="category">
+        <button type="button" class="catmenu-btn" id="category-btn" aria-haspopup="true" aria-expanded="false" aria-controls="category-panel" aria-label="Crime categories, All categories">
+          <span class="catmenu-label" id="category-label">All categories</span>
+          <span class="catmenu-caret" aria-hidden="true"></span>
+        </button>
+        <div class="catmenu-panel" id="category-panel" role="group" aria-label="Crime categories" hidden>
+          <div class="catmenu-bar">
+            <button type="button" id="category-all" aria-pressed="true">All categories</button>
+            <button type="button" id="category-clear" disabled>Clear</button>
+          </div>
+          <div class="catmenu-list" id="category-list"></div>
+        </div>
+      </div>
       <select id="year" aria-label="Year"></select>
       <select id="sortdir" aria-label="Sort">
         <option value="desc">Newest first</option>
@@ -206,7 +261,7 @@
   </div>
 
   <div class="panel">
-    <h2>Incidents by category <span class="hint">(select one to filter)</span></h2>
+    <h2>Incidents by category <span class="hint">(click to add or remove)</span></h2>
     <div class="catlist" id="catlist"></div>
   </div>
 
@@ -268,7 +323,7 @@
   }
   var PERIODS = ["week", "month", "quarter", "year"];
   var PAGE = 100;
-  var state = { q: "", year: "", cat: "", dir: "desc", page: 0, period: "week" };
+  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, period: "week" };
   var incidents = D.incidents.map(fields);
   var years = {};
   incidents.forEach(function (r) {
@@ -281,6 +336,12 @@
   var yearEl = document.getElementById("year");
   var sortEl = document.getElementById("sortdir");
   var categoryEl = document.getElementById("category");
+  var categoryBtn = document.getElementById("category-btn");
+  var categoryPanel = document.getElementById("category-panel");
+  var categoryLabelEl = document.getElementById("category-label");
+  var categoryListEl = document.getElementById("category-list");
+  var categoryAllBtn = document.getElementById("category-all");
+  var categoryClearBtn = document.getElementById("category-clear");
   var catlistEl = document.getElementById("catlist");
   var rowsEl = document.getElementById("rows");
   var periodsEl = document.querySelector(".periods");
@@ -444,6 +505,29 @@
     return ticks;
   }
 
+  function categorySummary(selectedNames) {
+    if (!selectedNames.length) return "All categories";
+    if (selectedNames.length === 1) return selectedNames[0];
+    return selectedNames.length + " categories";
+  }
+
+  function incidentMatchesCategories(categoryIndexes, selected) {
+    if (!selected.length) return true;
+    var i, j;
+    for (i = 0; i < categoryIndexes.length; i++) {
+      for (j = 0; j < selected.length; j++) {
+        if (categoryIndexes[i] === selected[j]) return true;
+      }
+    }
+    return false;
+  }
+
+  function selectedIndexes() {
+    var list = [];
+    state.cats.forEach(function (i) { list.push(i); });
+    return list;
+  }
+
   function renderCategorySelect() {
     var counts = {};
     incidents.forEach(function (r) {
@@ -455,29 +539,125 @@
     options.sort(function (a, b) {
       return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
     });
-    categoryEl.innerHTML = '<option value="">All categories</option>' + options.map(function (o) {
-      return '<option value="' + o.i + '">' + esc(o.name) + " (" + o.n.toLocaleString() + ")</option>";
+    categoryListEl.innerHTML = options.map(function (o) {
+      return '<label class="catopt"><input type="checkbox" value="' + o.i + '"><span class="catopt-name">' +
+        esc(o.name) + '</span><span class="catopt-n">' + o.n.toLocaleString() + "</span></label>";
     }).join("");
-    categoryEl.value = state.cat;
   }
 
-  function setCategory(value) {
-    state.cat = value;
-    categoryEl.value = value;
+  function syncCategoryMenu() {
+    var boxes = categoryListEl.querySelectorAll('input[type="checkbox"]');
+    var i;
+    for (i = 0; i < boxes.length; i++) boxes[i].checked = state.cats.has(+boxes[i].value);
+    var names = [];
+    state.cats.forEach(function (idx) { names.push(D.categories[idx]); });
+    names.sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+    var label = categorySummary(names);
+    categoryLabelEl.textContent = label;
+    categoryBtn.setAttribute("aria-label", "Crime categories, " + label);
+    categoryAllBtn.setAttribute("aria-pressed", state.cats.size ? "false" : "true");
+    categoryClearBtn.disabled = state.cats.size === 0;
+  }
+
+  function toggleCategory(index) {
+    var i = +index;
+    if (state.cats.has(i)) state.cats.delete(i);
+    else state.cats.add(i);
     state.page = 0;
     render();
   }
 
-  categoryEl.addEventListener("change", function () {
-    setCategory(categoryEl.value);
+  function clearCategories() {
+    if (!state.cats.size) return;
+    state.cats.clear();
+    state.page = 0;
+    if (document.activeElement === categoryClearBtn) categoryAllBtn.focus();
+    render();
+  }
+
+  function setMenuOpen(open) {
+    if (open) categoryPanel.removeAttribute("hidden");
+    else categoryPanel.setAttribute("hidden", "");
+    categoryBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function focusMenuItem(which) {
+    var nodes = categoryPanel.querySelectorAll("button, input");
+    var items = [];
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      if (!nodes[i].disabled) items.push(nodes[i]);
+    }
+    if (!items.length) return;
+    items[which === "last" ? items.length - 1 : 0].focus();
+  }
+
+  function menuIsOpen() {
+    return !categoryPanel.hasAttribute("hidden");
+  }
+
+  categoryBtn.addEventListener("click", function () {
+    setMenuOpen(!menuIsOpen());
+  });
+  categoryBtn.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menuIsOpen()) {
+      e.preventDefault();
+      setMenuOpen(false);
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    if (!menuIsOpen()) setMenuOpen(true);
+    focusMenuItem(e.key === "ArrowUp" ? "last" : "first");
+  });
+  categoryPanel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setMenuOpen(false);
+      categoryBtn.focus();
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var nodes = categoryPanel.querySelectorAll("button, input");
+    var items = [];
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      if (!nodes[i].disabled) items.push(nodes[i]);
+    }
+    if (!items.length) return;
+    var idx = items.indexOf(document.activeElement);
+    if (idx === -1) idx = e.key === "ArrowDown" ? 0 : items.length - 1;
+    else idx = e.key === "ArrowDown" ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+    e.preventDefault();
+    items[idx].focus();
+  });
+  categoryListEl.addEventListener("change", function (e) {
+    var input = e.target;
+    if (!input || input.type !== "checkbox") return;
+    var i = +input.value;
+    if (input.checked) state.cats.add(i);
+    else state.cats.delete(i);
+    state.page = 0;
+    render();
+  });
+  categoryAllBtn.addEventListener("click", clearCategories);
+  categoryClearBtn.addEventListener("click", clearCategories);
+  document.addEventListener("mousedown", function (e) {
+    if (!menuIsOpen() || categoryEl.contains(e.target)) return;
+    setMenuOpen(false);
+  });
+  categoryEl.addEventListener("focusout", function (e) {
+    if (!menuIsOpen()) return;
+    if (e.relatedTarget && categoryEl.contains(e.relatedTarget)) return;
+    setMenuOpen(false);
   });
 
   qEl.addEventListener("input", function () { state.q = qEl.value.trim().toLowerCase(); state.page = 0; render(); });
   yearEl.addEventListener("change", function () { state.year = yearEl.value; state.page = 0; render(); });
   sortEl.addEventListener("change", function () { state.dir = sortEl.value; state.page = 0; render(); });
   document.getElementById("reset").addEventListener("click", function () {
-    state.q = ""; state.year = ""; state.cat = ""; state.page = 0; state.dir = "desc";
-    qEl.value = ""; yearEl.value = ""; categoryEl.value = ""; sortEl.value = "desc";
+    state.q = ""; state.year = ""; state.cats.clear(); state.page = 0; state.dir = "desc";
+    qEl.value = ""; yearEl.value = ""; sortEl.value = "desc";
     render();
   });
 
@@ -510,10 +690,10 @@
   });
 
   function filtered() {
-    var q = state.q, yr = state.year, cat = state.cat;
+    var q = state.q, yr = state.year, selected = selectedIndexes();
     var out = incidents.filter(function (r) {
       if (yr && !(r.date && r.date.slice(0, 4) === yr)) return false;
-      if (cat !== "" && r.categories.indexOf(+cat) === -1) return false;
+      if (!incidentMatchesCategories(r.categories, selected)) return false;
       if (q) {
         var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -531,6 +711,7 @@
   }
 
   function render() {
+    syncCategoryMenu();
     var rows = filtered();
     document.getElementById("count").textContent =
       "(" + rows.length.toLocaleString() + " of " + incidents.length.toLocaleString() + " incidents)";
@@ -651,7 +832,7 @@
     var active = document.activeElement;
     var restore = active && catlistEl.contains(active) ? active.getAttribute("data-i") : "";
     catlistEl.innerHTML = items.map(function (x) {
-      var on = state.cat === String(x[2]);
+      var on = state.cats.has(x[2]);
       return '<button type="button" class="catrow' + (on ? " on" : "") + '" data-i="' + x[2] + '" aria-pressed="' + (on ? "true" : "false") + '"><span>' + esc(x[0]) + '</span><span class="n">' + x[1].toLocaleString() + "</span></button>";
     }).join("") || '<div class="empty">No matching incidents.</div>';
     if (restore) {
@@ -662,8 +843,7 @@
   catlistEl.addEventListener("click", function (e) {
     var t = e.target.closest(".catrow");
     if (!t) return;
-    var i = t.getAttribute("data-i");
-    setCategory(state.cat === i ? "" : i);
+    toggleCategory(t.getAttribute("data-i"));
   });
 
   function renderTable(rows) {
