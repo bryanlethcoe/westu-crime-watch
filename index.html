@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West University Place Crime Watch</title>
+<meta name="description" content="Community-maintained archive of weekly crime reports for West University Place, Texas. Unofficial.">
+<style>
+  :root {
+    --ink: #1a2333;
+    --muted: #5b6878;
+    --line: #dfe4ea;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f4e79;
+    --accent-soft: #e8f0f7;
+    --warn-bg: #fdf6e3;
+    --warn-line: #e8d9a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    background: var(--accent); color: #fff; padding: 28px 20px 22px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header h1 { margin: 0 0 4px; font-size: 24px; font-weight: 700; }
+  header .sub { opacity: .85; font-size: 14px; }
+  .disclaimer {
+    background: var(--warn-bg); border-bottom: 1px solid var(--warn-line);
+    font-size: 13px; color: #6b5d1f; padding: 10px 20px;
+  }
+  .disclaimer .wrap { display: flex; gap: 8px; align-items: baseline; }
+  main { padding: 20px 0 60px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin: 18px 0;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .stat .n { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .stat .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px; margin: 14px 0;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 15px; color: var(--muted); font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .controls input[type="search"] {
+    flex: 1 1 260px; padding: 9px 12px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 15px;
+  }
+  .controls select {
+    padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: #fff; font-size: 14px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip {
+    border: 1px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 4px 12px; font-size: 13px; cursor: pointer; user-select: none;
+    color: var(--muted);
+  }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip .ct { opacity: .65; font-size: 11px; margin-left: 4px; }
+  button.linklike {
+    background: none; border: none; color: var(--accent); cursor: pointer;
+    font-size: 13px; padding: 4px 6px; text-decoration: underline;
+  }
+  svg.chart { width: 100%; height: 180px; display: block; }
+  svg.chart .bar { fill: var(--accent); opacity: .8; }
+  svg.chart .bar:hover { opacity: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    text-align: left; font-size: 12px; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--muted); padding: 8px 10px;
+    border-bottom: 2px solid var(--line); cursor: pointer; user-select: none;
+    white-space: nowrap;
+  }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr.incident:hover { background: var(--accent-soft); cursor: pointer; }
+  td.date { white-space: nowrap; color: var(--muted); }
+  td.case { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  td.offense { font-weight: 600; }
+  td.summary { color: var(--ink); }
+  tr.detail td { background: #fbfcfd; }
+  .detailbox {
+    font-size: 13.5px; color: var(--ink); background: var(--accent-soft);
+    border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 6px 6px 0;
+  }
+  .detailbox .meta { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .pager { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 14px; }
+  .pager button {
+    border: 1px solid var(--line); background: #fff; border-radius: 6px;
+    padding: 7px 14px; cursor: pointer; font-size: 14px;
+  }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .pager .info { color: var(--muted); font-size: 13px; }
+  footer {
+    border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+    padding: 18px 20px 40px;
+  }
+  footer a { color: var(--accent); }
+  .empty { color: var(--muted); padding: 30px 10px; text-align: center; }
+  .catlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 18px; }
+  .catrow { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 3px 0; border-bottom: 1px dotted var(--line); cursor: pointer; }
+  .catrow:hover { color: var(--accent); }
+  .catrow .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>West University Place Crime Watch</h1>
+    <div class="sub">Community archive of weekly police crime reports &mdash; West University Place, Texas</div>
+  </div>
+</header>
+<div class="disclaimer">
+  <div class="wrap">
+    <span><strong>Unofficial community project.</strong> Data is scraped from publicly posted West University Place PD weekly crime reports. Listed incidents are alleged offenses reported to police; they are not evidence of guilt, and not all reported incidents result in charges. This site is not affiliated with or endorsed by the City of West University Place or its police department.</span>
+  </div>
+</div>
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <div class="panel">
+    <h2>Filter</h2>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search offense, summary, case number&hellip;" autocomplete="off">
+      <select id="year"></select>
+      <select id="sortdir">
+        <option value="desc">Newest first</option>
+        <option value="asc">Oldest first</option>
+      </select>
+      <button class="linklike" id="reset">Reset filters</button>
+    </div>
+    <div class="chips" id="cats"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Incidents per week</h2>
+    <svg class="chart" id="trend" preserveAspectRatio="none"></svg>
+  </div>
+
+  <div class="panel">
+    <h2>Incidents by category <span style="font-weight:400">(click to filter)</span></h2>
+    <div class="catlist" id="catlist"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Incidents <span id="count" style="font-weight:400"></span></h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th data-sort="date">Date</th>
+          <th data-sort="offense">Offense</th>
+          <th data-sort="case">Case #</th>
+          <th>Summary</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button id="prev">&larr; Prev</button>
+      <span class="info" id="pageinfo"></span>
+      <button id="next">Next &rarr;</button>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>
+      Source: <a href="https://www.westutx.gov/m/newsflash" rel="noopener" target="_blank">West University Place PD weekly crime reports</a>
+      &middot; <a href="data.csv">Download CSV</a>
+      &middot; Data updated <span id="generated"></span>.
+    </p>
+    <p>
+      Allegations reported to police are not adjudications of guilt. If you believe an incident is
+      misreported, contact the West University Place PD directly. This site has no login, no comments,
+      and collects no personal data.
+    </p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.WESTU_DATA;
+  if (!D) {
+    document.getElementById("rows").innerHTML =
+      '<tr><td class="empty">Data file not found. Run <code>python3 publish.py</code> first.</td></tr>';
+    return;
+  }
+  var PAGE = 100;
+  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, sortDate: true };
+
+  // ---- derived indexes -------------------------------------------------
+  var incidents = D.incidents; // [date, time, case, offIdx, catIdxs, sumIdx, week, rid]
+  var years = {};
+  incidents.forEach(function (r) {
+    var y = r[0] ? r[0].slice(0, 4) : "unknown";
+    years[y] = (years[y] || 0) + 1;
+  });
+  var yearList = Object.keys(years).sort();
+
+  // ---- controls ------------------------------------------------------------
+  var qEl = document.getElementById("q");
+  var yearEl = document.getElementById("year");
+  var sortEl = document.getElementById("sortdir");
+  var catsEl = document.getElementById("cats");
+  var catlistEl = document.getElementById("catlist");
+  var rowsEl = document.getElementById("rows");
+
+  yearEl.innerHTML = '<option value="">All years</option>' + yearList.map(function (y) {
+    return '<option value="' + y + '">' + y + " (" + years[y] + ")</option>";
+  }).join("");
+
+  function renderCatChips() {
+    var counts = {};
+    incidents.forEach(function (r) {
+      r[4].forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; });
+    });
+    catsEl.innerHTML = D.categories.map(function (name, i) {
+      var on = state.cats.has(i);
+      return '<span class="chip' + (on ? " on" : "") + '" data-i="' + i + '">' +
+        esc(name) + '<span class="ct">' + (counts[i] || 0) + "</span></span>";
+    }).join("");
+  }
+
+  catsEl.addEventListener("click", function (e) {
+    var t = e.target.closest(".chip");
+    if (!t) return;
+    var i = +t.dataset.i;
+    if (state.cats.has(i)) state.cats.delete(i); else state.cats.add(i);
+    state.page = 0;
+    renderCatChips(); render();
+  });
+
+  qEl.addEventListener("input", function () { state.q = qEl.value.trim().toLowerCase(); state.page = 0; render(); });
+  yearEl.addEventListener("change", function () { state.year = yearEl.value; state.page = 0; render(); });
+  sortEl.addEventListener("change", function () { state.dir = sortEl.value; state.page = 0; render(); });
+  document.getElementById("reset").addEventListener("click", function () {
+    state.q = ""; state.year = ""; state.cats.clear(); state.page = 0; state.dir = "desc";
+    qEl.value = ""; yearEl.value = ""; sortEl.value = "desc";
+    renderCatChips(); render();
+  });
+
+  document.querySelectorAll("th[data-sort]").forEach(function (th) {
+    th.addEventListener("click", function () {
+      if (th.dataset.sort === "date") { state.dir = state.dir === "desc" ? "asc" : "desc"; sortEl.value = state.dir; state.page = 0; render(); }
+    });
+  });
+
+  // ---- filtering ------------------------------------------------------------
+  function filtered() {
+    var q = state.q, yr = state.year, cats = state.cats;
+    var out = incidents.filter(function (r) {
+      if (yr && !(r[0] && r[0].slice(0, 4) === yr)) return false;
+      if (cats.size && !r[4].some(function (ci) { return cats.has(ci); })) return false;
+      if (q) {
+        var hay = (D.offenses[r[3]] + " " + D.summaries[r[5]] + " " + r[2]).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    if (state.dir === "desc") out.reverse();
+    return out;
+  }
+
+  // ---- rendering ----------------------------------------------------------------
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function render() {
+    var rows = filtered();
+    document.getElementById("count").textContent =
+      "(" + rows.length.toLocaleString() + " of " + incidents.length.toLocaleString() + " incidents)";
+    renderStats(rows);
+    renderTrend(rows);
+    renderCatList(rows);
+    renderTable(rows);
+  }
+
+  function renderStats(rows) {
+    var weeks = {};
+    rows.forEach(function (r) { if (r[6]) weeks[r[6]] = 1; });
+    var withCase = rows.filter(function (r) { return r[2]; }).length;
+    document.getElementById("stats").innerHTML =
+      stat(rows.length.toLocaleString(), "incidents match") +
+      stat(Object.keys(weeks).length.toLocaleString(), "reporting weeks") +
+      stat(withCase.toLocaleString(), "with case numbers") +
+      stat((D.meta.first_week || "?") + " &rarr; " + (D.meta.last_week || "?"), "date range");
+  }
+  function stat(n, label) {
+    return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + label + "</div></div>";
+  }
+
+  function renderTrend(rows) {
+    var svg = document.getElementById("trend");
+    var byWeek = {};
+    rows.forEach(function (r) { if (r[6]) byWeek[r[6]] = (byWeek[r[6]] || 0) + 1; });
+    var keys = Object.keys(byWeek).sort();
+    if (!keys.length) { svg.innerHTML = ""; return; }
+    var W = 1000, H = 180, pad = 4;
+    var max = Math.max.apply(null, keys.map(function (k) { return byWeek[k]; }));
+    var bw = Math.max(1.5, (W - pad * 2) / keys.length - 1);
+    var bars = keys.map(function (k, i) {
+      var h = Math.max(1, (byWeek[k] / max) * (H - 24));
+      var x = pad + i * ((W - pad * 2) / keys.length);
+      return '<rect class="bar" x="' + x.toFixed(1) + '" y="' + (H - h) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '"><title>' + k + ": " + byWeek[k] + "</title></rect>";
+    }).join("");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = bars;
+  }
+
+  function renderCatList(rows) {
+    var counts = {};
+    rows.forEach(function (r) { r[4].forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; }); });
+    var items = D.categories.map(function (name, i) { return [name, counts[i] || 0, i]; })
+      .filter(function (x) { return x[1] > 0; })
+      .sort(function (a, b) { return b[1] - a[1]; });
+    catlistEl.innerHTML = items.map(function (x) {
+      return '<div class="catrow" data-i="' + x[2] + '"><span>' + esc(x[0]) + '</span><span class="n">' + x[1].toLocaleString() + "</span></div>";
+    }).join("") || '<div class="empty">No matching incidents.</div>';
+  }
+  catlistEl.addEventListener("click", function (e) {
+    var t = e.target.closest(".catrow");
+    if (!t) return;
+    var i = +t.dataset.i;
+    if (state.cats.has(i)) state.cats.delete(i); else state.cats.add(i);
+    state.page = 0;
+    renderCatChips(); render();
+  });
+
+  function renderTable(rows) {
+    var start = state.page * PAGE;
+    var slice = rows.slice(start, start + PAGE);
+    document.getElementById("pageinfo").textContent =
+      rows.length ? (start + 1).toLocaleString() + "–" + Math.min(start + PAGE, rows.length).toLocaleString() + " of " + rows.length.toLocaleString() : "0 results";
+    document.getElementById("prev").disabled = state.page === 0;
+    document.getElementById("next").disabled = start + PAGE >= rows.length;
+    if (!slice.length) {
+      rowsEl.innerHTML = '<tr><td colspan="4" class="empty">No incidents match your filters.</td></tr>';
+      return;
+    }
+    rowsEl.innerHTML = slice.map(function (r, i) {
+      var date = r[0] || "(undated)";
+      var time = r[1] ? " " + esc(r[1]) : "";
+      var cats = r[4].map(function (ci) { return D.categories[ci]; });
+      var offense = cats.length ? cats.join(", ") : D.offenses[r[3]] || "(none listed)";
+      var sum = D.summaries[r[5]] || "";
+      var rid = r[7];
+      return '<tr class="incident" data-k="' + (start + i) + '">' +
+        '<td class="date">' + esc(date) + time + "</td>" +
+        '<td class="offense">' + esc(offense) + "</td>" +
+        '<td class="case">' + (r[2] ? esc(r[2]) : "&mdash;") + "</td>" +
+        '<td class="summary">' + esc(sum.slice(0, 180)) + (sum.length > 180 ? "&hellip;" : "") + "</td></tr>" +
+        '<tr class="detailrow" data-k="' + (start + i) + '" style="display:none"><td colspan="4"><div class="detailbox">' +
+        (sum ? esc(sum) : "<em>No summary recorded in the source report.</em>") +
+        '<div class="meta">Raw offense as posted: ' + esc(D.offenses[r[3]] || "(blank)") +
+        (rid ? ' &middot; <a href="https://www.westutx.gov/m/newsflash/Home/Detail/' + rid + '" target="_blank" rel="noopener">source report #' + rid + "</a>" : "") +
+        " &middot; week of " + esc(r[6] || "?") + "</div></div></td></tr>";
+    }).join("");
+  }
+
+  rowsEl.addEventListener("click", function (e) {
+    var tr = e.target.closest("tr.incident");
+    if (!tr) return;
+    var detail = rowsEl.querySelector('tr.detailrow[data-k="' + tr.dataset.k + '"]');
+    if (detail) detail.style.display = detail.style.display === "none" ? "" : "none";
+  });
+
+  document.getElementById("prev").addEventListener("click", function () { if (state.page > 0) { state.page--; renderTable(filtered()); } });
+  document.getElementById("next").addEventListener("click", function () { state.page++; renderTable(filtered()); });
+
+  document.getElementById("generated").textContent = (D.meta.generated || "").replace("T", " ");
+  renderCatChips();
+  render();
+})();
+</script>
+</body>
+</html>
