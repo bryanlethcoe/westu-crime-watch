@@ -28,6 +28,40 @@
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
   header h1 { margin: 0 0 4px; font-size: 24px; font-weight: 700; }
   header .sub { opacity: .85; font-size: 14px; }
+  .mast {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px 20px;
+  }
+  .mast-title { flex: 1 1 280px; min-width: 0; }
+  .mastlink {
+    flex: 0 0 auto;
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,.75);
+    border-radius: 999px;
+    padding: 8px 16px;
+    background: rgba(255,255,255,.12);
+    white-space: nowrap;
+  }
+  .mastlink:hover { background: rgba(255,255,255,.22); }
+  .mastlink:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .footnav { margin: 0 0 12px; }
+  .footcta {
+    display: inline-block;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #c5d7e8;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .footcta:hover { background: #d9e8f4; }
+  .footcta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .disclaimer {
     background: var(--warn-bg); border-bottom: 1px solid var(--warn-line);
     font-size: 13px; color: #6b5d1f; padding: 10px 20px;
@@ -192,6 +226,7 @@
   @media (max-width: 700px) {
     header { padding: 22px 16px 18px; }
     header h1 { font-size: 22px; }
+    .mastlink { align-self: flex-start; }
     .controls { flex-direction: column; align-items: stretch; }
     .controls input[type="search"],
     .controls select,
@@ -207,8 +242,13 @@
 <body>
 <header>
   <div class="wrap">
-    <h1>West University Place Crime Watch</h1>
-    <div class="sub">Community archive of weekly police crime reports &mdash; West University Place, Texas</div>
+    <div class="mast">
+      <div class="mast-title">
+        <h1>West University Place Crime Watch</h1>
+        <div class="sub">Community archive of weekly police crime reports &mdash; West University Place, Texas</div>
+      </div>
+      <a class="mastlink" href="sources.html">Source Data</a>
+    </div>
   </div>
 </header>
 <div class="disclaimer">
@@ -287,6 +327,9 @@
 </main>
 <footer>
   <div class="wrap">
+    <p class="footnav">
+      <a class="footcta" href="sources.html">Source Data</a>
+    </p>
     <p>
       Source: <a href="https://www.westutx.gov/m/newsflash" rel="noopener" target="_blank">West University Place PD weekly crime reports</a>
       &middot; <a href="data.csv">Download CSV</a>

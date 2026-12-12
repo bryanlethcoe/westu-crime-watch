@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source Data · West University Place Crime Watch</title>
+<meta name="description" content="Where the West University Place Crime Watch archive comes from, how it is updated, and how official police reports are turned into incident rows. Unofficial.">
+<style>
+  :root {
+    --ink: #1a2333;
+    --muted: #5b6878;
+    --line: #dfe4ea;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f4e79;
+    --accent-soft: #e8f0f7;
+    --warn-bg: #fdf6e3;
+    --warn-line: #e8d9a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    background: var(--accent); color: #fff; padding: 28px 20px 22px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header h1 { margin: 0 0 4px; font-size: 24px; font-weight: 700; }
+  header .sub { opacity: .85; font-size: 14px; }
+  .mast {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px 20px;
+  }
+  .mast-title { flex: 1 1 280px; min-width: 0; }
+  .mastlink {
+    flex: 0 0 auto;
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,.75);
+    border-radius: 999px;
+    padding: 8px 16px;
+    background: rgba(255,255,255,.12);
+    white-space: nowrap;
+  }
+  .mastlink:hover { background: rgba(255,255,255,.22); }
+  .mastlink:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .disclaimer {
+    background: var(--warn-bg); border-bottom: 1px solid var(--warn-line);
+    font-size: 13px; color: #6b5d1f; padding: 10px 20px;
+  }
+  .disclaimer .wrap { display: flex; gap: 8px; align-items: baseline; }
+  main { padding: 20px 0 60px; }
+  .page-title { margin: 6px 0 8px; font-size: 22px; line-height: 1.25; font-weight: 700; }
+  .lede { margin: 0; max-width: 46rem; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px; margin: 14px 0; max-width: 46rem;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 15px; color: var(--muted); font-weight: 600; }
+  .panel p { margin: 0 0 10px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .copy { max-width: 46rem; }
+  .panel ul { margin: 0; padding-left: 1.2em; }
+  .panel li { margin: 8px 0; }
+  .panel a { color: var(--accent); }
+  footer {
+    border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+    padding: 18px 20px 40px;
+  }
+  footer a { color: var(--accent); }
+  .footnav { margin: 0 0 12px; }
+  .footcta {
+    display: inline-block;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #c5d7e8;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .footcta:hover { background: #d9e8f4; }
+  .footcta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 700px) {
+    header { padding: 22px 16px 18px; }
+    header h1 { font-size: 22px; }
+    .page-title { font-size: 20px; }
+    .mastlink { align-self: flex-start; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mast">
+      <div class="mast-title">
+        <h1>West University Place Crime Watch</h1>
+        <div class="sub">Source Data &mdash; where the archive comes from and how it is kept</div>
+      </div>
+      <a class="mastlink" href="index.html">Back to archive</a>
+    </div>
+  </div>
+</header>
+<div class="disclaimer">
+  <div class="wrap">
+    <span><strong>Unofficial community project.</strong> Data is scraped from publicly posted West University Place PD weekly crime reports. Listed incidents are alleged offenses reported to police; they are not evidence of guilt, and not all reported incidents result in charges. This site is not affiliated with or endorsed by the City of West University Place or its police department.</span>
+  </div>
+</div>
+<main class="wrap">
+  <h2 class="page-title">Source Data</h2>
+  <p class="lede">This page explains where the archive’s data comes from and how those official reports are turned into the rows on the homepage. Every incident listed here is an alleged offense from a West University Place Police Department weekly crime report.</p>
+
+  <section class="panel">
+    <h2>Official source</h2>
+    <div class="copy">
+      <p>The West University Place Police Department posts its weekly crime reports on the City of West University Place website, westutx.gov.</p>
+      <ul>
+        <li><a href="https://www.westutx.gov/m/newsflash" rel="noopener" target="_blank">News Flash</a> is where each weekly crime report is posted.</li>
+        <li><a href="https://www.westutx.gov/223/Crime-Reports" rel="noopener" target="_blank">Crime Reports</a> is the Police Department page that lists past weekly crime reports.</li>
+        <li><a href="https://www.westutx.gov/215/Police-Department" rel="noopener" target="_blank">Police Department</a> is the department’s page on the city site.</li>
+      </ul>
+      <p>The archive is built only from those public postings. It is not a copy of the city’s internal records system.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Coverage and updates</h2>
+    <div class="copy">
+      <p>Coverage runs from 2021 onward, starting with the June 2021 weekly reports. Through about spring 2025, those reports were HTML tables inside the News Flash articles. Newer weekly reports are PDFs attached to the articles. Both eras are included.</p>
+      <p>The archive is updated weekly. An automated parser reads the official West U PD postings and republishes the site when a new report is available. Each incident row keeps a direct link to the original official report. Open a row on the <a href="index.html">archive homepage</a> and follow “source report” to the News Flash posting it came from.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>How records are handled</h2>
+    <div class="copy">
+      <p>Offenses are grouped into standardized categories so the list can be filtered. The original Police Department offense wording and the summary are preserved on the row, as they were posted.</p>
+      <p>Quiet-day placeholder rows are excluded from incident counts. Those are days the department marked “No Reported Offense” (or similar wording, such as “No Crime Reported”) and did not assign a case number. A row that includes a case number is kept, because that is a reported incident.</p>
+      <p>When a real incident is listed and the official PDF left the offense cell blank, the row is labeled “Offense Not Listed.” The offense is not guessed from the summary.</p>
+      <p>These rows are alleged offenses reported to police. A listing is not a finding of guilt, and not every reported incident results in charges.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Dataset and pipeline</h2>
+    <div class="copy">
+      <p>The same incidents are available as a downloadable file: <a href="data.csv">data.csv</a>.</p>
+      <p>The scraper and the publishing pipeline are public, for anyone who wants to see how a posting becomes a row: <a href="https://github.com/bryanlethcoe/westu-crime-watch" rel="noopener" target="_blank">github.com/bryanlethcoe/westu-crime-watch</a>.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="footnav">
+      <a class="footcta" href="index.html">Back to archive</a>
+    </p>
+    <p>
+      Alleged offenses from official West University Place PD weekly reports.
+      This site is not affiliated with or endorsed by the City of West University Place or its police department.
+    </p>
+    <p>
+      <a href="https://www.westutx.gov/m/newsflash" rel="noopener" target="_blank">West University Place PD weekly crime reports</a>
+      &middot; <a href="data.csv">Download CSV</a>
+      &middot; <a href="https://github.com/bryanlethcoe/westu-crime-watch" rel="noopener" target="_blank">GitHub</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
