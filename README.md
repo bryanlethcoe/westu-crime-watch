@@ -29,7 +29,7 @@ them by hand.
 regenerates the data files, and commits them to `main` when something
 changed. It runs Friday midday and Saturday morning (America/Chicago),
 after the department's usual Friday morning post, and it can be started
-manually.
+manually. A run with no new report does not push.
 
 ```bash
 python3 -m pip install -r requirements.txt
