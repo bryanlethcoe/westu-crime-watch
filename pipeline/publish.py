@@ -19,6 +19,7 @@ import sys
 from collections import Counter
 from datetime import datetime
 
+import block_locations
 import offense_normalize as on
 import scrape_westu
 
@@ -142,6 +143,7 @@ def main():
     cats_seen = Counter()
     week_counter = Counter()
     rows = []
+    incident_summaries = []
     skipped = 0
 
     q = conn.execute("""
@@ -168,6 +170,7 @@ def main():
         rows.append([idate or "", itime or "", case or "",
                      offenses[okey], cats, summaries[skey], w_start or "",
                      rid])
+        incident_summaries.append(skey)
     conn.close()
     if skipped:
         print("skipped %d quiet-day placeholder row(s)" % skipped, file=sys.stderr)
@@ -192,6 +195,13 @@ def main():
         summary_strings[v] = k
 
     weeks = sorted(w for w in week_counter if w)
+    cache = block_locations.load_cache()
+    block_rows, block_at, block_stats = block_locations.publish_fields(
+        incident_summaries, cache)
+    if block_locations.save_cache(cache):
+        print("updated %s" % block_locations.CACHE_PATH, file=sys.stderr)
+    print(block_locations.format_stats(block_stats))
+
     payload = {
         "meta": {
             "generated": datetime.now().isoformat(timespec="seconds"),
@@ -206,6 +216,10 @@ def main():
         "summaries": summary_strings,
         "weeks": [[w, week_counter[w]] for w in weeks],
         "incidents": rows,
+        # Parallel to incidents. Not a CSV column: the data contract keeps
+        # the 8-field incident tuple, and blockAt is only an index into blocks.
+        "blocks": block_rows,
+        "blockAt": block_at,
     }
 
     csv_text = render_csv(rows, offense_strings, summary_strings, order)
