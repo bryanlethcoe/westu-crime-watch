@@ -1,0 +1,5005 @@
+{
+  "bbox": {
+    "buffer_m": 120,
+    "east": -95.4169679,
+    "north": 29.7265391,
+    "source": "OpenStreetMap Nominatim relation 2947146, buffered",
+    "south": 29.7048245,
+    "west": -95.4488838
+  },
+  "locations": {
+    "2200 block of Bissonnet Street": {
+      "lat": 29.725639,
+      "lng": -95.410596,
+      "matched": "2200 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2200 Bissonnet Street, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "2400 block of Dunstan Road": {
+      "lat": 29.719123,
+      "lng": -95.415027,
+      "matched": "2400 DUNSTAN RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2400 Dunstan Road, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "2400 block of University Boulevard": {
+      "lat": 29.71513,
+      "lng": -95.414974,
+      "matched": "2400 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2400 University Boulevard, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "2500 block of Addison Road": {
+      "lat": 29.711825,
+      "lng": -95.416637,
+      "matched": "2500 ADDISON RD, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "2500 Addison Road, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2500 block of Bissonnet Street": {
+      "lat": 29.725552,
+      "lng": -95.417186,
+      "matched": "2500 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2500 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2500 block of Dunstan Road": {
+      "lat": 29.719104,
+      "lng": -95.416773,
+      "matched": "2500 DUNSTAN RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2500 Dunstan Road, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "2500 block of Robinhood Street": {
+      "lat": 29.720714,
+      "lng": -95.416789,
+      "matched": "2500 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2500 Robinhood Street, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "2500 block of Sheridan Street": {
+      "lat": 29.707138,
+      "lng": -95.416814,
+      "matched": "2500 SHERIDAN ST, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "2500 Sheridan Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2500 block of South Braeswood Boulevard": {
+      "lat": 29.697004,
+      "lng": -95.417942,
+      "matched": "2500 S BRAESWOOD BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "2500 South Braeswood Boulevard, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2500 block of University Boulevard": {
+      "lat": 29.715116,
+      "lng": -95.416726,
+      "matched": "2500 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2500 University Boulevard, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "2500 block of Watts Street": {
+      "lat": 29.711015,
+      "lng": -95.416589,
+      "matched": "2500 WATTS ST, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "2500 Watts Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2500 block of West Holcombe Boulevard": {
+      "lat": 29.706209,
+      "lng": -95.416805,
+      "matched": "2500 W HOLCOMBE BLVD, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "2500 West Holcombe Boulevard, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2600 block of Albans Road": {
+      "lat": 29.723982,
+      "lng": -95.418573,
+      "matched": "2600 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Amherst Street": {
+      "lat": 29.716018,
+      "lng": -95.420102,
+      "matched": "2600 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Arbuckle Street": {
+      "lat": 29.709642,
+      "lng": -95.418384,
+      "matched": "2600 ARBUCKLE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Arbuckle Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Barbara Lane": {
+      "lat": 29.712626,
+      "lng": -95.418445,
+      "matched": "2600 BARBARA LN, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Barbara Lane, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Bellefontaine Street": {
+      "lat": 29.703276,
+      "lng": -95.418333,
+      "matched": "2600 BELLEFONTAINE ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "2600 Bellefontaine Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2600 block of Bissonnet Street": {
+      "lat": 29.725545,
+      "lng": -95.418649,
+      "matched": "2600 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Carolina Way": {
+      "lat": 29.711889,
+      "lng": -95.418421,
+      "matched": "2600 CAROLINA WAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Carolina Way, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Cason Street": {
+      "lat": 29.707966,
+      "lng": -95.41834,
+      "matched": "2600 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Centenary Street": {
+      "lat": 29.710459,
+      "lng": -95.418409,
+      "matched": "2600 CENTENARY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Centenary Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Fenwood Road": {
+      "lat": 29.714356,
+      "lng": -95.418474,
+      "matched": "2600 FENWOOD RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Fenwood Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Gramercy Street": {
+      "lat": 29.704455,
+      "lng": -95.418335,
+      "matched": "2600 GRAMERCY ST, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "2600 Gramercy Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2600 block of Holcombe Boulevard": {
+      "lat": 29.706221,
+      "lng": -95.418355,
+      "matched": "2600 W HOLCOMBE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "2600 Holcombe Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Kirby Drive": {
+      "lat": 29.742262,
+      "lng": -95.418844,
+      "matched": "2600 KIRBY DR, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "2600 Kirby Drive, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2600 block of North Boulevard": {
+      "lat": 29.727704,
+      "lng": -95.420567,
+      "matched": "2600 NORTH BLVD, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "2600 North Boulevard, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2600 block of Nottingham Street": {
+      "lat": 29.722367,
+      "lng": -95.418544,
+      "matched": "2600 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Pemberton Drive": {
+      "lat": 29.713467,
+      "lng": -95.418458,
+      "matched": "2600 PEMBERTON DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Pemberton Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Pittsburg Street": {
+      "lat": 29.711173,
+      "lng": -95.418425,
+      "matched": "2600 PITTSBURGH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Pittsburg Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Plumb Street": {
+      "lat": 29.719401,
+      "lng": -95.418554,
+      "matched": "2600 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Quenby Street": {
+      "lat": 29.721188,
+      "lng": -95.419475,
+      "matched": "2600 QUENBY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Quenby Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Rice Boulevard": {
+      "lat": 29.717492,
+      "lng": -95.418521,
+      "matched": "2600 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Robinhood Street": {
+      "lat": 29.721185,
+      "lng": -95.419607,
+      "matched": "2600 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Sunset Boulevard": {
+      "lat": 29.72316,
+      "lng": -95.418584,
+      "matched": "2600 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Talbott Street": {
+      "lat": 29.708815,
+      "lng": -95.418391,
+      "matched": "2600 TALBOTT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Talbott Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Tangley Street": {
+      "lat": 29.720505,
+      "lng": -95.418576,
+      "matched": "2600 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of University Boulevard": {
+      "lat": 29.715121,
+      "lng": -95.418451,
+      "matched": "2600 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Wakeforest Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "2600 Wakeforest Street",
+      "status": "miss"
+    },
+    "2600 block of Werlein Street": {
+      "lat": 29.707139,
+      "lng": -95.418316,
+      "matched": "2600 WERLEIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Werlein Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of West Holcombe Boulevard": {
+      "lat": 29.706221,
+      "lng": -95.418355,
+      "matched": "2600 W HOLCOMBE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "2600 West Holcombe Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "2600 block of Westpark Drive": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "2600 Westpark Drive",
+      "status": "miss"
+    },
+    "2600 block of Wroxton Road": {
+      "lat": 29.724717,
+      "lng": -95.418603,
+      "matched": "2600 WROXTON RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2600 Wroxton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Albans Road": {
+      "lat": 29.723994,
+      "lng": -95.420333,
+      "matched": "2700 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Amherst Street": {
+      "lat": 29.716003,
+      "lng": -95.420883,
+      "matched": "2700 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Arbuckle Street": {
+      "lat": 29.709618,
+      "lng": -95.420205,
+      "matched": "2700 ARBUCKLE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Arbuckle Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Barbara Lane": {
+      "lat": 29.712601,
+      "lng": -95.420263,
+      "matched": "2700 BARBARA LN, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Barbara Lane, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Bissonnet Street": {
+      "lat": 29.725487,
+      "lng": -95.420684,
+      "matched": "2700 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Carolina Way": {
+      "lat": 29.711875,
+      "lng": -95.420248,
+      "matched": "2700 CAROLINA WAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Carolina Way, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Cason Street": {
+      "lat": 29.707968,
+      "lng": -95.420182,
+      "matched": "2700 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Centenary Street": {
+      "lat": 29.710443,
+      "lng": -95.420228,
+      "matched": "2700 CENTENARY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Centenary Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Fenwood Road": {
+      "lat": 29.71432,
+      "lng": -95.420291,
+      "matched": "2700 FENWOOD RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Fenwood Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Nottingham Street": {
+      "lat": 29.722448,
+      "lng": -95.420305,
+      "matched": "2700 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Pemberton Drive": {
+      "lat": 29.713446,
+      "lng": -95.420273,
+      "matched": "2700 PEMBERTON DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Pemberton Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Pittsburg Street": {
+      "lat": 29.711151,
+      "lng": -95.420238,
+      "matched": "2700 PITTSBURGH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Pittsburg Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Plumb Street": {
+      "lat": 29.719359,
+      "lng": -95.421735,
+      "matched": "2700 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Quenby Street": {
+      "lat": 29.721777,
+      "lng": -95.420578,
+      "matched": "2700 QUENBY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Quenby Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Robinhood Street": {
+      "lat": 29.721161,
+      "lng": -95.420808,
+      "matched": "2700 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Sunset Boulevard": {
+      "lat": 29.723191,
+      "lng": -95.420316,
+      "matched": "2700 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Talbott Street": {
+      "lat": 29.708787,
+      "lng": -95.420185,
+      "matched": "2700 TALBOTT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Talbott Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Tangley Street": {
+      "lat": 29.720472,
+      "lng": -95.420797,
+      "matched": "2700 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of University Boulevard": {
+      "lat": 29.715121,
+      "lng": -95.420299,
+      "matched": "2700 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Werlein Street": {
+      "lat": 29.707149,
+      "lng": -95.420169,
+      "matched": "2700 WERLEIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Werlein Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of West Holcombe Boulevard": {
+      "lat": 29.70621,
+      "lng": -95.420158,
+      "matched": "2700 W HOLCOMBE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "2700 West Holcombe Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "2700 block of Wroxton Road": {
+      "lat": 29.72471,
+      "lng": -95.420353,
+      "matched": "2700 WROXTON RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2700 Wroxton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Albans Road": {
+      "lat": 29.723966,
+      "lng": -95.422167,
+      "matched": "2800 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Amherst Street": {
+      "lat": 29.715989,
+      "lng": -95.422452,
+      "matched": "2800 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Bissonnet Street": {
+      "lat": 29.725484,
+      "lng": -95.422185,
+      "matched": "2800 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Duke Street": {
+      "lat": 29.712912,
+      "lng": -95.422085,
+      "matched": "2800 DUKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Duke Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Holcombe Boulevard": {
+      "lat": 29.706193,
+      "lng": -95.422061,
+      "matched": "2800 W HOLCOMBE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "2800 Holcombe Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Jarrard Street": {
+      "lat": 29.716712,
+      "lng": -95.422467,
+      "matched": "2800 JARRARD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Jarrard Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Lafayette Street": {
+      "lat": 29.718856,
+      "lng": -95.422495,
+      "matched": "2800 LAFAYETTE, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Lafayette Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of North Braeswood Boulevard": {
+      "lat": 29.696866,
+      "lng": -95.42158,
+      "matched": "2800 N BRAESWOOD BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "2800 North Braeswood Boulevard, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2800 block of Nottingham Street": {
+      "lat": 29.722468,
+      "lng": -95.422137,
+      "matched": "2800 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Pittsburg Street": {
+      "lat": 29.711125,
+      "lng": -95.422055,
+      "matched": "2800 PITTSBURGH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Pittsburg Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Plumb Street": {
+      "lat": 29.719549,
+      "lng": -95.422505,
+      "matched": "2800 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Rice Boulevard": {
+      "lat": 29.717427,
+      "lng": -95.422474,
+      "matched": "2800 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Robinhood Street": {
+      "lat": 29.72102,
+      "lng": -95.422117,
+      "matched": "2800 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Sunset Boulevard": {
+      "lat": 29.723222,
+      "lng": -95.422148,
+      "matched": "2800 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of University Boulevard": {
+      "lat": 29.715104,
+      "lng": -95.422134,
+      "matched": "2800 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2800 block of Wroxton Road": {
+      "lat": 29.724685,
+      "lng": -95.422184,
+      "matched": "2800 WROXTON RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2800 Wroxton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Albans Road": {
+      "lat": 29.723949,
+      "lng": -95.423458,
+      "matched": "2900 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Amherst Street": {
+      "lat": 29.715976,
+      "lng": -95.42353,
+      "matched": "2900 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Bissonnet Street": {
+      "lat": 29.725454,
+      "lng": -95.423489,
+      "matched": "2900 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Carnegie Street": {
+      "lat": 29.709316,
+      "lng": -95.423148,
+      "matched": "2900 CARNEGIE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Carnegie Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Cason Street": {
+      "lat": 29.70754,
+      "lng": -95.42311,
+      "matched": "2900 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Georgetown Street": {
+      "lat": 29.718144,
+      "lng": -95.423566,
+      "matched": "2900 GEORGETOWN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Georgetown Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Kirby Drive": {
+      "lat": 29.740029,
+      "lng": -95.418806,
+      "matched": "2900 KIRBY DR, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "2900 Kirby Drive, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "2900 block of Lafayette Street": {
+      "lat": 29.71884,
+      "lng": -95.423577,
+      "matched": "2900 LAFAYETTE, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Lafayette Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Pittsburg Street": {
+      "lat": 29.711107,
+      "lng": -95.423183,
+      "matched": "2900 PITTSBURGH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Pittsburg Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Plumb Street": {
+      "lat": 29.719536,
+      "lng": -95.423591,
+      "matched": "2900 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Quenby Street": {
+      "lat": 29.721731,
+      "lng": -95.423414,
+      "matched": "2900 QUENBY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Quenby Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Rice Boulevard": {
+      "lat": 29.717414,
+      "lng": -95.423552,
+      "matched": "2900 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Robinhood Street": {
+      "lat": 29.721005,
+      "lng": -95.423405,
+      "matched": "2900 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Southwest Freeway": {
+      "lat": 29.730059,
+      "lng": -95.42387,
+      "matched": "2900, Southwest Freeway, Greenway / Upper Kirby, Greenway, Houston, Harris County, Texas, 77098, United States",
+      "provider": "nominatim",
+      "query": "2900 Southwest Freeway, Houston, Texas",
+      "status": "outside"
+    },
+    "2900 block of Sunset Boulevard": {
+      "lat": 29.723205,
+      "lng": -95.42344,
+      "matched": "2900 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of Tangley Street": {
+      "lat": 29.720274,
+      "lng": -95.423403,
+      "matched": "2900 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of University Boulevard": {
+      "lat": 29.71509,
+      "lng": -95.423259,
+      "matched": "2900 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of West Holcombe Boulevard": {
+      "lat": 29.706185,
+      "lng": -95.423085,
+      "matched": "2900 W HOLCOMBE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "2900 West Holcombe Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "2900 block of West Park Drive": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "2900 West Park Drive",
+      "status": "miss"
+    },
+    "2900 block of Wroxton Road": {
+      "lat": 29.724664,
+      "lng": -95.423475,
+      "matched": "2900 WROXTON RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "2900 Wroxton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Albans Road": {
+      "lat": 29.72393,
+      "lng": -95.424855,
+      "matched": "3000 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Amherst Street": {
+      "lat": 29.715961,
+      "lng": -95.424718,
+      "matched": "3000 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Bissonnet Street": {
+      "lat": 29.725424,
+      "lng": -95.424899,
+      "matched": "3000 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Carnegie Street": {
+      "lat": 29.709297,
+      "lng": -95.424601,
+      "matched": "3000 CARNEGIE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Carnegie Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Cason Street": {
+      "lat": 29.707515,
+      "lng": -95.424572,
+      "matched": "3000 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Duke Street": {
+      "lat": 29.712881,
+      "lng": -95.424665,
+      "matched": "3000 DUKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Duke Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Georgetown Street": {
+      "lat": 29.718134,
+      "lng": -95.424754,
+      "matched": "3000 GEORGETOWN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Georgetown Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Holcombe Boulevard": {
+      "lat": 29.703472,
+      "lng": -95.380664,
+      "matched": "3000 HOLCOMBE BLVD, HOUSTON, TX, 77021",
+      "provider": "census",
+      "query": "3000 Holcombe Boulevard, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3000 block of Jarrard Street": {
+      "lat": 29.716675,
+      "lng": -95.424728,
+      "matched": "3000 JARRARD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Jarrard Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Lafayette Street": {
+      "lat": 29.718822,
+      "lng": -95.42477,
+      "matched": "3000 LAFAYETTE, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Lafayette Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Nottingham Street": {
+      "lat": 29.722438,
+      "lng": -95.424828,
+      "matched": "3000 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Pittsburg Street": {
+      "lat": 29.711094,
+      "lng": -95.42463,
+      "matched": "3000 PITTSBURGH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Pittsburg Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Plumb Street": {
+      "lat": 29.71952,
+      "lng": -95.424787,
+      "matched": "3000 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Quenby Street": {
+      "lat": 29.721712,
+      "lng": -95.424805,
+      "matched": "3000 QUENBY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Quenby Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Rice Boulevard": {
+      "lat": 29.717399,
+      "lng": -95.42474,
+      "matched": "3000 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Robinhood Street": {
+      "lat": 29.720988,
+      "lng": -95.4248,
+      "matched": "3000 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Southwest Freeway": {
+      "lat": 29.730962,
+      "lng": -95.423412,
+      "matched": "3000 SOUTHWEST FWY, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "3000 Southwest Freeway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3000 block of Sunset Boulevard": {
+      "lat": 29.723186,
+      "lng": -95.424838,
+      "matched": "3000 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of Tangley Street": {
+      "lat": 29.720254,
+      "lng": -95.424783,
+      "matched": "3000 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of University Boulevard": {
+      "lat": 29.715073,
+      "lng": -95.424691,
+      "matched": "3000 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3000 block of West Holcombe Boulevard": {
+      "lat": 29.703472,
+      "lng": -95.380664,
+      "matched": "3000 HOLCOMBE BLVD, HOUSTON, TX, 77021",
+      "provider": "census",
+      "query": "3000 West Holcombe Boulevard, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3000 block of Wroxton Road": {
+      "lat": 29.724641,
+      "lng": -95.424871,
+      "matched": "3000 WROXTON RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3000 Wroxton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Albans Road": {
+      "lat": 29.723911,
+      "lng": -95.426296,
+      "matched": "3100 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Amherst Street": {
+      "lat": 29.71594,
+      "lng": -95.426153,
+      "matched": "3100 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Bellaire Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "3100 Bellaire Boulevard",
+      "status": "miss"
+    },
+    "3100 block of Bissonnet Street": {
+      "lat": 29.72541,
+      "lng": -95.42665,
+      "matched": "3100 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Carnegie Street": {
+      "lat": 29.70928,
+      "lng": -95.426042,
+      "matched": "3100 CARNEGIE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Carnegie Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Cason Street": {
+      "lat": 29.707495,
+      "lng": -95.426032,
+      "matched": "3100 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Coleridge Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "3100 Coleridge Street",
+      "status": "miss"
+    },
+    "3100 block of Duke Street": {
+      "lat": 29.712861,
+      "lng": -95.426111,
+      "matched": "3100 DUKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Duke Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Georgetown Street": {
+      "lat": 29.718116,
+      "lng": -95.426183,
+      "matched": "3100 GEORGETOWN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Georgetown Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Glen Haven Boulevard": {
+      "lat": 29.701469,
+      "lng": -95.42628,
+      "matched": "3100 GLEN HAVEN BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3100 Glen Haven Boulevard, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3100 block of Holcombe Boulevard": {
+      "lat": 29.706157,
+      "lng": -95.426725,
+      "matched": "3100 W HOLCOMBE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3100 Holcombe Boulevard, Houston, TX, 77025",
+      "status": "ok"
+    },
+    "3100 block of Jarrard Street": {
+      "lat": 29.716656,
+      "lng": -95.42616,
+      "matched": "3100 JARRARD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Jarrard Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Lafayette Street": {
+      "lat": 29.718804,
+      "lng": -95.426199,
+      "matched": "3100 LAFAYETTE, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Lafayette Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Maroneal Street": {
+      "lat": 29.702305,
+      "lng": -95.426287,
+      "matched": "3100 MARONEAL ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3100 Maroneal Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3100 block of Mercer Street": {
+      "lat": 29.738263,
+      "lng": -95.432225,
+      "matched": "3100 MERCER ST, HOUSTON, TX, 77027",
+      "provider": "census",
+      "query": "3100 Mercer Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3100 block of North Braeswood Boulevard": {
+      "lat": 29.69736,
+      "lng": -95.425837,
+      "matched": "3100 N BRAESWOOD BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3100 North Braeswood Boulevard, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3100 block of Nottingham Street": {
+      "lat": 29.72242,
+      "lng": -95.426259,
+      "matched": "3100 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Pittsburg Street": {
+      "lat": 29.711078,
+      "lng": -95.426076,
+      "matched": "3100 PITTSBURGH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Pittsburg Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Plumb Street": {
+      "lat": 29.719503,
+      "lng": -95.42621,
+      "matched": "3100 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Quenby Street": {
+      "lat": 29.721688,
+      "lng": -95.426245,
+      "matched": "3100 QUENBY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Quenby Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Rice Boulevard": {
+      "lat": 29.717382,
+      "lng": -95.426166,
+      "matched": "3100 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Robinhood Street": {
+      "lat": 29.720966,
+      "lng": -95.426227,
+      "matched": "3100 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Southwest Freeway": {
+      "lat": 29.730917,
+      "lng": -95.424367,
+      "matched": "3100 SOUTHWEST FWY, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "3100 Southwest Freeway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3100 block of Sunset Boulevard": {
+      "lat": 29.723158,
+      "lng": -95.426321,
+      "matched": "3100 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of Tangley Street": {
+      "lat": 29.72024,
+      "lng": -95.426216,
+      "matched": "3100 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of University Boulevard": {
+      "lat": 29.71505,
+      "lng": -95.426019,
+      "matched": "3100 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of West Holcombe Boulevard": {
+      "lat": 29.706157,
+      "lng": -95.426725,
+      "matched": "3100 W HOLCOMBE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3100 West Holcombe Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "3100 block of West Park Drive": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "3100 West Park Drive",
+      "status": "miss"
+    },
+    "3100 block of Wroxton Road": {
+      "lat": 29.724627,
+      "lng": -95.426291,
+      "matched": "3100 WROXTON RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3100 Wroxton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Albans Road": {
+      "lat": 29.723971,
+      "lng": -95.427736,
+      "matched": "3200 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Amherst Street": {
+      "lat": 29.71593,
+      "lng": -95.427575,
+      "matched": "3200 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Bellaire Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "3200 Bellaire Boulevard",
+      "status": "miss"
+    },
+    "3200 block of Bellefontaine Street": {
+      "lat": 29.70309,
+      "lng": -95.427461,
+      "matched": "3200 BELLEFONTAINE ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3200 Bellefontaine Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3200 block of Bissonnet Street": {
+      "lat": 29.72539,
+      "lng": -95.427839,
+      "matched": "3200 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Buffalo Speedway": {
+      "lat": 29.736799,
+      "lng": -95.429968,
+      "matched": "3200 BUFFALO SPEEDWAY, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "3200 Buffalo Speedway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3200 block of Carnegie Street": {
+      "lat": 29.709265,
+      "lng": -95.427568,
+      "matched": "3200 CARNEGIE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Carnegie Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Cason Street": {
+      "lat": 29.707474,
+      "lng": -95.42755,
+      "matched": "3200 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Duke Street": {
+      "lat": 29.712837,
+      "lng": -95.427627,
+      "matched": "3200 DUKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Duke Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Georgetown Street": {
+      "lat": 29.718066,
+      "lng": -95.42772,
+      "matched": "3200 GEORGETOWN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Georgetown Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Nottingham Street": {
+      "lat": 29.722016,
+      "lng": -95.427784,
+      "matched": "3200 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Pittsburg Street": {
+      "lat": 29.71105,
+      "lng": -95.427603,
+      "matched": "3200 PITTSBURGH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Pittsburg Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Plumb Street": {
+      "lat": 29.719045,
+      "lng": -95.427741,
+      "matched": "3200 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Rice Boulevard": {
+      "lat": 29.717065,
+      "lng": -95.427695,
+      "matched": "3200 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Robinhood Street": {
+      "lat": 29.721018,
+      "lng": -95.427769,
+      "matched": "3200 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of Southwest Freeway": {
+      "lat": 29.730287,
+      "lng": -95.428683,
+      "matched": "3200 SOUTHWEST FWY, HOUSTON, TX, 77027",
+      "provider": "census",
+      "query": "3200 Southwest Freeway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3200 block of Sunset Boulevard": {
+      "lat": 29.723002,
+      "lng": -95.42781,
+      "matched": "3200 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of University Boulevard": {
+      "lat": 29.715027,
+      "lng": -95.427669,
+      "matched": "3200 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3200 block of West Holcombe Boulevard": {
+      "lat": 29.706148,
+      "lng": -95.427516,
+      "matched": "3200 W HOLCOMBE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3200 West Holcombe Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of Albans Road": {
+      "lat": 29.723992,
+      "lng": -95.429014,
+      "matched": "3300 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of Amherst Street": {
+      "lat": 29.716059,
+      "lng": -95.428882,
+      "matched": "3300 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of Bissonnet Street": {
+      "lat": 29.725351,
+      "lng": -95.429036,
+      "matched": "3300 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of Cason Street": {
+      "lat": 29.707457,
+      "lng": -95.428735,
+      "matched": "3300 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of Nottingham Street": {
+      "lat": 29.721996,
+      "lng": -95.42898,
+      "matched": "3300 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of Plumb Street": {
+      "lat": 29.719024,
+      "lng": -95.428928,
+      "matched": "3300 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of Robinhood Street": {
+      "lat": 29.721005,
+      "lng": -95.428971,
+      "matched": "3300 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of Sunset Boulevard": {
+      "lat": 29.722995,
+      "lng": -95.429007,
+      "matched": "3300 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of Tangley Street": {
+      "lat": 29.720019,
+      "lng": -95.42896,
+      "matched": "3300 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of University Boulevard": {
+      "lat": 29.715008,
+      "lng": -95.428858,
+      "matched": "3300 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3300 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3300 block of West Holcombe Boulevard": {
+      "lat": 29.706143,
+      "lng": -95.428702,
+      "matched": "3300 W HOLCOMBE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3300 West Holcombe Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Albans Road": {
+      "lat": 29.72397,
+      "lng": -95.430147,
+      "matched": "3400 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Amherst Street": {
+      "lat": 29.716046,
+      "lng": -95.430014,
+      "matched": "3400 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Bissonnet Street": {
+      "lat": 29.725357,
+      "lng": -95.430173,
+      "matched": "3400 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Carnegie Street": {
+      "lat": 29.709231,
+      "lng": -95.4299,
+      "matched": "3400 CARNEGIE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Carnegie Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Cason Street": {
+      "lat": 29.707442,
+      "lng": -95.429866,
+      "matched": "3400 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Duke Street": {
+      "lat": 29.712818,
+      "lng": -95.429953,
+      "matched": "3400 DUKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Duke Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Georgetown Street": {
+      "lat": 29.718023,
+      "lng": -95.430051,
+      "matched": "3400 GEORGETOWN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Georgetown Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Nottingham Street": {
+      "lat": 29.721972,
+      "lng": -95.430124,
+      "matched": "3400 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Plumb Street": {
+      "lat": 29.719013,
+      "lng": -95.430068,
+      "matched": "3400 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Rice Boulevard": {
+      "lat": 29.717029,
+      "lng": -95.43003,
+      "matched": "3400 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Robinhood Street": {
+      "lat": 29.720992,
+      "lng": -95.430107,
+      "matched": "3400 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of Tangley Street": {
+      "lat": 29.719994,
+      "lng": -95.430088,
+      "matched": "3400 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of University Boulevard": {
+      "lat": 29.714988,
+      "lng": -95.429984,
+      "matched": "3400 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3400 block of West Holcombe Boulevard": {
+      "lat": 29.706127,
+      "lng": -95.429838,
+      "matched": "3400 W HOLCOMBE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3400 West Holcombe Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Albans Road": {
+      "lat": 29.723962,
+      "lng": -95.431275,
+      "matched": "3500 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Amherst Street": {
+      "lat": 29.716032,
+      "lng": -95.431141,
+      "matched": "3500 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Bissonnet Street": {
+      "lat": 29.725347,
+      "lng": -95.431292,
+      "matched": "3500 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Corondo Court": {
+      "lat": 29.706879,
+      "lng": -95.430982,
+      "matched": "3500 CORONDO CT, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Corondo Court, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Georgetown Street": {
+      "lat": 29.718006,
+      "lng": -95.431168,
+      "matched": "3500 GEORGETOWN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Georgetown Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Nottingham Street": {
+      "lat": 29.721965,
+      "lng": -95.431256,
+      "matched": "3500 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Plumb Street": {
+      "lat": 29.718994,
+      "lng": -95.431187,
+      "matched": "3500 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Rice Boulevard": {
+      "lat": 29.717014,
+      "lng": -95.431162,
+      "matched": "3500 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Richmond Avenue": {
+      "lat": 29.733613,
+      "lng": -95.43122,
+      "matched": "3500 RICHMOND AVE, HOUSTON, TX, 77046",
+      "provider": "census",
+      "query": "3500 Richmond Avenue, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3500 block of Robinhood Street": {
+      "lat": 29.720977,
+      "lng": -95.431229,
+      "matched": "3500 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Southwest Freeway": {
+      "lat": 29.728911,
+      "lng": -95.432087,
+      "matched": "3500, Southwest Freeway, Greenway / Upper Kirby, Greenway, Houston, Harris County, Texas, 77027, United States",
+      "provider": "nominatim",
+      "query": "3500 Southwest Freeway, Houston, Texas",
+      "status": "outside"
+    },
+    "3500 block of Sunset Boulevard": {
+      "lat": 29.722951,
+      "lng": -95.431267,
+      "matched": "3500 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of Tangley Street": {
+      "lat": 29.719981,
+      "lng": -95.431205,
+      "matched": "3500 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of University Boulevard": {
+      "lat": 29.714982,
+      "lng": -95.43113,
+      "matched": "3500 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3500 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3500 block of West Holcombe Boulevard": {
+      "lat": 29.706144,
+      "lng": -95.430959,
+      "matched": "3500, West Holcombe Boulevard, Braeswood, Houston, Harris County, Texas, 77025, United States",
+      "provider": "nominatim",
+      "query": "3500 West Holcombe Boulevard, Houston, Texas",
+      "status": "ok"
+    },
+    "3600 block of Amherst Street": {
+      "lat": 29.716013,
+      "lng": -95.432261,
+      "matched": "3600 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Bellaire Boulevard": {
+      "lat": 29.706096,
+      "lng": -95.433261,
+      "matched": "3600 BELLAIRE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3600 Bellaire Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Bissonnet Street": {
+      "lat": 29.725338,
+      "lng": -95.432412,
+      "matched": "3600 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Carnegie Street": {
+      "lat": 29.709209,
+      "lng": -95.432151,
+      "matched": "3600 CARNEGIE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Carnegie Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Cason Street": {
+      "lat": 29.707519,
+      "lng": -95.432119,
+      "matched": "3600 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Corondo Court": {
+      "lat": 29.706856,
+      "lng": -95.43211,
+      "matched": "3600 CORONDO CT, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Corondo Court, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Duke Street": {
+      "lat": 29.712791,
+      "lng": -95.432213,
+      "matched": "3600 DUKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Duke Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Georgetown Street": {
+      "lat": 29.717991,
+      "lng": -95.43229,
+      "matched": "3600 GEORGETOWN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Georgetown Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Nottingham Street": {
+      "lat": 29.721954,
+      "lng": -95.432369,
+      "matched": "3600 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Plumb Street": {
+      "lat": 29.718988,
+      "lng": -95.432323,
+      "matched": "3600 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Rice Boulevard": {
+      "lat": 29.717013,
+      "lng": -95.432273,
+      "matched": "3600 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Robinhood Street": {
+      "lat": 29.720972,
+      "lng": -95.432352,
+      "matched": "3600 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Sunset Boulevard": {
+      "lat": 29.722936,
+      "lng": -95.432381,
+      "matched": "3600 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of Tangley Street": {
+      "lat": 29.719974,
+      "lng": -95.432328,
+      "matched": "3600 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of University Boulevard": {
+      "lat": 29.714966,
+      "lng": -95.432246,
+      "matched": "3600 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3600 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3600 block of West Holcombe Boulevard": {
+      "lat": 29.706121,
+      "lng": -95.432089,
+      "matched": "3600 W HOLCOMBE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3600 West Holcombe Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Albans Road": {
+      "lat": 29.723758,
+      "lng": -95.433536,
+      "matched": "3700 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Arnold Street": {
+      "lat": 29.720384,
+      "lng": -95.433492,
+      "matched": "3700 ARNOLD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Arnold Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Bellaire Boulevard": {
+      "lat": 29.70609,
+      "lng": -95.433722,
+      "matched": "3700 BELLAIRE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3700 Bellaire Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Bissonnet Street": {
+      "lat": 29.725177,
+      "lng": -95.433625,
+      "matched": "3700 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Edloe Street": {
+      "lat": 29.717929,
+      "lng": -95.433624,
+      "matched": "3700, Edloe Street, West University Place, Harris County, Texas, 77005, United States",
+      "provider": "nominatim",
+      "query": "3700 Edloe Street, West University Place, Texas",
+      "status": "ok"
+    },
+    "3700 block of Georgetown Street": {
+      "lat": 29.717905,
+      "lng": -95.433614,
+      "matched": "3700 GEORGETOWN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Georgetown Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Nottingham Street": {
+      "lat": 29.722082,
+      "lng": -95.433521,
+      "matched": "3700 NOTTINGHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Nottingham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Plumb Street": {
+      "lat": 29.718689,
+      "lng": -95.433466,
+      "matched": "3700 PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Rice Boulevard": {
+      "lat": 29.716987,
+      "lng": -95.43391,
+      "matched": "3700 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Robinhood Street": {
+      "lat": 29.721234,
+      "lng": -95.433508,
+      "matched": "3700 ROBINHOOD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Robinhood Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Sewanee Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "3700 Sewanee Street",
+      "status": "miss"
+    },
+    "3700 block of Southwest Freeway": {
+      "lat": 29.73036,
+      "lng": -95.434718,
+      "matched": "Lakewood Church Central Campus, 3700, Southwest Freeway, Greenway / Upper Kirby, Greenway, Houston, Harris County, Texas, 77027, United States",
+      "provider": "nominatim",
+      "query": "3700 Southwest Freeway, Houston, Texas",
+      "status": "outside"
+    },
+    "3700 block of Sunset Boulevard": {
+      "lat": 29.722932,
+      "lng": -95.433563,
+      "matched": "3700 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Tangley Street": {
+      "lat": 29.719529,
+      "lng": -95.433483,
+      "matched": "3700 TANGLEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Tangley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of University Boulevard": {
+      "lat": 29.71496,
+      "lng": -95.433893,
+      "matched": "3700 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3700 block of Westpark Drive": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "3700 Westpark Drive",
+      "status": "miss"
+    },
+    "3700 block of Wroxton Road": {
+      "lat": 29.724637,
+      "lng": -95.433542,
+      "matched": "3700 WROXTON RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3700 Wroxton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Amherst Street": {
+      "lat": 29.715418,
+      "lng": -95.437436,
+      "matched": "3800 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Arnold Street": {
+      "lat": 29.719952,
+      "lng": -95.438241,
+      "matched": "3800 ARNOLD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Arnold Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Bellaire Boulevard": {
+      "lat": 29.70607,
+      "lng": -95.437832,
+      "matched": "3800 BELLAIRE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3800 Bellaire Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Bissonnet Street": {
+      "lat": 29.723139,
+      "lng": -95.437629,
+      "matched": "3800 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Browning Street": {
+      "lat": 29.720791,
+      "lng": -95.437645,
+      "matched": "3800 BROWNING ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Browning Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Buffalo Speedway": {
+      "lat": 29.732054,
+      "lng": -95.42871,
+      "matched": "3800 BUFFALO SPEEDWAY, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "3800 Buffalo Speedway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3800 block of Byron Street": {
+      "lat": 29.712337,
+      "lng": -95.437968,
+      "matched": "3800 BYRON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Byron Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Cartwright Road": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "3800 Cartwright Road",
+      "status": "miss"
+    },
+    "3800 block of Case Street": {
+      "lat": 29.71304,
+      "lng": -95.437988,
+      "matched": "3800 CASE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Case Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Coleridge Street": {
+      "lat": 29.718313,
+      "lng": -95.437587,
+      "matched": "3800 COLERIDGE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Coleridge Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Law Street": {
+      "lat": 29.723649,
+      "lng": -95.439098,
+      "matched": "3800 LAW ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Law Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Marquette Street": {
+      "lat": 29.710196,
+      "lng": -95.437936,
+      "matched": "3800 MARQUETTE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Marquette Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Milton Street": {
+      "lat": 29.716165,
+      "lng": -95.437449,
+      "matched": "3800 MILTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Milton Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Northwestern Street": {
+      "lat": 29.721609,
+      "lng": -95.43813,
+      "matched": "3800 NORTHWESTERN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Northwestern Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Oberlin Street": {
+      "lat": 29.711635,
+      "lng": -95.437979,
+      "matched": "3800 OBERLIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Oberlin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Rice Boulevard": {
+      "lat": 29.716902,
+      "lng": -95.437452,
+      "matched": "3800 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Riley Street": {
+      "lat": 29.708784,
+      "lng": -95.437953,
+      "matched": "3800 RILEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Riley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Ruskin Street": {
+      "lat": 29.708078,
+      "lng": -95.437945,
+      "matched": "3800 RUSKIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Ruskin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Southwestern Street": {
+      "lat": 29.709491,
+      "lng": -95.437931,
+      "matched": "3800 SOUTHWESTERN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Southwestern Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Sunset Boulevard": {
+      "lat": 29.722442,
+      "lng": -95.437743,
+      "matched": "3800 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of Tennyson Street": {
+      "lat": 29.717609,
+      "lng": -95.437494,
+      "matched": "3800 TENNYSON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3800 Tennyson Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3800 block of University Boulevard": {
+      "lat": 29.715016,
+      "lng": -95.437875,
+      "matched": "3800, University Boulevard, Houston, Harris County, Texas, 77005, United States",
+      "provider": "nominatim",
+      "query": "3800 University Boulevard, West University Place, Texas",
+      "status": "ok"
+    },
+    "3800 block of Weslayan Street": {
+      "lat": 29.731658,
+      "lng": -95.441527,
+      "matched": "3800 WESLAYAN ST, HOUSTON, TX, 77027",
+      "provider": "census",
+      "query": "3800 Weslayan Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3900 block of Amherst Street": {
+      "lat": 29.715391,
+      "lng": -95.439577,
+      "matched": "3900 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Arnold Street": {
+      "lat": 29.719931,
+      "lng": -95.439661,
+      "matched": "3900 ARNOLD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Arnold Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Bellaire Boulevard": {
+      "lat": 29.706046,
+      "lng": -95.439721,
+      "matched": "3900 BELLAIRE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "3900 Bellaire Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Bissonnet Street": {
+      "lat": 29.722275,
+      "lng": -95.439325,
+      "matched": "3900 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Browning Street": {
+      "lat": 29.720763,
+      "lng": -95.439676,
+      "matched": "3900 BROWNING ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Browning Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Case Street": {
+      "lat": 29.713018,
+      "lng": -95.439536,
+      "matched": "3900 CASE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Case Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Coleridge Street": {
+      "lat": 29.718282,
+      "lng": -95.439628,
+      "matched": "3900 COLERIDGE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Coleridge Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Drake Street": {
+      "lat": 29.724971,
+      "lng": -95.439692,
+      "matched": "3900 DRAKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Drake Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Law Street": {
+      "lat": 29.724295,
+      "lng": -95.440088,
+      "matched": "3900 LAW ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Law Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Marlowe Street": {
+      "lat": 29.719102,
+      "lng": -95.439646,
+      "matched": "3900 MARLOWE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Marlowe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Marquette Street": {
+      "lat": 29.710181,
+      "lng": -95.439484,
+      "matched": "3900 MARQUETTE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Marquette Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Milton Street": {
+      "lat": 29.716144,
+      "lng": -95.439583,
+      "matched": "3900 MILTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Milton Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Northwestern Street": {
+      "lat": 29.721699,
+      "lng": -95.439708,
+      "matched": "3900 NORTHWESTERN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Northwestern Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Oberlin Street": {
+      "lat": 29.711609,
+      "lng": -95.439516,
+      "matched": "3900 OBERLIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Oberlin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Rice Boulevard": {
+      "lat": 29.71686,
+      "lng": -95.439604,
+      "matched": "3900 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Riley Street": {
+      "lat": 29.708767,
+      "lng": -95.43946,
+      "matched": "3900 RILEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Riley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Ruskin Street": {
+      "lat": 29.708058,
+      "lng": -95.43985,
+      "matched": "3900 RUSKIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Ruskin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Southwest Freeway": {
+      "lat": 29.729341,
+      "lng": -95.441122,
+      "matched": "3900 SOUTHWEST FWY, HOUSTON, TX, 77027",
+      "provider": "census",
+      "query": "3900 Southwest Freeway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3900 block of Southwestern Street": {
+      "lat": 29.709462,
+      "lng": -95.439471,
+      "matched": "3900 SOUTHWESTERN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Southwestern Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Swarthmore Street": {
+      "lat": 29.713816,
+      "lng": -95.439553,
+      "matched": "3900 SWARTHMORE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Swarthmore Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Tennyson Street": {
+      "lat": 29.717566,
+      "lng": -95.439616,
+      "matched": "3900 TENNYSON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Tennyson Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of University Boulevard": {
+      "lat": 29.714602,
+      "lng": -95.439566,
+      "matched": "3900 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Villanova Street": {
+      "lat": 29.710898,
+      "lng": -95.439503,
+      "matched": "3900 VILLANOVA ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "3900 Villanova Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "3900 block of Weslayan Street": {
+      "lat": 29.730632,
+      "lng": -95.441519,
+      "matched": "3900 WESLAYAN ST, HOUSTON, TX, 77027",
+      "provider": "census",
+      "query": "3900 Weslayan Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "3900 block of Westpark Drive": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "3900 Westpark Drive",
+      "status": "miss"
+    },
+    "4000 block of Amherst Street": {
+      "lat": 29.715345,
+      "lng": -95.441233,
+      "matched": "4000 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Arnold Street": {
+      "lat": 29.719551,
+      "lng": -95.441307,
+      "matched": "4000 ARNOLD ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Arnold Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Bellaire Boulevard": {
+      "lat": 29.706028,
+      "lng": -95.441052,
+      "matched": "4000 BELLAIRE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "4000 Bellaire Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Bellefontaine Street": {
+      "lat": 29.70332,
+      "lng": -95.440228,
+      "matched": "4000 BELLEFONTAINE ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "4000 Bellefontaine Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "4000 block of Bissonnet Street": {
+      "lat": 29.721262,
+      "lng": -95.441359,
+      "matched": "4000 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Browning Street": {
+      "lat": 29.720257,
+      "lng": -95.442111,
+      "matched": "4000 BROWNING ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Browning Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Byron Street": {
+      "lat": 29.712292,
+      "lng": -95.441173,
+      "matched": "4000 BYRON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Byron Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Case Street": {
+      "lat": 29.712997,
+      "lng": -95.441188,
+      "matched": "4000 CASE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Case Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Coleridge Street": {
+      "lat": 29.718164,
+      "lng": -95.441292,
+      "matched": "4000 COLERIDGE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Coleridge Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Gramercy Street": {
+      "lat": 29.704227,
+      "lng": -95.441483,
+      "matched": "4000 GRAMERCY ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "4000 Gramercy Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "4000 block of Marlowe Street": {
+      "lat": 29.718832,
+      "lng": -95.441291,
+      "matched": "4000 MARLOWE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Marlowe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Marquette Street": {
+      "lat": 29.710166,
+      "lng": -95.441142,
+      "matched": "4000 MARQUETTE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Marquette Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Milton Street": {
+      "lat": 29.716051,
+      "lng": -95.441268,
+      "matched": "4000 MILTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Milton Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of North Boulevard": {
+      "lat": 29.823317,
+      "lng": -95.379208,
+      "matched": "4000 NORTH FWY, HOUSTON, TX, 77022",
+      "provider": "census",
+      "query": "4000 North Boulevard, Houston, TX",
+      "status": "outside"
+    },
+    "4000 block of Oberlin Street": {
+      "lat": 29.711589,
+      "lng": -95.441164,
+      "matched": "4000 OBERLIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Oberlin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Rice Boulevard": {
+      "lat": 29.716753,
+      "lng": -95.441258,
+      "matched": "4000 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Riley Street": {
+      "lat": 29.708491,
+      "lng": -95.441123,
+      "matched": "4000 RILEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Riley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Ruskin Street": {
+      "lat": 29.707663,
+      "lng": -95.441089,
+      "matched": "4000 RUSKIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Ruskin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Southwest Freeway": {
+      "lat": 29.729349,
+      "lng": -95.441501,
+      "matched": "4000 SOUTHWEST FWY, HOUSTON, TX, 77027",
+      "provider": "census",
+      "query": "4000 Southwest Freeway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "4000 block of Southwestern Street": {
+      "lat": 29.709443,
+      "lng": -95.441123,
+      "matched": "4000 SOUTHWESTERN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Southwestern Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Swarthmore Street": {
+      "lat": 29.713793,
+      "lng": -95.441201,
+      "matched": "4000 SWARTHMORE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Swarthmore Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Tennyson Street": {
+      "lat": 29.717401,
+      "lng": -95.441271,
+      "matched": "4000 TENNYSON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Tennyson Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of University Boulevard": {
+      "lat": 29.714584,
+      "lng": -95.441213,
+      "matched": "4000 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of Villanova Street": {
+      "lat": 29.710889,
+      "lng": -95.441165,
+      "matched": "4000 VILLANOVA ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4000 Villanova Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4000 block of West Park Drive": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4000 West Park Drive",
+      "status": "miss"
+    },
+    "4100 block of Albans Road": {
+      "lat": 29.723927,
+      "lng": -95.443165,
+      "matched": "4100 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Amherst Street": {
+      "lat": 29.715383,
+      "lng": -95.443006,
+      "matched": "4100 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Bellaire Boulevard": {
+      "lat": 29.706003,
+      "lng": -95.442853,
+      "matched": "4100 BELLAIRE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "4100 Bellaire Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Bissonnet Street": {
+      "lat": 29.720365,
+      "lng": -95.443119,
+      "matched": "4100 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Byron Street": {
+      "lat": 29.712507,
+      "lng": -95.442953,
+      "matched": "4100 BYRON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Byron Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Case Street": {
+      "lat": 29.713221,
+      "lng": -95.442968,
+      "matched": "4100 CASE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Case Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Cason Street": {
+      "lat": 29.706889,
+      "lng": -95.442864,
+      "matched": "4100 CASON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Cason Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Childress Street": {
+      "lat": 29.726868,
+      "lng": -95.443212,
+      "matched": "4100 CHILDRESS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Childress Street, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "4100 block of Dartmouth Street": {
+      "lat": 29.723219,
+      "lng": -95.443155,
+      "matched": "4100 DARTMOUTH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Dartmouth Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Lehigh Street": {
+      "lat": 29.721795,
+      "lng": -95.443133,
+      "matched": "4100 LEHIGH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Lehigh Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Marlowe Street": {
+      "lat": 29.719333,
+      "lng": -95.443086,
+      "matched": "4100 MARLOWE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Marlowe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Marquette Street": {
+      "lat": 29.710158,
+      "lng": -95.442907,
+      "matched": "4100 MARQUETTE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Marquette Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Milton Street": {
+      "lat": 29.716089,
+      "lng": -95.443021,
+      "matched": "4100 MILTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Milton Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Oberlin Street": {
+      "lat": 29.711812,
+      "lng": -95.442944,
+      "matched": "4100 OBERLIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Oberlin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Rice Boulevard": {
+      "lat": 29.716824,
+      "lng": -95.442947,
+      "matched": "4100 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Riley Street": {
+      "lat": 29.708499,
+      "lng": -95.442869,
+      "matched": "4100 RILEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Riley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Ruskin Street": {
+      "lat": 29.70769,
+      "lng": -95.442863,
+      "matched": "4100 RUSKIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Ruskin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Sunset Boulevard": {
+      "lat": 29.722512,
+      "lng": -95.44314,
+      "matched": "4100 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Swarthmore Street": {
+      "lat": 29.713865,
+      "lng": -95.442886,
+      "matched": "4100 SWARTHMORE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Swarthmore Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Tennyson Street": {
+      "lat": 29.717685,
+      "lng": -95.443052,
+      "matched": "4100 TENNYSON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Tennyson Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of University Boulevard": {
+      "lat": 29.714636,
+      "lng": -95.44296,
+      "matched": "4100 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4100 block of Villanova Street": {
+      "lat": 29.710978,
+      "lng": -95.442933,
+      "matched": "4100 VILLANOVA ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4100 Villanova Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Albans Road": {
+      "lat": 29.723908,
+      "lng": -95.444681,
+      "matched": "4200 ALBANS RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Albans Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Amherst Street": {
+      "lat": 29.715337,
+      "lng": -95.445377,
+      "matched": "4200 AMHERST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Amherst Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Bellaire Boulevard": {
+      "lat": 29.705999,
+      "lng": -95.445168,
+      "matched": "4200 BELLAIRE BLVD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "4200 Bellaire Boulevard, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Bissonnet Street": {
+      "lat": 29.719264,
+      "lng": -95.445269,
+      "matched": "4200 BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Brompton Road": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4200 Brompton Road",
+      "status": "miss"
+    },
+    "4200 block of Byron Street": {
+      "lat": 29.712483,
+      "lng": -95.445317,
+      "matched": "4200 BYRON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Byron Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Case Street": {
+      "lat": 29.713193,
+      "lng": -95.445331,
+      "matched": "4200 CASE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Case Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Dartmouth Street": {
+      "lat": 29.723198,
+      "lng": -95.444666,
+      "matched": "4200 DARTMOUTH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Dartmouth Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Emory Street": {
+      "lat": 29.721052,
+      "lng": -95.444628,
+      "matched": "4200 EMORY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Emory Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Judson Street": {
+      "lat": 29.720344,
+      "lng": -95.444594,
+      "matched": "4200 JUDSON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Judson Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Law Street": {
+      "lat": 29.724616,
+      "lng": -95.444698,
+      "matched": "4200 LAW ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Law Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Lehigh Street": {
+      "lat": 29.721764,
+      "lng": -95.444636,
+      "matched": "4200 LEHIGH ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Lehigh Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Marquette Street": {
+      "lat": 29.71013,
+      "lng": -95.445267,
+      "matched": "4200 MARQUETTE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Marquette Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Milton Street": {
+      "lat": 29.716047,
+      "lng": -95.445397,
+      "matched": "4200 MILTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Milton Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Oberlin Street": {
+      "lat": 29.711771,
+      "lng": -95.445307,
+      "matched": "4200 OBERLIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Oberlin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Rice Boulevard": {
+      "lat": 29.716843,
+      "lng": -95.445406,
+      "matched": "4200 RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Riley Street": {
+      "lat": 29.708483,
+      "lng": -95.445237,
+      "matched": "4200 RILEY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Riley Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Ruskin Street": {
+      "lat": 29.707672,
+      "lng": -95.445218,
+      "matched": "4200 RUSKIN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Ruskin Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Southwestern Street": {
+      "lat": 29.709316,
+      "lng": -95.445255,
+      "matched": "4200 SOUTHWESTERN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Southwestern Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Sunset Boulevard": {
+      "lat": 29.722488,
+      "lng": -95.444651,
+      "matched": "4200 SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Swarthmore Street": {
+      "lat": 29.713908,
+      "lng": -95.445346,
+      "matched": "4200 SWARTHMORE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Swarthmore Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Tennyson Street": {
+      "lat": 29.717645,
+      "lng": -95.445428,
+      "matched": "4200 TENNYSON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Tennyson Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of University Boulevard": {
+      "lat": 29.714625,
+      "lng": -95.445363,
+      "matched": "4200 UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4200 block of Villanova Street": {
+      "lat": 29.710968,
+      "lng": -95.445293,
+      "matched": "4200 VILLANOVA ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Villanova Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4300 block of Bellaire Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4300 Bellaire Boulevard",
+      "status": "miss"
+    },
+    "4300 block of Bissonnet Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4300 Bissonnet Street",
+      "status": "miss"
+    },
+    "4300 block of Childress Street": {
+      "lat": 29.725184,
+      "lng": -95.447265,
+      "matched": "4300 CHILDRESS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4300 Childress Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "4400 block of Bellaire Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4400 Bellaire Boulevard",
+      "status": "miss"
+    },
+    "4400 block of Bissonnet Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4400 Bissonnet Street",
+      "status": "miss"
+    },
+    "4500 block of Bellaire Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4500 Bellaire Boulevard",
+      "status": "miss"
+    },
+    "4500 block of Bissonnet Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4500 Bissonnet Street",
+      "status": "miss"
+    },
+    "4600 block of Bellaire Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4600 Bellaire Boulevard",
+      "status": "miss"
+    },
+    "4600 block of Bissonnet Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4600 Bissonnet Street",
+      "status": "miss"
+    },
+    "4700 block of Beechnut Street": {
+      "lat": 29.689305,
+      "lng": -95.459513,
+      "matched": "4700 BEECHNUT ST, HOUSTON, TX, 77096",
+      "provider": "census",
+      "query": "4700 Beechnut Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "4700 block of Bissonnet Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4700 Bissonnet Street",
+      "status": "miss"
+    },
+    "4700 block of Kirby Drive": {
+      "lat": 29.730142,
+      "lng": -95.41871,
+      "matched": "4700 KIRBY DR, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "4700 Kirby Drive, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "4700 block of Pine Street": {
+      "lat": 29.837454,
+      "lng": -95.514128,
+      "matched": "4700, Pine Timbers Street, Spring Branch, Langwood, Houston, Harris County, Texas, 77041, United States",
+      "provider": "nominatim",
+      "query": "4700 Pine Street, Houston, Texas",
+      "status": "outside"
+    },
+    "4700 block of Robinhood Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4700 Robinhood Street",
+      "status": "miss"
+    },
+    "4900 block of Buffalo Speedway": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "4900 Buffalo Speedway",
+      "status": "miss"
+    },
+    "4900 block of Kirby Drive": {
+      "lat": 29.728537,
+      "lng": -95.418687,
+      "matched": "4900 KIRBY DR, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "4900 Kirby Drive, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "4900 block of Weslayan Street": {
+      "lat": 29.728437,
+      "lng": -95.441471,
+      "matched": "4900 WESLAYAN ST, HOUSTON, TX, 77027",
+      "provider": "census",
+      "query": "4900 Weslayan Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "5000 block of Bellaire Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5000 Bellaire Boulevard",
+      "status": "miss"
+    },
+    "5000 block of Buffalo Speedway": {
+      "lat": 29.729432,
+      "lng": -95.428103,
+      "matched": "5000 BUFFALO SPEEDWAY, HOUSTON, TX, 77027",
+      "provider": "census",
+      "query": "5000 Buffalo Speedway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "5000 block of Kirby Drive": {
+      "lat": 29.727592,
+      "lng": -95.418671,
+      "matched": "5000 KIRBY DR, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "5000 Kirby Drive, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "5000 block of Weslayan Street": {
+      "lat": 29.727693,
+      "lng": -95.441445,
+      "matched": "5000 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5000 Weslayan Street, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "5100 block of Buffalo Speedway": {
+      "lat": 29.728309,
+      "lng": -95.428016,
+      "matched": "5100 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5100 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "5100 block of Childress Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5100 Childress Street",
+      "status": "miss"
+    },
+    "5100 block of Kirby Drive": {
+      "lat": 29.727144,
+      "lng": -95.418668,
+      "matched": "5100 KIRBY DR, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "5100 Kirby Drive, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "5100 block of Weslayan Street": {
+      "lat": 29.726894,
+      "lng": -95.441452,
+      "matched": "5100 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5100 Weslayan Street, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "5200 block of Buffalo Speedway": {
+      "lat": 29.726655,
+      "lng": -95.427856,
+      "matched": "5200 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5200 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "5200 block of Kirby Drive": {
+      "lat": 29.7263,
+      "lng": -95.418667,
+      "matched": "5200 KIRBY DR, HOUSTON, TX, 77098",
+      "provider": "census",
+      "query": "5200 Kirby Drive, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "5200 block of Weslayan Street": {
+      "lat": 29.726113,
+      "lng": -95.441434,
+      "matched": "5200 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5200 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5200 block of Westchester Street": {
+      "lat": 29.726385,
+      "lng": -95.430198,
+      "matched": "5200 WESTCHESTER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5200 Westchester Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5300 block of Belmont Street": {
+      "lat": 29.724978,
+      "lng": -95.424723,
+      "matched": "5300, Belmont Street, West University Place, Harris County, Texas, 77005, United States",
+      "provider": "nominatim",
+      "query": "5300 Belmont Street, West University Place, Texas",
+      "status": "ok"
+    },
+    "5300 block of Buffalo Speedway": {
+      "lat": 29.725276,
+      "lng": -95.427834,
+      "matched": "5300 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5300 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5300 block of Community Drive": {
+      "lat": 29.724461,
+      "lng": -95.447246,
+      "matched": "5300 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5300 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5300 block of Kirby Drive": {
+      "lat": 29.725431,
+      "lng": -95.418645,
+      "matched": "5300 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5300 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5300 block of Mercer Street": {
+      "lat": 29.724972,
+      "lng": -95.432408,
+      "matched": "5300 MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5300 Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5300 block of Rutgers Street": {
+      "lat": 29.725235,
+      "lng": -95.429036,
+      "matched": "5300 RUTGERS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5300 Rutgers Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5300 block of Sewanee Street": {
+      "lat": 29.725232,
+      "lng": -95.431291,
+      "matched": "5300 SEWANEE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5300 Sewanee Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5300 block of South Rice Avenue": {
+      "lat": 29.724916,
+      "lng": -95.468237,
+      "matched": "5300 S RICE AVE, HOUSTON, TX, 77081",
+      "provider": "census",
+      "query": "5300 South Rice Avenue, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "5300 block of Wakeforest Street": {
+      "lat": 29.724896,
+      "lng": -95.422022,
+      "matched": "5300, Wakeforest Street, West University Place, Harris County, Texas, 77005, United States",
+      "provider": "nominatim",
+      "query": "5300 Wakeforest Street, West University Place, Texas",
+      "status": "ok"
+    },
+    "5300 block of Weslayan Street": {
+      "lat": 29.724438,
+      "lng": -95.441398,
+      "matched": "5300 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5300 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5300 block of Westchester Street": {
+      "lat": 29.725243,
+      "lng": -95.430171,
+      "matched": "5300 WESTCHESTER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5300 Westchester Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5400 block of Academy Street": {
+      "lat": 29.723336,
+      "lng": -95.443156,
+      "matched": "5400 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5400 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5400 block of Bellaire Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5400 Bellaire Boulevard",
+      "status": "miss"
+    },
+    "5400 block of Belmont Street": {
+      "lat": 29.723816,
+      "lng": -95.424853,
+      "matched": "5400 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5400 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5400 block of Buffalo Speedway": {
+      "lat": 29.723833,
+      "lng": -95.427809,
+      "matched": "5400 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5400 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5400 block of Community Drive": {
+      "lat": 29.723273,
+      "lng": -95.447219,
+      "matched": "5400 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5400 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5400 block of Edloe Street": {
+      "lat": 29.723589,
+      "lng": -95.433523,
+      "matched": "5400 EDLOE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5400 Edloe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5400 block of Kirby Drive": {
+      "lat": 29.723846,
+      "lng": -95.418607,
+      "matched": "5400 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5400 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5400 block of Rutgers Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5400 Rutgers Street",
+      "status": "miss"
+    },
+    "5400 block of Sewanee Street": {
+      "lat": 29.723846,
+      "lng": -95.431273,
+      "matched": "5400 SEWANEE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5400 Sewanee Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5400 block of Wakeforest Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5400 Wakeforest Street",
+      "status": "miss"
+    },
+    "5400 block of Weslayan Street": {
+      "lat": 29.723534,
+      "lng": -95.441377,
+      "matched": "5400 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5400 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5400 block of Westchester Street": {
+      "lat": 29.723857,
+      "lng": -95.430147,
+      "matched": "5400 WESTCHESTER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5400 Westchester Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5500 block of Academy Street": {
+      "lat": 29.722398,
+      "lng": -95.443138,
+      "matched": "5500 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5500 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5500 block of Auden Street": {
+      "lat": 29.722761,
+      "lng": -95.437559,
+      "matched": "5500 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5500 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5500 block of Belmont Street": {
+      "lat": 29.723498,
+      "lng": -95.424848,
+      "matched": "5500 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5500 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5500 block of Buffalo Speedway": {
+      "lat": 29.722886,
+      "lng": -95.427808,
+      "matched": "5500 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5500 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5500 block of College Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5500 College Street",
+      "status": "miss"
+    },
+    "5500 block of Community Drive": {
+      "lat": 29.722327,
+      "lng": -95.447198,
+      "matched": "5500 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5500 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5500 block of Edloe Street": {
+      "lat": 29.722814,
+      "lng": -95.433557,
+      "matched": "5500 EDLOE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5500 Edloe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5500 block of Kirby Drive": {
+      "lat": 29.723045,
+      "lng": -95.418586,
+      "matched": "5500 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5500 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5500 block of Mercer Street": {
+      "lat": 29.722821,
+      "lng": -95.43238,
+      "matched": "5500 MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5500 Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5500 block of Simmons Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5500 Simmons Street",
+      "status": "miss"
+    },
+    "5500 block of Wakeforest Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5500 Wakeforest Street",
+      "status": "miss"
+    },
+    "5500 block of Weslayan Street": {
+      "lat": 29.72263,
+      "lng": -95.441361,
+      "matched": "5500 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5500 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5600 block of Academy Street": {
+      "lat": 29.72168,
+      "lng": -95.443129,
+      "matched": "5600 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5600 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5600 block of Auden Street": {
+      "lat": 29.721912,
+      "lng": -95.437655,
+      "matched": "5600 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5600 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5600 block of Belmont Street": {
+      "lat": 29.722323,
+      "lng": -95.424825,
+      "matched": "5600 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5600 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5600 block of Buffalo Speedway": {
+      "lat": 29.721903,
+      "lng": -95.427783,
+      "matched": "5600 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5600 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5600 block of Community Drive": {
+      "lat": 29.721609,
+      "lng": -95.447185,
+      "matched": "5600 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5600 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5600 block of Kirby Drive": {
+      "lat": 29.722227,
+      "lng": -95.418599,
+      "matched": "5600 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5600 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5600 block of Weslayan Street": {
+      "lat": 29.720631,
+      "lng": -95.441324,
+      "matched": "5600 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5600 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5600 block of West Loop South": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5600 West Loop South",
+      "status": "miss"
+    },
+    "5700 block of Academy Street": {
+      "lat": 29.720287,
+      "lng": -95.443094,
+      "matched": "5700 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5700 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5700 block of Belmont Street": {
+      "lat": 29.720874,
+      "lng": -95.424798,
+      "matched": "5700 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5700 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5700 block of Buffalo Speedway": {
+      "lat": 29.720827,
+      "lng": -95.427756,
+      "matched": "5700 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5700 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5700 block of Community Drive": {
+      "lat": 29.719442,
+      "lng": -95.447132,
+      "matched": "5700 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5700 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5700 block of Kirby Drive": {
+      "lat": 29.721074,
+      "lng": -95.418572,
+      "matched": "5700 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5700 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5700 block of Mercer Street": {
+      "lat": 29.720858,
+      "lng": -95.432349,
+      "matched": "5700 MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5700 Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5700 block of Newcastle Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5700 Newcastle Street",
+      "status": "miss"
+    },
+    "5700 block of Sewanee Street": {
+      "lat": 29.720862,
+      "lng": -95.431227,
+      "matched": "5700 SEWANEE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5700 Sewanee Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5700 block of Wakeforest Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5700 Wakeforest Street",
+      "status": "miss"
+    },
+    "5700 block of Weslayan Street": {
+      "lat": 29.72015,
+      "lng": -95.441316,
+      "matched": "5700 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5700 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Academy Street": {
+      "lat": 29.719218,
+      "lng": -95.443083,
+      "matched": "5800 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Arnold Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5800 Arnold Street",
+      "status": "miss"
+    },
+    "5800 block of Auden Street": {
+      "lat": 29.720675,
+      "lng": -95.437641,
+      "matched": "5800 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Buffalo Speedway": {
+      "lat": 29.719906,
+      "lng": -95.427747,
+      "matched": "5800 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Charlotte Street": {
+      "lat": 29.720337,
+      "lng": -95.421776,
+      "matched": "5800 CHARLOTTE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Charlotte Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Community Drive": {
+      "lat": 29.718753,
+      "lng": -95.447114,
+      "matched": "5800 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Fordham Street": {
+      "lat": 29.720365,
+      "lng": -95.420161,
+      "matched": "5800 FORDHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Fordham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Kirby Drive": {
+      "lat": 29.720391,
+      "lng": -95.418573,
+      "matched": "5800 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Lake Street": {
+      "lat": 29.720374,
+      "lng": -95.419375,
+      "matched": "5800 LAKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Lake Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Rutgers Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5800 Rutgers Street",
+      "status": "miss"
+    },
+    "5800 block of Sewanee Street": {
+      "lat": 29.719866,
+      "lng": -95.431204,
+      "matched": "5800 SEWANEE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Sewanee Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of Wakeforest Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5800 Wakeforest Street",
+      "status": "miss"
+    },
+    "5800 block of Weslayan Street": {
+      "lat": 29.718884,
+      "lng": -95.441291,
+      "matched": "5800 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5800 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5800 block of West Loop South": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5800 West Loop South",
+      "status": "miss"
+    },
+    "5900 block of Academy Street": {
+      "lat": 29.71839,
+      "lng": -95.443066,
+      "matched": "5900 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Annapolis Street": {
+      "lat": 29.719251,
+      "lng": -95.420943,
+      "matched": "5900 ANNAPOLIS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Annapolis Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Auden Street": {
+      "lat": 29.719027,
+      "lng": -95.437602,
+      "matched": "5900 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Buffalo Speedway": {
+      "lat": 29.71893,
+      "lng": -95.427738,
+      "matched": "5900 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Charlotte Street": {
+      "lat": 29.719244,
+      "lng": -95.421733,
+      "matched": "5900 CHARLOTTE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Charlotte Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Community Drive": {
+      "lat": 29.718229,
+      "lng": -95.447076,
+      "matched": "5900 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Edloe Street": {
+      "lat": 29.719414,
+      "lng": -95.433481,
+      "matched": "5900 EDLOE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Edloe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Fordham Street": {
+      "lat": 29.719272,
+      "lng": -95.420156,
+      "matched": "5900 FORDHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Fordham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Kirby Drive": {
+      "lat": 29.718974,
+      "lng": -95.418546,
+      "matched": "5900 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Lake Street": {
+      "lat": 29.71928,
+      "lng": -95.419359,
+      "matched": "5900 LAKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Lake Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of Rutgers Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5900 Rutgers Street",
+      "status": "miss"
+    },
+    "5900 block of Wakeforest Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5900 Wakeforest Street",
+      "status": "miss"
+    },
+    "5900 block of Weslayan Street": {
+      "lat": 29.718147,
+      "lng": -95.441277,
+      "matched": "5900 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "5900 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "5900 block of West Park Drive": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "5900 West Park Drive",
+      "status": "miss"
+    },
+    "6000 block of Academy Street": {
+      "lat": 29.71757,
+      "lng": -95.443049,
+      "matched": "6000 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Auden Street": {
+      "lat": 29.717488,
+      "lng": -95.437482,
+      "matched": "6000 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Belmont Street": {
+      "lat": 29.71802,
+      "lng": -95.424752,
+      "matched": "6000 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Buffalo Speedway": {
+      "lat": 29.717959,
+      "lng": -95.427711,
+      "matched": "6000 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Charlotte Street": {
+      "lat": 29.71833,
+      "lng": -95.421717,
+      "matched": "6000 CHARLOTTE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Charlotte Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Community Drive": {
+      "lat": 29.717501,
+      "lng": -95.447036,
+      "matched": "6000 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Edloe Street": {
+      "lat": 29.717784,
+      "lng": -95.433767,
+      "matched": "6000 EDLOE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Edloe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Fordham Street": {
+      "lat": 29.718357,
+      "lng": -95.420144,
+      "matched": "6000 FORDHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Fordham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Kirby Drive": {
+      "lat": 29.718365,
+      "lng": -95.41853,
+      "matched": "6000 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Lake Street": {
+      "lat": 29.718366,
+      "lng": -95.419345,
+      "matched": "6000 LAKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Lake Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6000 block of Rutgers Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "6000 Rutgers Street",
+      "status": "miss"
+    },
+    "6000 block of Sunset Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "6000 Sunset Boulevard",
+      "status": "miss"
+    },
+    "6000 block of Wakeforest Street": {
+      "lat": 29.718273,
+      "lng": -95.422329,
+      "matched": "6000, Wakeforest Street, West University Place, Harris County, Texas, 77005, United States",
+      "provider": "nominatim",
+      "query": "6000 Wakeforest Street, West University Place, Texas",
+      "status": "ok"
+    },
+    "6000 block of Weslayan Street": {
+      "lat": 29.717286,
+      "lng": -95.441269,
+      "matched": "6000 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6000 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6100 block of Auden Street": {
+      "lat": 29.716788,
+      "lng": -95.437451,
+      "matched": "6100 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6100 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6100 block of Belmont Street": {
+      "lat": 29.717285,
+      "lng": -95.424738,
+      "matched": "6100 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6100 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6100 block of Buffalo Speedway": {
+      "lat": 29.716952,
+      "lng": -95.427694,
+      "matched": "6100 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6100 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6100 block of College Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "6100 College Street",
+      "status": "miss"
+    },
+    "6100 block of Edloe Street": {
+      "lat": 29.716882,
+      "lng": -95.433917,
+      "matched": "6100 EDLOE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6100 Edloe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6100 block of Fairdale Lane": {
+      "lat": 29.733065,
+      "lng": -95.487548,
+      "matched": "6100 FAIRDALE LN, HOUSTON, TX, 77057",
+      "provider": "census",
+      "query": "6100 Fairdale Lane, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "6100 block of Fordham Street": {
+      "lat": 29.717345,
+      "lng": -95.420131,
+      "matched": "6100 FORDHAM ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6100 Fordham Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6100 block of Kirby Drive": {
+      "lat": 29.717378,
+      "lng": -95.418517,
+      "matched": "6100 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6100 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6100 block of Lake Street": {
+      "lat": 29.717355,
+      "lng": -95.419329,
+      "matched": "6100 LAKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6100 Lake Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6100 block of Wakeforest Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "6100 Wakeforest Street",
+      "status": "miss"
+    },
+    "6100 block of West Point Street": {
+      "lat": 29.716729,
+      "lng": -95.445404,
+      "matched": "6100 W POINT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6100 West Point Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Academy Street": {
+      "lat": 29.715975,
+      "lng": -95.443019,
+      "matched": "6200 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Auden Street": {
+      "lat": 29.71605,
+      "lng": -95.437447,
+      "matched": "6200 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Buffalo Speedway": {
+      "lat": 29.715802,
+      "lng": -95.427689,
+      "matched": "6200 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Community Drive": {
+      "lat": 29.715904,
+      "lng": -95.447006,
+      "matched": "6200 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Edloe Street": {
+      "lat": 29.715907,
+      "lng": -95.433908,
+      "matched": "6200 EDLOE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Edloe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Kirby Drive": {
+      "lat": 29.715926,
+      "lng": -95.418487,
+      "matched": "6200 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Lake Street": {
+      "lat": 29.71591,
+      "lng": -95.419306,
+      "matched": "6200 LAKE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Lake Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Mercer Street": {
+      "lat": 29.7159,
+      "lng": -95.432258,
+      "matched": "6200 MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Rutgers Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "6200 Rutgers Street",
+      "status": "miss"
+    },
+    "6200 block of Sewanee Street": {
+      "lat": 29.715918,
+      "lng": -95.431139,
+      "matched": "6200 SEWANEE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Sewanee Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6200 block of Wakeforest Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "6200 Wakeforest Street",
+      "status": "miss"
+    },
+    "6200 block of Weslayan Street": {
+      "lat": 29.715976,
+      "lng": -95.441242,
+      "matched": "6200 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Annapolis Street": {
+      "lat": 29.715005,
+      "lng": -95.420299,
+      "matched": "6300 ANNAPOLIS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Annapolis Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Auden Street": {
+      "lat": 29.714788,
+      "lng": -95.437414,
+      "matched": "6300 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Belmont Street": {
+      "lat": 29.714959,
+      "lng": -95.424689,
+      "matched": "6300 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Brompton Road": {
+      "lat": 29.714976,
+      "lng": -95.423257,
+      "matched": "6300 BROMPTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Brompton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Buffalo Speedway": {
+      "lat": 29.714913,
+      "lng": -95.427667,
+      "matched": "6300 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of College Street": {
+      "lat": 29.715276,
+      "lng": -95.439575,
+      "matched": "6300 COLLEGE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 College Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Community Drive": {
+      "lat": 29.714247,
+      "lng": -95.446964,
+      "matched": "6300 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Edloe Street": {
+      "lat": 29.714846,
+      "lng": -95.433891,
+      "matched": "6300 EDLOE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Edloe Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Kirby Drive": {
+      "lat": 29.714997,
+      "lng": -95.418465,
+      "matched": "6300 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Mercer Street": {
+      "lat": 29.714849,
+      "lng": -95.432247,
+      "matched": "6300 MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Rutgers Street": {
+      "lat": 29.714894,
+      "lng": -95.428856,
+      "matched": "6300 RUTGERS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Rutgers Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Sewanee Street": {
+      "lat": 29.714868,
+      "lng": -95.431128,
+      "matched": "6300 SEWANEE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Sewanee Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of University Boulevard": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "6300 University Boulevard",
+      "status": "miss"
+    },
+    "6300 block of Vanderbilt Street": {
+      "lat": 29.714934,
+      "lng": -95.426149,
+      "matched": "6300 VANDERBILT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Vanderbilt Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Wakeforest Street": {
+      "lat": 29.714989,
+      "lng": -95.422132,
+      "matched": "6300 WAKEFOREST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Wakeforest Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Weslayan Street": {
+      "lat": 29.71447,
+      "lng": -95.441211,
+      "matched": "6300 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6300 block of Westchester Street": {
+      "lat": 29.714873,
+      "lng": -95.429983,
+      "matched": "6300 WESTCHESTER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6300 Westchester Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Annapolis Street": {
+      "lat": 29.713332,
+      "lng": -95.420271,
+      "matched": "6400 ANNAPOLIS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Annapolis Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Auden Street": {
+      "lat": 29.712327,
+      "lng": -95.437374,
+      "matched": "6400 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Belmont Street": {
+      "lat": 29.712767,
+      "lng": -95.424663,
+      "matched": "6400 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Brompton Road": {
+      "lat": 29.71278,
+      "lng": -95.423207,
+      "matched": "6400 BROMPTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Brompton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Buffalo Speedway": {
+      "lat": 29.712722,
+      "lng": -95.427626,
+      "matched": "6400 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Community Drive": {
+      "lat": 29.713054,
+      "lng": -95.446943,
+      "matched": "6400 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Kirby Drive": {
+      "lat": 29.713351,
+      "lng": -95.418455,
+      "matched": "6400 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Mercer Street": {
+      "lat": 29.712676,
+      "lng": -95.432211,
+      "matched": "6400 MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Rutgers Street": {
+      "lat": 29.712713,
+      "lng": -95.42882,
+      "matched": "6400 RUTGERS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Rutgers Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Sewanee Street": {
+      "lat": 29.712679,
+      "lng": -95.431083,
+      "matched": "6400 SEWANEE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Sewanee Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Vanderbilt Street": {
+      "lat": 29.712747,
+      "lng": -95.426109,
+      "matched": "6400 VANDERBILT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Vanderbilt Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Wakeforest Street": {
+      "lat": 29.712798,
+      "lng": -95.422083,
+      "matched": "6400 WAKEFOREST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Wakeforest Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Weslayan Street": {
+      "lat": 29.711475,
+      "lng": -95.441164,
+      "matched": "6400 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of West Point Street": {
+      "lat": 29.713263,
+      "lng": -95.445333,
+      "matched": "6400 W POINT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 West Point Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6400 block of Westchester Street": {
+      "lat": 29.712704,
+      "lng": -95.429951,
+      "matched": "6400 WESTCHESTER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6400 Westchester Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Academy Street": {
+      "lat": 29.710863,
+      "lng": -95.44293,
+      "matched": "6500 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Annapolis Street": {
+      "lat": 29.711037,
+      "lng": -95.420236,
+      "matched": "6500 ANNAPOLIS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Annapolis Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Belmont Street": {
+      "lat": 29.710979,
+      "lng": -95.424628,
+      "matched": "6500 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Brompton Road": {
+      "lat": 29.710992,
+      "lng": -95.423181,
+      "matched": "6500 BROMPTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Brompton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Buffalo Speedway": {
+      "lat": 29.710936,
+      "lng": -95.427601,
+      "matched": "6500 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Community Drive": {
+      "lat": 29.710829,
+      "lng": -95.446902,
+      "matched": "6500 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Kirby Drive": {
+      "lat": 29.71105,
+      "lng": -95.41841,
+      "matched": "6500 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Mercer Street": {
+      "lat": 29.710877,
+      "lng": -95.432167,
+      "matched": "6500 MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Rutgers Street": {
+      "lat": 29.710921,
+      "lng": -95.428789,
+      "matched": "6500 RUTGERS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Rutgers Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Sewanee Street": {
+      "lat": 29.710897,
+      "lng": -95.431054,
+      "matched": "6500 SEWANEE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Sewanee Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Vanderbilt Street": {
+      "lat": 29.710964,
+      "lng": -95.426074,
+      "matched": "6500 VANDERBILT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Vanderbilt Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Wakeforest Street": {
+      "lat": 29.711011,
+      "lng": -95.422053,
+      "matched": "6500 WAKEFOREST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Wakeforest Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Weslayan Street": {
+      "lat": 29.71005,
+      "lng": -95.44114,
+      "matched": "6500 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6500 block of Westchester Street": {
+      "lat": 29.710898,
+      "lng": -95.429926,
+      "matched": "6500 WESTCHESTER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6500 Westchester Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Academy Street": {
+      "lat": 29.709422,
+      "lng": -95.442887,
+      "matched": "6600 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Annapolis Street": {
+      "lat": 29.709504,
+      "lng": -95.420203,
+      "matched": "6600 ANNAPOLIS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Annapolis Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Belmont Street": {
+      "lat": 29.709182,
+      "lng": -95.424599,
+      "matched": "6600 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Brompton Road": {
+      "lat": 29.709202,
+      "lng": -95.423146,
+      "matched": "6600 BROMPTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Brompton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Buffalo Speedway": {
+      "lat": 29.709151,
+      "lng": -95.427566,
+      "matched": "6600 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Community Drive": {
+      "lat": 29.70917,
+      "lng": -95.446853,
+      "matched": "6600 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Fannin Street": {
+      "lat": 29.708778,
+      "lng": -95.401694,
+      "matched": "6600 FANNIN ST, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "6600 Fannin Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "6600 block of Kirby Drive": {
+      "lat": 29.709528,
+      "lng": -95.418383,
+      "matched": "6600 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Mercer Street": {
+      "lat": 29.709096,
+      "lng": -95.432148,
+      "matched": "6600 MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Rutgers Street": {
+      "lat": 29.709131,
+      "lng": -95.428754,
+      "matched": "6600 RUTGERS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Rutgers Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Vanderbilt Street": {
+      "lat": 29.709165,
+      "lng": -95.426041,
+      "matched": "6600 VANDERBILT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Vanderbilt Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Wakeforest Street": {
+      "lat": 29.709218,
+      "lng": -95.422023,
+      "matched": "6600 WAKEFOREST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Wakeforest Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Weslayan Street": {
+      "lat": 29.709328,
+      "lng": -95.441121,
+      "matched": "6600 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6600 block of Westchester Street": {
+      "lat": 29.709117,
+      "lng": -95.429898,
+      "matched": "6600 WESTCHESTER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6600 Westchester Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Academy Street": {
+      "lat": 29.707576,
+      "lng": -95.442862,
+      "matched": "6700 ACADEMY ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Academy Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Auden Street": {
+      "lat": 29.707248,
+      "lng": -95.437288,
+      "matched": "6700 AUDEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Auden Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Belmont Street": {
+      "lat": 29.707401,
+      "lng": -95.42457,
+      "matched": "6700 BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Brompton Road": {
+      "lat": 29.707426,
+      "lng": -95.423108,
+      "matched": "6700 BROMPTON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Brompton Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Buffalo Speedway": {
+      "lat": 29.707359,
+      "lng": -95.427547,
+      "matched": "6700 BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Community Drive": {
+      "lat": 29.707534,
+      "lng": -95.446817,
+      "matched": "6700 COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Fairhaven Street": {
+      "lat": 29.707565,
+      "lng": -95.443886,
+      "matched": "6700 FAIRHAVEN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Fairhaven Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Kirby Drive": {
+      "lat": 29.707837,
+      "lng": -95.418359,
+      "matched": "6700 KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Mercer Street": {
+      "lat": 29.707405,
+      "lng": -95.432117,
+      "matched": "6700 MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Rutgers Street": {
+      "lat": 29.707343,
+      "lng": -95.428733,
+      "matched": "6700 RUTGERS ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Rutgers Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Stella Link Road": {
+      "lat": 29.707516,
+      "lng": -95.440371,
+      "matched": "6700 STELLA LINK RD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Stella Link Road, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Vanderbilt Street": {
+      "lat": 29.70738,
+      "lng": -95.426029,
+      "matched": "6700 VANDERBILT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Vanderbilt Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Weslayan Street": {
+      "lat": 29.707549,
+      "lng": -95.441087,
+      "matched": "6700 WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of West College Street": {
+      "lat": 29.707947,
+      "lng": -95.439329,
+      "matched": "6700 W COLLEGE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 West College Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of West Point Street": {
+      "lat": 29.706755,
+      "lng": -95.445194,
+      "matched": "6700 W POINT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 West Point Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6700 block of Westchester Street": {
+      "lat": 29.707327,
+      "lng": -95.429864,
+      "matched": "6700 WESTCHESTER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6700 Westchester Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "6800 block of Academy Street": {
+      "lat": 29.705889,
+      "lng": -95.442852,
+      "matched": "6800 ACADEMY ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "6800 Academy Street, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "6800 block of Bissonnet Street": {
+      "lat": 29.689806,
+      "lng": -95.502988,
+      "matched": "6800 BISSONNET ST, HOUSTON, TX, 77074",
+      "provider": "census",
+      "query": "6800 Bissonnet Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "6800 block of Braeswood Boulevard": {
+      "lat": 29.675683,
+      "lng": -95.508096,
+      "matched": "6800 S BRAESWOOD BLVD, HOUSTON, TX, 77031",
+      "provider": "census",
+      "query": "6800 Braeswood Boulevard, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "6800 block of Buffalo Speedway": {
+      "lat": 29.706035,
+      "lng": -95.427513,
+      "matched": "6800 BUFFALO SPEEDWAY, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "6800 Buffalo Speedway, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "6800 block of Greenbriar Drive": {
+      "lat": 29.706145,
+      "lng": -95.412655,
+      "matched": "6800 GREENBRIAR ST, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "6800 Greenbriar Drive, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "6800 block of Kirby Drive": {
+      "lat": 29.706107,
+      "lng": -95.418354,
+      "matched": "6800 KIRBY DR, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "6800 Kirby Drive, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "6800 block of South Rice Avenue": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "6800 South Rice Avenue",
+      "status": "miss"
+    },
+    "6800 block of Stella Link Road": {
+      "lat": 29.705926,
+      "lng": -95.440266,
+      "matched": "6800 STELLA LINK RD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "6800 Stella Link Road, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "6900 block of Buffalo Speedway": {
+      "lat": 29.704991,
+      "lng": -95.427494,
+      "matched": "6900 BUFFALO SPEEDWAY, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "6900 Buffalo Speedway, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "6900 block of Stella Link Road": {
+      "lat": 29.704502,
+      "lng": -95.440225,
+      "matched": "6900 STELLA LINK RD, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "6900 Stella Link Road, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "7000 block of Kirby Drive": {
+      "lat": 29.703927,
+      "lng": -95.418336,
+      "matched": "7000 KIRBY DR, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "7000 Kirby Drive, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "7100 block of Buffalo Speedway": {
+      "lat": 29.702976,
+      "lng": -95.427459,
+      "matched": "7100 BUFFALO SPEEDWAY, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "7100 Buffalo Speedway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "7200 block of Brompton Road": {
+      "lat": 29.702852,
+      "lng": -95.422998,
+      "matched": "7200 BROMPTON ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "7200 Brompton Road, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "7400 block of Fondren Road": {
+      "lat": 29.699942,
+      "lng": -95.517483,
+      "matched": "7400 FONDREN RD, HOUSTON, TX, 77074",
+      "provider": "census",
+      "query": "7400 Fondren Road, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "7500 block of Brompton Road": {
+      "lat": 29.699626,
+      "lng": -95.423032,
+      "matched": "7500 BROMPTON ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "7500 Brompton Road, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "7600 block of Katy Freeway": {
+      "lat": 29.784741,
+      "lng": -95.461744,
+      "matched": "7600 KATY FWY, HOUSTON, TX, 77024",
+      "provider": "census",
+      "query": "7600 Katy Freeway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "7700 block of Kirby Drive": {
+      "lat": 29.695539,
+      "lng": -95.416239,
+      "matched": "7700 KIRBY DR, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "7700 Kirby Drive, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "7700 block of Main Street": {
+      "lat": 29.696937,
+      "lng": -95.412508,
+      "matched": "7700 MAIN ST, HOUSTON, TX, 77030",
+      "provider": "census",
+      "query": "7700 Main Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "7800 block of Katy Freeway": {
+      "lat": 29.78474,
+      "lng": -95.470541,
+      "matched": "7800 KATY FWY, HOUSTON, TX, 77024",
+      "provider": "census",
+      "query": "7800 Katy Freeway, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "intersection of Academy Street and Gramercy Street": {
+      "lat": 29.704151,
+      "lng": -95.44277,
+      "matched": "ACADEMY ST & GRAMERCY ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "Academy Street & Gramercy Street, Houston, TX, 77005",
+      "status": "outside"
+    },
+    "intersection of Academy Street and Tennyson Street": {
+      "lat": 29.717629,
+      "lng": -95.442985,
+      "matched": "ACADEMY ST & TENNYSON ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Academy Street & Tennyson Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Albans Road and Belmont Street": {
+      "lat": 29.723874,
+      "lng": -95.424788,
+      "matched": "ALBANS RD & BELMONT ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Albans Road & Belmont Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Auden Street and Plumb Street": {
+      "lat": 29.718571,
+      "lng": -95.437531,
+      "matched": "AUDEN ST & PLUMB ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Auden Street & Plumb Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Bellaire Boulevard and West Point Street": {
+      "lat": 29.705944,
+      "lng": -95.445099,
+      "matched": "BELLAIRE BLVD & W POINT ST, HOUSTON, TX, 77025",
+      "provider": "census",
+      "query": "Bellaire Boulevard & West Point Street, Houston, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Belmont Street and Bissonnet Street": {
+      "lat": 29.725367,
+      "lng": -95.424832,
+      "matched": "BELMONT ST & BISSONNET ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Belmont Street & Bissonnet Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Bissonnet Street and Buffalo Speedway": {
+      "lat": 29.725335,
+      "lng": -95.42777,
+      "matched": "BISSONNET ST & BUFFALO SPEEDWAY, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Bissonnet Street & Buffalo Speedway, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Bissonnet Street and Community Drive": {
+      "lat": 29.718303,
+      "lng": -95.447037,
+      "matched": "BISSONNET ST & COMMUNITY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Bissonnet Street & Community Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Bissonnet Street and Kirby Drive": {
+      "lat": 29.72549,
+      "lng": -95.418581,
+      "matched": "BISSONNET ST & KIRBY DR, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Bissonnet Street & Kirby Drive, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Bissonnet Street and Mercer Street": {
+      "lat": 29.725156,
+      "lng": -95.432347,
+      "matched": "BISSONNET ST & MERCER ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Bissonnet Street & Mercer Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Braeswood Boulevard and Gramercy Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "Braeswood Boulevard & Gramercy Street",
+      "status": "miss"
+    },
+    "intersection of Buffalo Speedway and Rice Boulevard": {
+      "lat": 29.717307,
+      "lng": -95.427629,
+      "matched": "BUFFALO SPEEDWAY & RICE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Buffalo Speedway & Rice Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Buffalo Speedway and University Boulevard": {
+      "lat": 29.714971,
+      "lng": -95.427602,
+      "matched": "BUFFALO SPEEDWAY & UNIVERSITY BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Buffalo Speedway & University Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Buffalo Speedway and West Holcombe Boulevard": {
+      "lat": 29.706093,
+      "lng": -95.427448,
+      "matched": "BUFFALO SPEEDWAY & W HOLCOMBE BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Buffalo Speedway & West Holcombe Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Childress Street and Weslayan Street": {
+      "lat": 29.726952,
+      "lng": -95.441387,
+      "matched": "CHILDRESS ST & WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Childress Street & Weslayan Street, West University Place, TX, 77005",
+      "status": "outside"
+    },
+    "intersection of Edloe Street and Sunset Boulevard": {
+      "lat": 29.722876,
+      "lng": -95.433496,
+      "matched": "EDLOE ST & SUNSET BLVD, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Edloe Street & Sunset Boulevard, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Gramercy Street and Weslayan Street": {
+      "lat": null,
+      "lng": null,
+      "matched": "",
+      "provider": "nominatim",
+      "query": "Gramercy Street & Weslayan Street",
+      "status": "miss"
+    },
+    "intersection of Marquette Street and Weslayan Street": {
+      "lat": 29.710109,
+      "lng": -95.441076,
+      "matched": "MARQUETTE ST & WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Marquette Street & Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Plumb Street and Wakeforest Street": {
+      "lat": 29.719493,
+      "lng": -95.422438,
+      "matched": "PLUMB ST & WAKEFOREST ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Plumb Street & Wakeforest Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
+    "intersection of Villanova Street and Weslayan Street": {
+      "lat": 29.710833,
+      "lng": -95.441097,
+      "matched": "VILLANOVA ST & WESLAYAN ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "Villanova Street & Weslayan Street, West University Place, TX, 77005",
+      "status": "ok"
+    }
+  },
+  "note": "Pre-geocoded West University Place block midpoints for the public map. pipeline/publish.py reads this cache and geocodes only labels it has not seen. Coordinates outside the buffered city bounding box are stored with status \"outside\" and are not plotted. Do not edit by hand."
+}

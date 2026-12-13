@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>West University Place Crime Watch</title>
 <meta name="description" content="Community-maintained archive of weekly crime reports for West University Place, Texas. Unofficial.">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <style>
   :root {
     --ink: #1a2333;
@@ -178,6 +179,41 @@
   svg.chart .axis { font-size: 11px; }
   svg.chart .ticklabel { font-size: 12px; }
   .chart-empty { color: var(--muted); text-align: center; padding: 36px 10px; margin: 0; }
+  .vizgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .vizgrid > .panel { margin: 14px 0; min-width: 0; }
+  .map-frame {
+    height: 320px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #e7eef4;
+  }
+  .map-legend {
+    display: flex; align-items: center; gap: 8px;
+    margin: 8px 0 0; color: var(--muted); font-size: 12px;
+  }
+  .map-legend .ramp {
+    width: 120px; height: 8px; border-radius: 99px;
+    background: linear-gradient(90deg, #d5e4f0, #5d8ab4, #1f4e79, #b8612a, #7a261c);
+  }
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px; color: var(--ink);
+    box-shadow: 0 8px 24px rgba(26, 35, 51, .16);
+  }
+  .leaflet-popup-content {
+    margin: 10px 12px;
+    font: 13.5px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .leaflet-popup-content strong { display: block; margin-bottom: 2px; }
+  .leaflet-tooltip {
+    border: 1px solid var(--line); border-radius: 6px; color: var(--ink);
+    box-shadow: 0 4px 14px rgba(26, 35, 51, .12);
+    font: 13px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th {
     text-align: left; font-size: 12px; text-transform: uppercase;
@@ -252,6 +288,10 @@
     .periods { display: flex; width: 100%; }
     .periods button { flex: 1 1 0; padding: 8px 4px; text-align: center; }
   }
+  @media (max-width: 860px) {
+    .vizgrid { grid-template-columns: minmax(0, 1fr); }
+    .map-frame { height: 280px; }
+  }
 </style>
 </head>
 <body>
@@ -300,6 +340,7 @@
     </div>
   </div>
 
+  <div class="vizgrid">
   <div class="panel" id="trend-panel">
     <div class="charthead">
       <h2 id="trend-title">Incidents per week</h2>
@@ -313,6 +354,15 @@
     <p class="chart-note" id="trend-note">Each bar is one published weekly report. Counts follow the filters above.</p>
     <svg class="chart" id="trend" role="img" aria-labelledby="trend-title"></svg>
     <p class="chart-empty" id="trend-empty" hidden>No incidents match the current filters.</p>
+  </div>
+  <div class="panel" id="map-panel">
+    <h2 id="map-title">Incident locations</h2>
+    <p class="chart-note" id="map-note">Block locations follow the filters above.</p>
+    <p class="chart-note" id="map-focus" hidden></p>
+    <div id="map" class="map-frame" role="region" aria-labelledby="map-title"></div>
+    <div class="map-legend" aria-hidden="true"><span>Fewer</span><span class="ramp"></span><span>More</span></div>
+    <p class="chart-note">Locations are approximate block midpoints from West U PD weekly reports. Hover a block for its count.</p>
+  </div>
   </div>
 
   <div class="panel">
@@ -367,6 +417,8 @@
     </p>
   </div>
 </footer>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/vendor/leaflet-heat/leaflet-heat.js"></script>
 <script src="data.js"></script>
 <script>
 (function () {
@@ -390,8 +442,18 @@
     };
   }
   var PERIODS = ["week", "month", "quarter", "year"];
-  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week" };
+  var HEAT_GRADIENT = { 0.3: "#d5e4f0", 0.5: "#5d8ab4", 0.7: "#1f4e79", 0.85: "#b8612a", 1: "#7a261c" };
+  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null };
   var incidents = D.incidents.map(fields);
+  var blockList = Array.isArray(D.blocks) ? D.blocks : [];
+  var blockAt = Array.isArray(D.blockAt) ? D.blockAt : [];
+  incidents.forEach(function (rec, i) {
+    var b = blockAt[i];
+    rec.block = (typeof b === "number" && blockList[b]) ? b : null;
+  });
+  var map = null;
+  var heat = null;
+  var blockLayer = null;
   var years = {};
   incidents.forEach(function (r) {
     var y = r.date ? r.date.slice(0, 4) : "unknown";
@@ -725,8 +787,23 @@
   sortEl.addEventListener("change", function () { state.dir = sortEl.value; state.page = 0; render(); });
   document.getElementById("reset").addEventListener("click", function () {
     state.q = ""; state.year = ""; state.cats.clear(); state.page = 0; state.dir = "desc";
+    state.block = null;
     state.pageSize = defaultPageSize();
     qEl.value = ""; yearEl.value = ""; sortEl.value = "desc";
+    render();
+  });
+  document.getElementById("map-panel").addEventListener("click", function (e) {
+    var clear = e.target.closest("#clear-block");
+    if (clear) {
+      state.block = null;
+      state.page = 0;
+      render();
+      return;
+    }
+    var focus = e.target.closest(".map-focus-btn");
+    if (!focus) return;
+    state.block = +focus.getAttribute("data-block");
+    state.page = 0;
     render();
   });
   pageSizeEl.addEventListener("change", function () {
@@ -768,6 +845,7 @@
     var out = incidents.filter(function (r) {
       if (yr && !(r.date && r.date.slice(0, 4) === yr)) return false;
       if (!incidentMatchesCategories(r.categories, selected)) return false;
+      if (state.block != null && r.block !== state.block) return false;
       if (q) {
         var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -843,6 +921,7 @@
       "(" + rows.length.toLocaleString() + " of " + incidents.length.toLocaleString() + " incidents)";
     renderStats(rows);
     renderTrend(rows);
+    renderMap(rows);
     renderCatList(rows);
     renderTable(rows);
   }
@@ -949,6 +1028,143 @@
     trendEl.innerHTML = parts.join("");
   }
 
+  function mapNoun(n) {
+    return n === 1 ? "incident" : "incidents";
+  }
+
+  function ensureMap() {
+    if (map) return true;
+    var frame = document.getElementById("map");
+    if (!frame || !window.L || typeof L.heatLayer !== "function" || typeof L.circleMarker !== "function") {
+      return false;
+    }
+    map = L.map(frame, {
+      scrollWheelZoom: false,
+      minZoom: 13,
+      maxZoom: 18,
+      zoomControl: true
+    });
+    map.on("mouseover", function () { map.scrollWheelZoom.enable(); });
+    map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    }).addTo(map);
+    heat = L.heatLayer([], {
+      radius: 16,
+      blur: 12,
+      minOpacity: 0.35,
+      max: 6,
+      gradient: HEAT_GRADIENT
+    }).addTo(map);
+    if (heat._canvas) heat._canvas.style.pointerEvents = "none";
+    blockLayer = L.layerGroup().addTo(map);
+    map.on("popupopen", function (e) {
+      var root = e.popup.getElement();
+      if (!root) return;
+      var btn = root.querySelector(".map-focus-btn");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        state.block = +btn.getAttribute("data-block");
+        state.page = 0;
+        render();
+      });
+    });
+    if (blockList.length) {
+      var bounds = L.latLngBounds(blockList.map(function (entry) {
+        return [entry[1], entry[2]];
+      }));
+      map.fitBounds(bounds.pad(0.12));
+      map.setMaxBounds(bounds.pad(0.8));
+    } else {
+      map.setView([29.7157, -95.4329], 14);
+    }
+    return true;
+  }
+
+  function renderMap(rows) {
+    var note = document.getElementById("map-note");
+    var focus = document.getElementById("map-focus");
+    var frame = document.getElementById("map");
+    var mapped = 0;
+    var counts = {};
+    var hottest = 1;
+    var i;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].block == null) continue;
+      mapped++;
+      counts[rows[i].block] = (counts[rows[i].block] || 0) + 1;
+      if (counts[rows[i].block] > hottest) hottest = counts[rows[i].block];
+    }
+    var total = rows.length;
+    note.textContent = "Showing " + mapped.toLocaleString() + " of " + total.toLocaleString() +
+      " filtered " + mapNoun(total) + " with block locations; station walk-in reports excluded.";
+    if (state.block != null && blockList[state.block]) {
+      focus.hidden = false;
+      focus.innerHTML = "Block filter: <strong>" + esc(blockList[state.block][0]) +
+        '</strong>. <button type="button" class="linklike" id="clear-block">Clear block</button>';
+    } else {
+      focus.hidden = true;
+      focus.textContent = "";
+    }
+    if (!ensureMap()) {
+      frame.textContent = "The map could not be loaded in this browser.";
+      return;
+    }
+    var points = [];
+    var ids = Object.keys(counts);
+    for (i = 0; i < ids.length; i++) {
+      var id = +ids[i];
+      var entry = blockList[id];
+      var n = counts[id];
+      var j;
+      for (j = 0; j < n; j++) points.push([entry[1], entry[2], 1]);
+    }
+    heat.setLatLngs(points);
+    heat.setOptions({ max: Math.max(4, Math.round(hottest * 0.55)) });
+    blockLayer.clearLayers();
+    frame.setAttribute("aria-label", note.textContent);
+    for (i = 0; i < ids.length; i++) {
+      var blockId = +ids[i];
+      var block = blockList[blockId];
+      var count = counts[blockId];
+      var noun = mapNoun(count);
+      var selected = state.block === blockId;
+      var marker = L.circleMarker([block[1], block[2]], {
+        radius: Math.max(5, Math.min(11, 3.5 + Math.sqrt(count))),
+        color: selected ? "#1a2333" : "#1f4e79",
+        weight: selected ? 2 : 1,
+        fillColor: selected ? "#1a2333" : "#1f4e79",
+        fillOpacity: selected ? 0.9 : 0.2,
+        bubblingMouseEvents: false
+      });
+      var label = block[0];
+      marker.bindTooltip(label + ": " + count.toLocaleString() + " " + noun, {
+        direction: "top",
+        sticky: true,
+        opacity: 0.96
+      });
+      marker.bindPopup(
+        "<strong>" + esc(label) + "</strong>" +
+        count.toLocaleString() + " " + noun + " in the current filters" +
+        "<br><button type=\"button\" class=\"linklike map-focus-btn\" data-block=\"" + blockId +
+        "\">Show these incidents</button>"
+      );
+      marker.addTo(blockLayer);
+      if (selected) marker.openPopup();
+    }
+    if (!map._westuSized) {
+      map._westuSized = true;
+      requestAnimationFrame(function () {
+        map.invalidateSize();
+        if (!blockList.length) return;
+        map.fitBounds(L.latLngBounds(blockList.map(function (entry) {
+          return [entry[1], entry[2]];
+        })).pad(0.12));
+      });
+    }
+  }
+
   function renderCatList(rows) {
     var counts = {};
     rows.forEach(function (r) { r.categories.forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; }); });
@@ -1017,7 +1233,11 @@
 
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { renderTrend(filtered()); }, 120);
+    resizeTimer = setTimeout(function () {
+      var rows = filtered();
+      renderTrend(rows);
+      if (map) map.invalidateSize();
+    }, 120);
   });
 
   document.getElementById("generated").textContent = (D.meta.generated || "").replace("T", " ");

@@ -46,7 +46,7 @@ jobs:
 
       - name: Commit and push updated data
         run: |
-          git add data/crime.db data.js data.csv
+          git add data/crime.db data.js data.csv data/block-geocodes.json
           if git diff --cached --quiet; then
             echo "No data changes to commit."
             exit 0
