@@ -198,6 +198,20 @@
     border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 6px 6px 0;
   }
   .detailbox .meta { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .tablehead {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 8px 12px; margin-bottom: 10px;
+  }
+  .tablehead h2 { margin: 0; }
+  .pagesize {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 13px; font-weight: 400; flex: 0 0 auto;
+  }
+  .pagesize select {
+    padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+    background: #fff; color: var(--ink); font-size: 14px; min-height: 34px;
+  }
+  .pagesize select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .pager { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 14px; }
   .pager button {
     border: 1px solid var(--line); background: #fff; border-radius: 6px;
@@ -233,7 +247,8 @@
     .catmenu { width: 100%; max-width: none; flex: 1 1 auto; }
     .catmenu-panel { max-height: min(280px, 50vh); }
     #reset { align-self: flex-start; }
-    .charthead { align-items: stretch; }
+    .charthead, .tablehead { align-items: stretch; }
+    .pagesize { width: 100%; flex: 1 1 100%; justify-content: space-between; }
     .periods { display: flex; width: 100%; }
     .periods button { flex: 1 1 0; padding: 8px 4px; text-align: center; }
   }
@@ -305,8 +320,18 @@
     <div class="catlist" id="catlist"></div>
   </div>
 
-  <div class="panel">
-    <h2>Incidents <span id="count" style="font-weight:400"></span></h2>
+  <div class="panel" id="incidents-panel">
+    <div class="tablehead">
+      <h2>Incidents <span id="count" style="font-weight:400"></span></h2>
+      <label class="pagesize" for="pagesize">Rows per page
+        <select id="pagesize" aria-label="Rows per page">
+          <option value="10" selected>10</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </label>
+    </div>
     <div style="overflow-x:auto">
       <table>
         <thead><tr>
@@ -365,8 +390,7 @@
     };
   }
   var PERIODS = ["week", "month", "quarter", "year"];
-  var PAGE = 100;
-  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, period: "week" };
+  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week" };
   var incidents = D.incidents.map(fields);
   var years = {};
   incidents.forEach(function (r) {
@@ -387,6 +411,7 @@
   var categoryClearBtn = document.getElementById("category-clear");
   var catlistEl = document.getElementById("catlist");
   var rowsEl = document.getElementById("rows");
+  var pageSizeEl = document.getElementById("pagesize");
   var periodsEl = document.querySelector(".periods");
   var trendEl = document.getElementById("trend");
   var trendEmptyEl = document.getElementById("trend-empty");
@@ -700,8 +725,14 @@
   sortEl.addEventListener("change", function () { state.dir = sortEl.value; state.page = 0; render(); });
   document.getElementById("reset").addEventListener("click", function () {
     state.q = ""; state.year = ""; state.cats.clear(); state.page = 0; state.dir = "desc";
+    state.pageSize = defaultPageSize();
     qEl.value = ""; yearEl.value = ""; sortEl.value = "desc";
     render();
+  });
+  pageSizeEl.addEventListener("change", function () {
+    state.pageSize = normalizePageSize(pageSizeEl.value);
+    state.page = 0;
+    renderTable(filtered());
   });
 
   function setPeriod(period) {
@@ -753,8 +784,60 @@
     });
   }
 
+  function pageSizes() {
+    return [10, 25, 50, 100];
+  }
+
+  function defaultPageSize() {
+    return 10;
+  }
+
+  function normalizePageSize(n) {
+    var size = +n;
+    var sizes = pageSizes();
+    var i;
+    for (i = 0; i < sizes.length; i++) {
+      if (sizes[i] === size) return size;
+    }
+    return defaultPageSize();
+  }
+
+  function pageWindow(rowCount, page, size) {
+    size = normalizePageSize(size);
+    var total = rowCount > 0 ? Math.floor(rowCount) : 0;
+    var pages = total === 0 ? 1 : Math.ceil(total / size);
+    var p = page | 0;
+    if (p < 0) p = 0;
+    if (p > pages - 1) p = pages - 1;
+    var start = p * size;
+    var end = Math.min(start + size, total);
+    return {
+      page: p,
+      pages: pages,
+      size: size,
+      start: start,
+      end: end,
+      from: total === 0 ? 0 : start + 1,
+      to: end,
+      prevDisabled: p === 0,
+      nextDisabled: end >= total
+    };
+  }
+
+  function pageInfoText(rowCount, page, size) {
+    var win = pageWindow(rowCount, page, size);
+    if (!rowCount) return "0 results";
+    return win.from.toLocaleString() + "–" + win.to.toLocaleString() + " of " + rowCount.toLocaleString();
+  }
+
+  function syncPageSize() {
+    state.pageSize = normalizePageSize(state.pageSize);
+    if (pageSizeEl.value !== String(state.pageSize)) pageSizeEl.value = String(state.pageSize);
+  }
+
   function render() {
     syncCategoryMenu();
+    syncPageSize();
     var rows = filtered();
     document.getElementById("count").textContent =
       "(" + rows.length.toLocaleString() + " of " + incidents.length.toLocaleString() + " incidents)";
@@ -890,12 +973,14 @@
   });
 
   function renderTable(rows) {
-    var start = state.page * PAGE;
-    var slice = rows.slice(start, start + PAGE);
-    document.getElementById("pageinfo").textContent =
-      rows.length ? (start + 1).toLocaleString() + "–" + Math.min(start + PAGE, rows.length).toLocaleString() + " of " + rows.length.toLocaleString() : "0 results";
-    document.getElementById("prev").disabled = state.page === 0;
-    document.getElementById("next").disabled = start + PAGE >= rows.length;
+    syncPageSize();
+    var win = pageWindow(rows.length, state.page, state.pageSize);
+    state.page = win.page;
+    var start = win.start;
+    var slice = rows.slice(win.start, win.end);
+    document.getElementById("pageinfo").textContent = pageInfoText(rows.length, state.page, state.pageSize);
+    document.getElementById("prev").disabled = win.prevDisabled;
+    document.getElementById("next").disabled = win.nextDisabled;
     if (!slice.length) {
       rowsEl.innerHTML = '<tr><td colspan="4" class="empty">No incidents match your filters.</td></tr>';
       return;
