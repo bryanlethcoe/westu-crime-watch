@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import re
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
+from html_snippet import extract_function
 
 DISCLAIMER = (
     "<strong>Unofficial community project.</strong> Data is scraped from publicly posted "
@@ -24,23 +27,6 @@ FUNCTIONS = [
     "pageWindow",
     "pageInfoText",
 ]
-
-
-def _extract_function(html: str, name: str) -> str:
-    match = re.search(rf"function {name}\s*\(", html)
-    if not match:
-        raise AssertionError(f"index.html is missing function {name}")
-    brace = html.find("{", match.end())
-    depth = 0
-    for index in range(brace, len(html)):
-        char = html[index]
-        if char == "{":
-            depth += 1
-        elif char == "}":
-            depth -= 1
-            if depth == 0:
-                return html[match.start():index + 1]
-    raise AssertionError(f"function {name} is missing its closing brace")
 
 
 def _line_containing(html: str, needle: str) -> str:
@@ -100,7 +86,7 @@ class PageSizeTest(unittest.TestCase):
 
     def test_category_changes_reset_the_page_and_keep_page_size(self) -> None:
         for name in ("toggleCategory", "clearCategories"):
-            body = _extract_function(self.html, name)
+            body = extract_function(self.html, name)
             self.assertIn("state.page = 0", body)
             self.assertNotIn("pageSize", body)
         line = _line_containing(self.html, 'categoryListEl.addEventListener("change"')
@@ -109,8 +95,8 @@ class PageSizeTest(unittest.TestCase):
         self.assertNotIn("pageSize", handler)
 
     def test_table_render_uses_the_page_window(self) -> None:
-        render = _extract_function(self.html, "render")
-        table = _extract_function(self.html, "renderTable")
+        render = extract_function(self.html, "render")
+        table = extract_function(self.html, "renderTable")
         self.assertIn("syncPageSize()", render)
         self.assertIn("syncPageSize()", table)
         self.assertIn("pageWindow(rows.length, state.page, state.pageSize)", table)
@@ -118,7 +104,7 @@ class PageSizeTest(unittest.TestCase):
         self.assertIn("rows.slice(win.start, win.end)", table)
 
     def test_page_window_counts_for_each_page_size(self) -> None:
-        source = "\n".join(_extract_function(self.html, name) for name in FUNCTIONS)
+        source = "\n".join(extract_function(self.html, name) for name in FUNCTIONS)
         script = source + r"""
 const assert = require("assert");
 assert.deepStrictEqual(pageSizes(), [10, 25, 50, 100]);

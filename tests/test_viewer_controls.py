@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-import re
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
+from html_snippet import extract_function
 
 DISCLAIMER = (
     "<strong>Unofficial community project.</strong> Data is scraped from publicly posted "
@@ -36,23 +38,6 @@ FUNCTIONS = [
     "categorySummary",
     "incidentMatchesCategories",
 ]
-
-
-def _extract_function(html: str, name: str) -> str:
-    match = re.search(rf"function {name}\s*\(", html)
-    if not match:
-        raise AssertionError(f"index.html is missing function {name}")
-    brace = html.find("{", match.end())
-    depth = 0
-    for index in range(brace, len(html)):
-        char = html[index]
-        if char == "{":
-            depth += 1
-        elif char == "}":
-            depth -= 1
-            if depth == 0:
-                return html[match.start():index + 1]
-    raise AssertionError(f"function {name} is missing its closing brace")
 
 
 class ViewerControlsTest(unittest.TestCase):
@@ -91,7 +76,7 @@ class ViewerControlsTest(unittest.TestCase):
         self.assertNotIn("trendEl.hidden", self.html)
 
     def test_buckets_follow_period_and_leave_gaps_only_on_the_calendar(self) -> None:
-        source = "\n".join(_extract_function(self.html, name) for name in FUNCTIONS)
+        source = "\n".join(extract_function(self.html, name) for name in FUNCTIONS)
         script = source + r"""
 const assert = require("assert");
 const rows = [
