@@ -170,17 +170,13 @@ SYNONYMS = {
     "streetracing": "Evading / Pursuit",
     "recklessdriving": "Evading / Pursuit",
 }
-# NOTE: keys must already be squashed (no spaces); a few above keep spaces
-# only where the typo'd space is meaningful — _squash_key() removes them all,
-# so normalize keys through the same function before lookup.
 
 
 def _squash_key(text):
-    """Lowercase + strip every non-alphanumeric char (typo-tolerant keys)."""
+    """Squash a key so "B MV" and "bmv" match."""
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
-# Squashed-key view of SYNONYMS (built once).
 _SYL = {}
 for _k, _v in SYNONYMS.items():
     _SYL[_squash_key(_k)] = _v
@@ -197,53 +193,38 @@ _KEYWORD_RULES = [
     # identity/fraud before generic theft
     (r"identitytheft|idtheft|id theft|fraud|forgery|creditcard|forger|"
      r"identifyinginformation|fictitious", "Fraud / Identity Theft"),
-    # drugs
     (r"drug|paraphernalia|paraphilia|paraphenalia|marijuana|controlledsubstance|"
      r"narcotics|prohibitedsubstance|mmdp|manufactory|manufacture", "Drugs"),
-    # weapons
     (r"weapon|firearm|handgun|ucw|criminalinstrument", "Weapons"),
-    # warrants
     (r"warrant", "Warrants"),
     # accidents / FSGI (failure to stop and give information)
     (r"fsgi|minoraccident|accident|failuretostop|failedtostop|renderaid",
      "Minor Accident / FSGI"),
     # DWI before generic traffic
     (r"dwi|drivingwhileintoxicated|intoxicateddriving", "DWI"),
-    # evasion / pursuit
     (r"evading|eluding|pursuit|detention|fleeing|racing|recklessdriving|"
      r"failuretostopataran|ranstop|runningastop", "Evading / Pursuit"),
-    # burglary
     (r"burglary|habitation|breakandenter|inprogress", "Burglary"),
-    # assault-type
     (r"assault|indecentassault", "Assault"),
     (r"robbery", "Robbery"),
     (r"mischief", "Criminal Mischief"),
     (r"trespass|tresspass", "Trespass"),
-    # alcohol
     (r"intoxication|opencontainer|openalcoholic|minorinpossession",
      "Public Intoxication / Alcohol"),
-    # disturbance / disorderly / 911 abuse
     (r"disturbance|noise|disorderly|abusivecalls|calls911|silent|911",
      "Disturbance / Disorderly"),
-    # threats / harassment
     (r"terroristic|threat|harassment|intimatevisual", "Threats / Harassment"),
-    # suspicious
     (r"suspicious", "Suspicious Activity"),
-    # welfare / missing / EDO / child & family
     (r"missingperson|welfare|emotionaldistressed|foundperson|emergencydetention|"
      r"childendangerment|violenceagainstthefamily", "Welfare / Missing"),
-    # animals
     (r"animal|dogbite|cruelty", "Animals"),
-    # found / lost property
     (r"foundproperty|founditem|lostproperty|recoveryof|abandoned",
      "Found / Lost Property"),
-    # traffic-equipment / licensing / plates / registration
     (r"driver|licens|registration|unregistered|financialresponsibility|"
      r"seatbelt|headlamp|headlight|taillight|plate|insignia|dealer|stopsign|"
      r"sidewalk|roadway|pedestrian|parkingfacing|obscured|defective|"
      r"nolight|bicycle|speeding|signal|changedlane|fixedobject|traffic|"
      r"runredlight", "Traffic Violations"),
-    # obstruction of official duties / false reports / records tampering
     (r"interfer|resist|escape|fail|false|tamper|breachofcomputer|"
      r"protectiveorder|impersonating|trackingdevice|unlawfulconduct|"
      r"unlawfuluse|unlawfulinstallation|failuretoprovide|governmentrecord|"
@@ -270,7 +251,6 @@ _SUMMARY_OFFENSE_RE = re.compile(
 
 
 def clean_raw(text):
-    """Strip a leading case-number artifact and collapse whitespace."""
     if text is None:
         return ""
     t = text.strip()
@@ -282,12 +262,10 @@ def clean_raw(text):
 
 
 def split_compounds(text):
-    """Split a compound offense cell ("A / B", "A & B") into parts."""
     return [p.strip() for p in _SPLIT_RE.split(text) if p.strip()]
 
 
 def canonicalize_part(part):
-    """Map one (already cleaned) offense fragment to a canonical category."""
     key = _squash_key(part)
     if key in _SYL:
         return _SYL[key]

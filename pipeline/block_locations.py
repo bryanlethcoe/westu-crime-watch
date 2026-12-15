@@ -428,7 +428,6 @@ def _match_squash(text: str, start: int) -> tuple[str, int] | None:
 
 
 def match_street(text: str, start: int) -> tuple[str, int] | None:
-    """Return the canonical street and the index just past its name."""
     filler = FILLER_RE.match(text, start)
     pos = filler.end() if filler else start
     spans = _token_spans(text, pos)
@@ -586,7 +585,6 @@ def _and_intersections(text: str) -> list[tuple[int, int, dict]]:
 
 
 def extract_candidates(summary: str) -> list[dict]:
-    """Block and intersection labels in the order they appear."""
     text = preprocess(summary or "")
     found: list[tuple[int, int, dict]] = []
     spans: list[tuple[int, int]] = []
@@ -717,7 +715,6 @@ def _dump_cache(cache: dict) -> str:
 
 
 def save_cache(cache: dict, path: str | None = None) -> bool:
-    """Write the cache when it changed. Return True if a write happened."""
     path = path or CACHE_PATH
     text = _dump_cache(cache)
     try:
@@ -751,7 +748,6 @@ def cached_point(cache: dict, label: str) -> tuple[float, float] | None:
 
 
 def choose_label(located: dict, cache: dict) -> str | None:
-    """First candidate that already has an in-bounds coordinate."""
     if located.get("kind") != "place":
         return None
     for cand in located.get("candidates") or []:
@@ -976,7 +972,7 @@ def _census_oneline(address: str, city: str, state: str, zipcode: str) -> dict |
 
 
 def _oneline_decide(cand: dict) -> dict | None:
-    """Single-address Census lookup for labels the batch call left unmatched."""
+    """Census lookup only for labels the batch call left unmatched."""
     outside = None
     for city, state, zipcode in CENSUS_PLACES:
         variant = _census_oneline(cand["address"], city, state, zipcode)

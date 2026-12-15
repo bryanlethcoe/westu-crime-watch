@@ -120,7 +120,7 @@ def _existing_payload(path):
 
 
 def _unchanged(payload, csv_text):
-    """True when the published files already match, ignoring meta.generated."""
+    """True only when the published files already match, ignoring meta.generated."""
     existing = _existing_payload(JS_PATH)
     if existing is None:
         return False
