@@ -48,12 +48,8 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 
 log = logging.getLogger("westu")
 
-# ---------------------------------------------------------------------------
-# HTTP
-# ---------------------------------------------------------------------------
 
 def http_get(url, timeout=45, retries=3, backoff=2.0, headers=None):
-    """GET with retries. Returns bytes, or None for HTTP 404."""
     hdrs = {"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"}
     if headers:
         hdrs.update(headers)
@@ -74,10 +70,6 @@ def http_get(url, timeout=45, retries=3, backoff=2.0, headers=None):
         time.sleep(wait)
     raise RuntimeError("GET %s failed after %d attempts: %s" % (url, retries, last_err))
 
-
-# ---------------------------------------------------------------------------
-# Parsing helpers
-# ---------------------------------------------------------------------------
 
 # unanchored; 4-digit year preferred over 2; slash-, dot- AND dash-separated
 # (2022-era tables use "1.27.22"; late-2023 tables use "11-9-23").
@@ -103,7 +95,7 @@ ORDINAL_SUFFIXES = ("st", "nd", "rd", "th")
 
 
 class _Sup(str):
-    """A text run that is a superscript ordinal suffix."""
+    pass
 
 
 DATE_FULL_RE = re.compile(r"\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})")
@@ -207,7 +199,6 @@ def parse_us_date(s, ref_year=None):
 
 
 def parse_week_range(title):
-    """Extract (week_start, week_end) ISO dates from an article title."""
     title = html_mod.unescape(title)
     m = WEEK_RANGE_RE.search(title)
     if m:
@@ -430,7 +421,6 @@ def extract_inline_incidents(body_html, ref_year=None, week=None):
                     loose, case_idx = _loose_case(c), i
                     break
 
-        # Offense/summary: cells after the case cell, in order.
         split = case_idx if case_idx is not None else date_idx
         rest = [c for c in cells[split + 1:]]
         offense, summary = "", ""
@@ -452,7 +442,6 @@ def extract_inline_incidents(body_html, ref_year=None, week=None):
             continue
 
         if incident_time is None:
-            # fall back: look for a time anywhere in the row
             tm = TIME_RE.search(joined_all)
             if tm:
                 incident_time = _norm_time(tm.group(1), tm.group(2))
@@ -482,10 +471,6 @@ def _norm_time(t, ampm):
         return t
     return "%s %s" % (t, ampm.upper())
 
-
-# ---------------------------------------------------------------------------
-# PDF parsing
-# ---------------------------------------------------------------------------
 
 SKIP_LINE_RE = re.compile(
     r"^(week ending|weekly crime report|west university place police department|page \d+)",
@@ -707,7 +692,6 @@ def extract_pdf_incidents(pdf_bytes, ref_year=None):
         if SKIP_LINE_RE.match(line_text.strip()):
             continue
 
-        # date cell(s) start a new incident
         for x, t in line_cells:
             m = DATE_RE.search(_squash(t))
             if m and role_of(x) in ("datetime", "text"):
@@ -730,7 +714,6 @@ def extract_pdf_incidents(pdf_bytes, ref_year=None):
             if tm and cur["incident_time"] is None and (is_pure_time or role_of(x) == "datetime"):
                 cur["incident_time"] = _norm_time(tm.group(1), tm.group(2))
 
-        # case number cell
         for x, t in line_cells:
             mc = CASE_RE.search(_squash(t))
             if mc:
@@ -746,7 +729,6 @@ def extract_pdf_incidents(pdf_bytes, ref_year=None):
                     cur["_loose_cell"] = t
                     break
 
-        # offense & summary cells (case-number cells are already captured above)
         for x, t in line_cells:
             if CASE_RE.search(_squash(t)) or t == cur.get("_loose_cell"):
                 continue
@@ -756,7 +738,6 @@ def extract_pdf_incidents(pdf_bytes, ref_year=None):
             elif role == "summary":
                 cur["summary"] = (cur["summary"] + " " + t).strip()
             elif role == "text":
-                # position-free fallback: treat trailing text as summary
                 mc = CASE_RE.search(_squash(t))
                 if mc and cur["case_number"] is None:
                     cur["case_number"] = "%s-%s" % (mc.group(1), mc.group(2))
@@ -770,15 +751,10 @@ def extract_pdf_incidents(pdf_bytes, ref_year=None):
     return incidents
 
 
-# ---------------------------------------------------------------------------
-# Article fetching
-# ---------------------------------------------------------------------------
-
 TITLE_TAG_RE = re.compile(r"<title>(.*?)</title>", re.S)
 
 
 def fetch_article(aid):
-    """Fetch a newsflash article page. Returns dict or None (404)."""
     body = http_get("%s/m/newsflash/Home/Detail/%d" % (BASE, aid))
     if body is None:
         return None
@@ -800,7 +776,6 @@ def fetch_article(aid):
     pdf_bytes = None
     pdf_sha = None
     if doc_ids:
-        # download the PDF (first doc id)
         pdf_bytes = http_get("%s/DocumentCenter/View/%d" % (BASE, doc_ids[0]))
         if pdf_bytes:
             pdf_sha = hashlib.sha256(pdf_bytes).hexdigest()
@@ -821,15 +796,11 @@ def fetch_article(aid):
     }
 
 
-# ---------------------------------------------------------------------------
-# Enumeration
-# ---------------------------------------------------------------------------
-
 LINK_RE = re.compile(r'href="/m/newsflash/Home/Detail/(\d+)"[^>]*aria-label="Open Article ([^"]+)"')
 
 
 def enumerate_main_listing():
-    """Latest ~100 articles across all categories; keep Weekly Crime Reports."""
+    """The public listing shows only the latest ~100 articles; keep Weekly Crime Reports."""
     body = http_get("%s/m/newsflash" % BASE)
     if body is None:
         return {}
@@ -847,7 +818,7 @@ def enumerate_main_listing():
 
 
 def enumerate_category45(max_pages=60):
-    """Legacy crime-report archive via the HTMX Items endpoint."""
+    """Legacy crime archive. The Items endpoint answers only to an `HX-Request` header."""
     found = {}
     page = 1
     while page <= max_pages:
@@ -876,7 +847,6 @@ def enumerate_category45(max_pages=60):
 
 
 def deep_scan(id_from, id_to):
-    """Probe article IDs directly; keep Weekly Crime Reports."""
     found = {}
     for aid in range(id_from, id_to + 1):
         art = fetch_article(aid)
@@ -893,10 +863,6 @@ _sleep_state = {"delay": 0.4}
 def time_sleep_global():
     time.sleep(_sleep_state["delay"])
 
-
-# ---------------------------------------------------------------------------
-# Database
-# ---------------------------------------------------------------------------
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS reports (
@@ -940,7 +906,6 @@ def open_db(path):
 
 
 def store_article(conn, art):
-    """Upsert a report + its incidents. Returns True if (re)stored."""
     cur = conn.cursor()
     cur.execute("SELECT pdf_sha256, content_kind FROM reports WHERE newsflash_id=?",
                 (art["newsflash_id"],))
@@ -948,7 +913,6 @@ def store_article(conn, art):
     if row is not None:
         old_kind = row["content_kind"]
         old_sha = row["pdf_sha256"]
-        # skip re-download/re-parse when nothing changed
         if old_kind == "pdf" and art["content_kind"] == "pdf" and old_sha and old_sha == art["pdf_sha256"]:
             return False
     cur.execute("""
@@ -1016,12 +980,7 @@ def delete_quiet_day_placeholders(conn):
     return len(doomed)
 
 
-# ---------------------------------------------------------------------------
-# Commands
-# ---------------------------------------------------------------------------
-
 def cmd_run(conn, args):
-    """Enumerate from listing + category archive, fetch anything new/changed."""
     listing = enumerate_main_listing()
     log.info("main listing: %d crime articles", len(listing))
     category = enumerate_category45()
@@ -1123,8 +1082,8 @@ def cmd_purge_placeholders(conn, args):
 
 
 def cmd_repair(conn, args):
-    """Re-fetch reports that look wrong: parsed-empty, or containing
-    year-typo incidents (|incident year - report week year| > 1)."""
+    """Re-fetch only reports that look wrong: none parsed, or a year typo
+    where |incident year - report week year| > 1."""
     empty = [r[0] for r in conn.execute(
         "SELECT newsflash_id FROM reports WHERE incident_count=0")]
     bad_year = [r[0] for r in conn.execute("""

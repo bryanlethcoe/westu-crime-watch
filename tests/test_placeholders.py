@@ -135,6 +135,15 @@ class BlankOffenseTest(unittest.TestCase):
     def test_a_posted_offense_still_normalizes(self):
         self.assertEqual(offense_normalize.normalize("Theft", PLUMB), ["Theft"])
 
+    def test_ampersand_is_part_of_fsgi_not_a_separator(self):
+        self.assertEqual(
+            offense_normalize.normalize("Failure to Stop & Give Information"),
+            ["Minor Accident / FSGI"],
+        )
+
+    def test_a_space_inside_a_synonym_still_matches(self):
+        self.assertEqual(offense_normalize.normalize("purs uit"), ["Evading / Pursuit"])
+
 
 class PdfCacheTest(unittest.TestCase):
     def test_cache_directory_is_created(self):
