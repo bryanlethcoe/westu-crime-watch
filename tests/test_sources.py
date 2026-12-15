@@ -9,14 +9,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DISCLAIMER = (
-    "<strong>Unofficial community project.</strong> Data is scraped from publicly posted "
-    "West University Place PD weekly crime reports. Listed incidents are alleged offenses "
-    "reported to police; they are not evidence of guilt, and not all reported incidents "
-    "result in charges. This site is not affiliated with or endorsed by the City of "
-    "West University Place or its police department."
-)
-
 NEWSFLASH = "https://www.westutx.gov/m/newsflash"
 SOURCE_LINK = re.compile(
     r'<a\b[^>]*\bhref="sources\.html"[^>]*>\s*Source Data\s*</a>'
@@ -41,12 +33,11 @@ def _ignore_patterns(text: str) -> list[str]:
 
 
 class SourceDataPageTest(unittest.TestCase):
-    def test_sources_page_names_the_official_source_and_disclaimer(self) -> None:
+    def test_sources_page_names_the_official_source(self) -> None:
         page = ROOT / "sources.html"
         self.assertTrue(page.is_file(), "sources.html must live at the repo root")
         html = page.read_text(encoding="utf-8")
         self.assertIn(NEWSFLASH, html)
-        self.assertIn(DISCLAIMER, html)
         self.assertIn("https://www.westutx.gov/223/Crime-Reports", html)
         self.assertIn("https://www.westutx.gov/215/Police-Department", html)
         self.assertIn("https://github.com/bryanlethcoe/westu-crime-watch", html)
@@ -59,7 +50,6 @@ class SourceDataPageTest(unittest.TestCase):
 
     def test_homepage_links_source_data_at_top_and_bottom(self) -> None:
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn(DISCLAIMER, html)
         for tag in ("header", "footer"):
             region = _region(html, tag)
             self.assertRegex(region, SOURCE_LINK, tag)

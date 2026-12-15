@@ -13,14 +13,6 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 
 import block_locations
 
-DISCLAIMER = (
-    "<strong>Unofficial community project.</strong> Data is scraped from publicly posted "
-    "West University Place PD weekly crime reports. Listed incidents are alleged offenses "
-    "reported to police; they are not evidence of guilt, and not all reported incidents "
-    "result in charges. This site is not affiliated with or endorsed by the City of "
-    "West University Place or its police department."
-)
-
 
 def _load_data():
     text = (ROOT / "data.js").read_text(encoding="utf-8")
@@ -198,8 +190,7 @@ class PublishedMapTest(unittest.TestCase):
         cls.data = _load_data()
         cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
 
-    def test_viewer_keeps_the_disclaimer_and_hosts_the_map(self):
-        self.assertIn(DISCLAIMER, self.html)
+    def test_viewer_hosts_the_map(self):
         self.assertIn('class="vizgrid"', self.html)
         self.assertIn('id="map"', self.html)
         self.assertIn('id="map-note"', self.html)

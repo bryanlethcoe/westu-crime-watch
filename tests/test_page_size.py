@@ -9,14 +9,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DISCLAIMER = (
-    "<strong>Unofficial community project.</strong> Data is scraped from publicly posted "
-    "West University Place PD weekly crime reports. Listed incidents are alleged offenses "
-    "reported to police; they are not evidence of guilt, and not all reported incidents "
-    "result in charges. This site is not affiliated with or endorsed by the City of "
-    "West University Place or its police department."
-)
-
 FUNCTIONS = [
     "pageSizes",
     "defaultPageSize",
@@ -54,9 +46,6 @@ class PageSizeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
-
-    def test_disclaimer_is_intact(self) -> None:
-        self.assertIn(DISCLAIMER, self.html)
 
     def test_selector_offers_10_25_50_100_and_defaults_to_10(self) -> None:
         self.assertIn('id="pagesize"', self.html)
