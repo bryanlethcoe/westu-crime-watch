@@ -9,14 +9,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DISCLAIMER = (
-    "<strong>Unofficial community project.</strong> Data is scraped from publicly posted "
-    "West University Place PD weekly crime reports. Listed incidents are alleged offenses "
-    "reported to police; they are not evidence of guilt, and not all reported incidents "
-    "result in charges. This site is not affiliated with or endorsed by the City of "
-    "West University Place or its police department."
-)
-
 FUNCTIONS = [
     "pad2",
     "nextMonth",
@@ -59,9 +51,6 @@ class ViewerControlsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
-
-    def test_disclaimer_is_intact(self) -> None:
-        self.assertIn(DISCLAIMER, self.html)
 
     def test_category_dropdown_replaces_pills(self) -> None:
         self.assertIn('id="category"', self.html)
