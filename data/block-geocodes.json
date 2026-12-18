@@ -2768,6 +2768,14 @@
       "query": "4200 Case Street, West University Place, TX, 77005",
       "status": "ok"
     },
+    "4200 block of Coleridge Street": {
+      "lat": 29.71847,
+      "lng": -95.445445,
+      "matched": "4200 COLERIDGE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "4200 Coleridge Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
     "4200 block of Dartmouth Street": {
       "lat": 29.723198,
       "lng": -95.444666,
