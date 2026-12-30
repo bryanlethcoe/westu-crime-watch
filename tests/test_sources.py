@@ -41,6 +41,10 @@ class SourceDataPageTest(unittest.TestCase):
         self.assertIn("https://www.westutx.gov/223/Crime-Reports", html)
         self.assertIn("https://www.westutx.gov/215/Police-Department", html)
         self.assertIn("https://github.com/bryanlethcoe/westu-crime-watch", html)
+        self.assertIn(
+            "https://www.bellairetx.gov/1916/Police-Public-Safety-Activity-Dashboard",
+            html,
+        )
         self.assertIn('href="data.csv"', html)
         self.assertIn("No Reported Offense", html)
         self.assertIn("Offense Not Listed", html)
