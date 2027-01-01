@@ -4016,6 +4016,14 @@
       "query": "6200 Buffalo Speedway, West University Place, TX, 77005",
       "status": "ok"
     },
+    "6200 block of College Street": {
+      "lat": 29.716029,
+      "lng": -95.439582,
+      "matched": "6200 COLLEGE ST, WEST UNIVERSITY PLACE, TX, 77005",
+      "provider": "census",
+      "query": "6200 College Street, West University Place, TX, 77005",
+      "status": "ok"
+    },
     "6200 block of Community Drive": {
       "lat": 29.715904,
       "lng": -95.447006,
