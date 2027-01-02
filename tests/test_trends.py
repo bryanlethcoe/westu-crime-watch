@@ -17,6 +17,8 @@ class TrendsPageTest(unittest.TestCase):
         self.assertIn('src="data.js"', html)
         self.assertIn('src="assets/analytics.js"', html)
         self.assertIn("function fields(row)", html)
+        self.assertIn("Category trend small multiples", html)
+        self.assertIn("reported incidents", html)
 
     def test_homepage_links_trends_at_top_and_bottom(self) -> None:
         html = (ROOT / "index.html").read_text(encoding="utf-8")
