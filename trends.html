@@ -227,6 +227,26 @@
       </table>
     </div>
   </div>
+
+  <div class="panel" id="compare-panel">
+    <h2>Compare views</h2>
+    <p class="chart-note" id="compare-note">Compare two periods, two categories, or two streets. Places, periods, and categories only.</p>
+    <div class="controls" style="margin-bottom:10px">
+      <select id="compare-mode" aria-label="Compare mode">
+        <option value="period">Two periods</option>
+        <option value="category">Two categories</option>
+        <option value="street">Two streets</option>
+      </select>
+      <select id="compare-a" aria-label="First comparison"></select>
+      <select id="compare-b" aria-label="Second comparison"></select>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead id="compare-head"></thead>
+        <tbody id="compare-body"></tbody>
+      </table>
+    </div>
+  </div>
 </main>
 <footer>
   <div class="wrap">
@@ -264,7 +284,7 @@
   var coverage = A.buildCoverage(D.reports || []);
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var state = { q: "", year: "", cat: "", multiPeriod: "quarter", multiScale: "shared", multiAll: false, seasonYear: "2024+", seasonCat: "" };
+  var state = { q: "", year: "", cat: "", multiPeriod: "quarter", multiScale: "shared", multiAll: false, seasonYear: "2024+", seasonCat: "", compareMode: "period", compareA: "", compareB: "" };
   var qEl = document.getElementById("q");
   var yearEl = document.getElementById("year");
   var catEl = document.getElementById("category");
@@ -465,6 +485,147 @@
     renderMultiples(rows);
     renderOffenses(rows);
     renderSeasons();
+    renderCompare();
+  }
+
+  function streetFromLabel(label) {
+    if (!label) return "";
+    if (/^intersection of /i.test(label)) return label;
+    var at = label.indexOf(" block of ");
+    return at === -1 ? label : label.slice(at + 10);
+  }
+
+  function blockLabel(index) {
+    return D.blocks && D.blocks[index] ? D.blocks[index][0] : "";
+  }
+
+  function compareChoices(mode) {
+    if (mode === "category") {
+      return D.categories.map(function (name, i) { return { value: String(i), label: name }; });
+    }
+    if (mode === "street") {
+      var seen = {};
+      (D.blocks || []).forEach(function (entry) {
+        var street = streetFromLabel(entry[0]);
+        if (street) seen[street] = 1;
+      });
+      return Object.keys(seen).sort().map(function (name) { return { value: name, label: name }; });
+    }
+    return Object.keys(years).sort().map(function (y) { return { value: y, label: y }; });
+  }
+
+  function fillCompareSelect(el, choices, value) {
+    el.innerHTML = choices.map(function (c) {
+      return '<option value="' + String(c.value).replace(/"/g, "") + '">' + c.label.replace(/[&<>]/g, "") + "</option>";
+    }).join("");
+    var i;
+    for (i = 0; i < choices.length; i++) {
+      if (choices[i].value === value) { el.value = value; return; }
+    }
+    if (choices.length) el.value = choices[0].value;
+  }
+
+  function periodBounds(year) {
+    var start = year + "-01-01";
+    var end = year + "-12-31";
+    if (coverage.first && start < coverage.first) start = coverage.first;
+    if (coverage.last && end > coverage.last) end = coverage.last;
+    return { start: start, end: end };
+  }
+
+  function rowsForCompare(base, mode, value) {
+    return base.filter(function (r) {
+      if (mode === "period") return r.date && r.date.slice(0, 4) === value;
+      if (mode === "category") return r.categories.indexOf(+value) !== -1;
+      if (r._block == null) return false;
+      return streetFromLabel(blockLabel(r._block)) === value;
+    });
+  }
+
+  function summarizeCompare(rows, start, end) {
+    var mapped = 0;
+    var blocks = {};
+    var cats = {};
+    rows.forEach(function (r) {
+      r.categories.forEach(function (ci) { cats[ci] = (cats[ci] || 0) + 1; });
+      if (r._block != null) {
+        mapped++;
+        blocks[r._block] = (blocks[r._block] || 0) + 1;
+      }
+    });
+    var days = start && end ? A.coveredCount(coverage, start, end) : 0;
+    var topCats = Object.keys(cats).map(function (k) { return [D.categories[+k], cats[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3)
+      .map(function (p) { return p[0] + " " + (rows.length ? ((p[1] / rows.length) * 100).toFixed(1) : "0") + "%"; })
+      .join("; ");
+    var topBlocks = Object.keys(blocks).map(function (k) { return [blockLabel(+k), blocks[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3)
+      .map(function (p) { return p[0] + " (" + p[1] + ")"; }).join("; ");
+    return {
+      n: rows.length,
+      days: days,
+      perDay: days ? (rows.length / days).toFixed(2) : "—",
+      cats: topCats || "—",
+      mapped: rows.length ? ((mapped / rows.length) * 100).toFixed(1) + "%" : "—",
+      blocks: topBlocks || "—"
+    };
+  }
+
+  function renderCompare() {
+    incidents.forEach(function (r, i) {
+      var b = Array.isArray(D.blockAt) ? D.blockAt[i] : null;
+      r._block = (typeof b === "number" && D.blocks && D.blocks[b]) ? b : null;
+    });
+    var mode = state.compareMode;
+    var choices = compareChoices(mode);
+    var aEl = document.getElementById("compare-a");
+    var bEl = document.getElementById("compare-b");
+    if (!state.compareA) state.compareA = choices.length > 1 ? choices[choices.length - 2].value : (choices[0] && choices[0].value);
+    if (!state.compareB) state.compareB = choices.length ? choices[choices.length - 1].value : "";
+    fillCompareSelect(aEl, choices, state.compareA);
+    fillCompareSelect(bEl, choices, state.compareB);
+    state.compareA = aEl.value;
+    state.compareB = bEl.value;
+    var base = filtered();
+    var rowsA = rowsForCompare(base, mode, state.compareA);
+    var rowsB = rowsForCompare(base, mode, state.compareB);
+    var boundsA = mode === "period" ? periodBounds(state.compareA) : { start: coverage.first, end: coverage.last };
+    var boundsB = mode === "period" ? periodBounds(state.compareB) : { start: coverage.first, end: coverage.last };
+    var allBounds = { start: coverage.first, end: coverage.last };
+    if (state.year) allBounds = periodBounds(state.year);
+    var sumAll = summarizeCompare(base, allBounds.start, allBounds.end);
+    var sumA = summarizeCompare(rowsA, boundsA.start, boundsA.end);
+    var sumB = summarizeCompare(rowsB, boundsB.start, boundsB.end);
+    function labelFor(value) {
+      var hit = null;
+      choices.forEach(function (c) { if (c.value === value) hit = c; });
+      return hit ? hit.label : value;
+    }
+    function linkFor(value) {
+      if (mode === "period") return "index.html?year=" + encodeURIComponent(value);
+      if (mode === "category") return "index.html?cats=" + encodeURIComponent(value);
+      return "index.html?street=" + encodeURIComponent(value);
+    }
+    document.getElementById("compare-head").innerHTML =
+      "<tr><th></th><th>All reported incidents</th><th><a href=\"" + linkFor(state.compareA) + "\">" +
+      labelFor(state.compareA).replace(/[&<>]/g, "") + "</a></th><th><a href=\"" + linkFor(state.compareB) + "\">" +
+      labelFor(state.compareB).replace(/[&<>]/g, "") + "</a></th></tr>";
+    var dateRow = mode === "period"
+      ? "<tr><td>Exact dates</td><td>" + A.formatRange(allBounds.start, allBounds.end) + "</td><td>" +
+        A.formatRange(boundsA.start, boundsA.end) + "</td><td>" + A.formatRange(boundsB.start, boundsB.end) + "</td></tr>"
+      : "";
+    document.getElementById("compare-body").innerHTML = dateRow +
+      "<tr><td>Reported incidents</td><td>" + sumAll.n.toLocaleString() + "</td><td>" + sumA.n.toLocaleString() + "</td><td>" + sumB.n.toLocaleString() + "</td></tr>" +
+      "<tr><td>Incidents per covered day</td><td>" + sumAll.perDay + "</td><td>" + sumA.perDay + "</td><td>" + sumB.perDay + "</td></tr>" +
+      "<tr><td>Covered days</td><td>" + sumAll.days.toLocaleString() + "</td><td>" + sumA.days.toLocaleString() + "</td><td>" + sumB.days.toLocaleString() + "</td></tr>" +
+      "<tr><td>Category shares</td><td>" + sumAll.cats.replace(/[&<>]/g, "") + "</td><td>" + sumA.cats.replace(/[&<>]/g, "") + "</td><td>" + sumB.cats.replace(/[&<>]/g, "") + "</td></tr>" +
+      "<tr><td>Mapped share</td><td>" + sumAll.mapped + "</td><td>" + sumA.mapped + "</td><td>" + sumB.mapped + "</td></tr>" +
+      "<tr><td>Most frequent blocks</td><td>" + sumAll.blocks.replace(/[&<>]/g, "") + "</td><td>" + sumA.blocks.replace(/[&<>]/g, "") + "</td><td>" + sumB.blocks.replace(/[&<>]/g, "") + "</td></tr>";
+    var unequal = mode === "period" && (sumA.days !== sumB.days);
+    document.getElementById("compare-note").textContent =
+      "All reported incidents is the reference column for the current filters. " +
+      (unequal ? "The periods cover different numbers of published days, so both raw counts and incidents per covered day are shown with the exact dates. " : "") +
+      "Mapped share leaves out station walk-in reports and other unmapped incidents. Coverage gaps are excluded from covered-day rates. Places, periods, and categories only.";
   }
 
   function seasonRows() {
@@ -580,6 +741,20 @@
   document.getElementById("multi-all").addEventListener("change", function () {
     state.multiAll = this.checked;
     render();
+  });
+  document.getElementById("compare-mode").addEventListener("change", function () {
+    state.compareMode = this.value;
+    state.compareA = "";
+    state.compareB = "";
+    renderCompare();
+  });
+  document.getElementById("compare-a").addEventListener("change", function () {
+    state.compareA = this.value;
+    renderCompare();
+  });
+  document.getElementById("compare-b").addEventListener("change", function () {
+    state.compareB = this.value;
+    renderCompare();
   });
   document.getElementById("season-year").addEventListener("change", function () {
     state.seasonYear = this.value;
