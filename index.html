@@ -110,7 +110,7 @@
     flex: 1 1 260px; padding: 9px 12px; border: 1px solid var(--line);
     border-radius: 6px; font-size: 15px; min-width: 0;
   }
-  .controls select {
+  .controls select, .controls input[type="month"] {
     padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px;
     background: #fff; font-size: 14px; min-height: 40px;
   }
@@ -363,6 +363,12 @@
         </div>
       </div>
       <select id="year" aria-label="Year"></select>
+      <label class="pagesize" for="from-month">From
+        <input type="month" id="from-month" aria-label="From month">
+      </label>
+      <label class="pagesize" for="to-month">To
+        <input type="month" id="to-month" aria-label="To month">
+      </label>
       <select id="sortdir" aria-label="Sort">
         <option value="desc">Newest first</option>
         <option value="asc">Oldest first</option>
@@ -457,6 +463,7 @@
   <div class="panel" id="incidents-panel">
     <div class="tablehead">
       <h2>Incidents <span id="count" style="font-weight:400"></span></h2>
+      <button class="linklike" id="download-filtered" type="button">Download filtered CSV</button>
       <label class="pagesize" for="pagesize">Rows per page
         <select id="pagesize" aria-label="Rows per page">
           <option value="10" selected>10</option>
@@ -529,7 +536,7 @@
   }
   var PERIODS = ["week", "month", "quarter", "year"];
   var HEAT_GRADIENT = { 0.3: "#d5e4f0", 0.5: "#5d8ab4", 0.7: "#1f4e79", 0.85: "#b8612a", 1: "#7a261c" };
-  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null, street: null, offense: "", placeView: "block", yoyFull: false, yoyCat: "", yoyYearA: "", yoyYearB: "" };
+  var state = { q: "", year: "", from: "", to: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null, street: null, offense: "", placeView: "block", yoyFull: false, yoyCat: "", yoyYearA: "", yoyYearB: "" };
   var incidents = D.incidents.map(fields);
   var A = window.WESTU_ANALYTICS || {};
   var reportRows = Array.isArray(D.reports) ? D.reports : [];
@@ -552,6 +559,8 @@
 
   var qEl = document.getElementById("q");
   var yearEl = document.getElementById("year");
+  var fromEl = document.getElementById("from-month");
+  var toEl = document.getElementById("to-month");
   var sortEl = document.getElementById("sortdir");
   var categoryEl = document.getElementById("category");
   var categoryBtn = document.getElementById("category-btn");
@@ -875,14 +884,17 @@
 
   qEl.addEventListener("input", function () { state.q = qEl.value.trim().toLowerCase(); state.page = 0; render(); });
   yearEl.addEventListener("change", function () { state.year = yearEl.value; state.page = 0; render(); });
+  fromEl.addEventListener("change", function () { state.from = fromEl.value; state.page = 0; render(); });
+  toEl.addEventListener("change", function () { state.to = toEl.value; state.page = 0; render(); });
   sortEl.addEventListener("change", function () { state.dir = sortEl.value; state.page = 0; render(); });
   document.getElementById("reset").addEventListener("click", function () {
-    state.q = ""; state.year = ""; state.cats.clear(); state.page = 0; state.dir = "desc";
+    state.q = ""; state.year = ""; state.from = ""; state.to = ""; state.cats.clear(); state.page = 0; state.dir = "desc";
     state.block = null;
     state.street = null;
     state.offense = "";
     state.pageSize = defaultPageSize();
-    qEl.value = ""; yearEl.value = ""; sortEl.value = "desc";
+    qEl.value = ""; yearEl.value = ""; fromEl.value = ""; toEl.value = ""; sortEl.value = "desc";
+    writeUrl(true);
     render();
   });
   document.querySelectorAll("[data-yoy-window]").forEach(function (btn) {
@@ -986,6 +998,8 @@
     var q = state.q, yr = state.year, selected = selectedIndexes();
     var out = incidents.filter(function (r) {
       if (yr && !(r.date && r.date.slice(0, 4) === yr)) return false;
+      if (state.from && !(r.date && r.date.slice(0, 7) >= state.from)) return false;
+      if (state.to && !(r.date && r.date.slice(0, 7) <= state.to)) return false;
       if (!incidentMatchesCategories(r.categories, selected)) return false;
       if (state.block != null && r.block !== state.block) return false;
       if (state.street && !incidentOnStreet(r, state.street)) return false;
@@ -1057,9 +1071,90 @@
     if (pageSizeEl.value !== String(state.pageSize)) pageSizeEl.value = String(state.pageSize);
   }
 
+  function csvEscape(value) {
+    var text = String(value == null ? "" : value);
+    if (/[",\n\r]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+    return text;
+  }
+
+  function downloadFilteredCsv(rows) {
+    var lines = ["week_start,incident_date,incident_time,case_number,report_id,offense_raw,categories,summary"];
+    rows.slice().sort(function (a, b) {
+      if (a.date === b.date) return 0;
+      return a.date < b.date ? -1 : 1;
+    }).forEach(function (r) {
+      lines.push([
+        r.week,
+        r.date,
+        r.time,
+        r.caseNo,
+        r.report,
+        D.offenses[r.offense] || "",
+        r.categories.map(function (ci) { return D.categories[ci]; }).join(" | "),
+        D.summaries[r.summary] || ""
+      ].map(csvEscape).join(","));
+    });
+    var blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "westu-filtered-incidents.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function currentParams() {
+    var params = [];
+    if (state.q) params.push("q=" + encodeURIComponent(state.q));
+    if (state.year) params.push("year=" + encodeURIComponent(state.year));
+    if (state.from) params.push("from=" + encodeURIComponent(state.from));
+    if (state.to) params.push("to=" + encodeURIComponent(state.to));
+    if (state.cats.size) {
+      var cats = [];
+      state.cats.forEach(function (i) { cats.push(i); });
+      params.push("cats=" + cats.join(","));
+    }
+    if (state.block != null) params.push("block=" + state.block);
+    if (state.street) params.push("street=" + encodeURIComponent(state.street));
+    if (state.offense) params.push("offense=" + encodeURIComponent(state.offense));
+    if (state.dir && state.dir !== "desc") params.push("dir=" + encodeURIComponent(state.dir));
+    return params.join("&");
+  }
+
+  function writeUrl(clear) {
+    try {
+      var query = clear ? "" : currentParams();
+      var next = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+      if (window.history && history.replaceState) history.replaceState(null, "", next);
+    } catch (err) {}
+  }
+
+  function readUrl() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("q")) { state.q = params.get("q").trim().toLowerCase(); qEl.value = params.get("q"); }
+      if (params.get("year")) { state.year = params.get("year"); yearEl.value = state.year; }
+      if (params.get("from")) { state.from = params.get("from"); fromEl.value = state.from; }
+      if (params.get("to")) { state.to = params.get("to"); toEl.value = state.to; }
+      if (params.get("cats")) {
+        params.get("cats").split(",").forEach(function (part) {
+          var i = +part;
+          if (i >= 0 && i < D.categories.length) state.cats.add(i);
+        });
+      }
+      if (params.get("block") != null && params.get("block") !== "") state.block = +params.get("block");
+      if (params.get("street")) state.street = params.get("street");
+      if (params.get("offense")) state.offense = params.get("offense").toLowerCase();
+      if (params.get("dir") === "asc") { state.dir = "asc"; sortEl.value = "asc"; }
+    } catch (err) {}
+  }
+
   function render() {
     syncCategoryMenu();
     syncPageSize();
+    writeUrl(false);
     var rows = filtered();
     document.getElementById("count").textContent =
       "(" + rows.length.toLocaleString() + " of " + incidents.length.toLocaleString() + " incidents)";
@@ -1394,6 +1489,8 @@
   function yoyBaseRows() {
     var q = state.q, selected = selectedIndexes();
     return incidents.filter(function (r) {
+      if (state.from && !(r.date && r.date.slice(0, 7) >= state.from)) return false;
+      if (state.to && !(r.date && r.date.slice(0, 7) <= state.to)) return false;
       if (!incidentMatchesCategories(r.categories, selected)) return false;
       if (state.block != null && r.block !== state.block) return false;
       if (state.street && !incidentOnStreet(r, state.street)) return false;
@@ -1697,11 +1794,11 @@
   });
 
   document.getElementById("generated").textContent = (D.meta.generated || "").replace("T", " ");
-  try {
-    var offenseParam = new URLSearchParams(window.location.search).get("offense");
-    if (offenseParam) state.offense = offenseParam.toLowerCase();
-  } catch (err) {}
+  document.getElementById("download-filtered").addEventListener("click", function () {
+    downloadFilteredCsv(filtered());
+  });
   renderCategorySelect();
+  readUrl();
   render();
 })();
 </script>

@@ -39,7 +39,7 @@ class RobotsTxtTest(unittest.TestCase):
 
     def test_api_and_search_or_year_filters_are_disallowed(self) -> None:
         self.assertIn("Disallow: /api/", self.lines)
-        for param in ("q", "year"):
+        for param in ("q", "year", "from", "to", "cats", "block", "street", "offense", "dir"):
             self.assertIn(f"Disallow: /*?{param}=", self.lines)
             self.assertIn(f"Disallow: /*&{param}=", self.lines)
 
