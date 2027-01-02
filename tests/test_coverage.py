@@ -37,6 +37,8 @@ class PublishedReportsTest(unittest.TestCase):
         sources = (ROOT / "sources.html").read_text(encoding="utf-8")
         self.assertIn('src="assets/analytics.js"', index)
         self.assertIn('id="yoy-cards"', index)
+        self.assertIn("Year-over-year by category", index)
+        self.assertIn("All reported incidents", index)
         self.assertIn("Coverage notes", index)
         self.assertIn('src="assets/analytics.js"', sources)
         self.assertIn("coverage-gaps", sources)

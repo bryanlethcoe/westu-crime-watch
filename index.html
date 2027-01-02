@@ -84,6 +84,12 @@
   .card .delta { margin: 6px 0 0; font-size: 14px; }
   .coverage-list { margin: 8px 0 0; padding-left: 1.2em; }
   .coverage-list li { margin: 4px 0; }
+  .table-scroll { overflow-x: auto; }
+  .yoy-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; }
+  .yoy-controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+  .yoy-controls select { padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font-size: 14px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.allyear td { font-weight: 600; }
   svg.chart .bar.incomplete { fill: #8aa0b5; }
   svg.chart .gapmark { fill: #c5ced6; }
   .stat {
@@ -389,6 +395,36 @@
     <div class="catlist" id="catlist"></div>
   </div>
 
+  <div class="panel" id="yoy-panel">
+    <div class="charthead">
+      <h2>Year-over-year by category</h2>
+      <div class="periods" role="group" aria-label="Year window">
+        <button type="button" data-yoy-window="aligned" aria-pressed="true">Through latest report day</button>
+        <button type="button" data-yoy-window="full" aria-pressed="false">Full year</button>
+      </div>
+    </div>
+    <p class="chart-note" id="yoy-note">Counts use incident dates. The first row counts each reported incident once, including incidents with more than one category.</p>
+    <div class="table-scroll">
+      <table id="yoy-table">
+        <thead id="yoy-head"></thead>
+        <tbody id="yoy-body"></tbody>
+      </table>
+    </div>
+    <div class="yoy-controls">
+      <label>Category
+        <select id="yoy-cat" aria-label="Category for monthly comparison"></select>
+      </label>
+      <label>Year A
+        <select id="yoy-year-a" aria-label="First comparison year"></select>
+      </label>
+      <label>Year B
+        <select id="yoy-year-b" aria-label="Second comparison year"></select>
+      </label>
+    </div>
+    <svg class="chart" id="yoy-chart" role="img" aria-label="Monthly reported incidents for two years"></svg>
+    <p class="chart-note" id="yoy-chart-note"></p>
+  </div>
+
   <div class="panel" id="incidents-panel">
     <div class="tablehead">
       <h2>Incidents <span id="count" style="font-weight:400"></span></h2>
@@ -463,7 +499,7 @@
   }
   var PERIODS = ["week", "month", "quarter", "year"];
   var HEAT_GRADIENT = { 0.3: "#d5e4f0", 0.5: "#5d8ab4", 0.7: "#1f4e79", 0.85: "#b8612a", 1: "#7a261c" };
-  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null };
+  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null, yoyFull: false, yoyCat: "", yoyYearA: "", yoyYearB: "" };
   var incidents = D.incidents.map(fields);
   var A = window.WESTU_ANALYTICS || {};
   var reportRows = Array.isArray(D.reports) ? D.reports : [];
@@ -817,6 +853,24 @@
     qEl.value = ""; yearEl.value = ""; sortEl.value = "desc";
     render();
   });
+  document.querySelectorAll("[data-yoy-window]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.yoyFull = btn.getAttribute("data-yoy-window") === "full";
+      renderYoyCategory();
+    });
+  });
+  document.getElementById("yoy-cat").addEventListener("change", function () {
+    state.yoyCat = this.value;
+    renderYoyCategory();
+  });
+  document.getElementById("yoy-year-a").addEventListener("change", function () {
+    state.yoyYearA = this.value;
+    renderYoyCategory();
+  });
+  document.getElementById("yoy-year-b").addEventListener("change", function () {
+    state.yoyYearB = this.value;
+    renderYoyCategory();
+  });
   document.getElementById("map-panel").addEventListener("click", function (e) {
     var clear = e.target.closest("#clear-block");
     if (clear) {
@@ -950,6 +1004,7 @@
     renderTrend(rows);
     renderMap(rows);
     renderCatList(rows);
+    renderYoyCategory(rows);
     renderTable(rows);
   }
 
@@ -1253,6 +1308,154 @@
         })).pad(0.12));
       });
     }
+  }
+
+  function yoyBaseRows() {
+    var q = state.q, selected = selectedIndexes();
+    return incidents.filter(function (r) {
+      if (!incidentMatchesCategories(r.categories, selected)) return false;
+      if (state.block != null && r.block !== state.block) return false;
+      if (q) {
+        var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function latestEndDate() {
+    return (D.meta && D.meta.last_week_end) || coverage.last || "";
+  }
+
+  function fillYearSelect(el, years, value) {
+    el.innerHTML = years.map(function (y) {
+      return '<option value="' + y + '">' + y + "</option>";
+    }).join("");
+    if (years.indexOf(value) !== -1) el.value = value;
+    else if (years.length) el.value = years[years.length - 1];
+  }
+
+  function renderYoyCategory() {
+    var latestEnd = latestEndDate();
+    var years = yearList.filter(function (y) { return y !== "unknown"; });
+    var rows = yoyBaseRows();
+    var full = !!state.yoyFull;
+    var note = document.getElementById("yoy-note");
+    var alignedEnd = latestEnd ? A.formatLong(A.sameMonthDay(latestEnd, 2024)).replace(", 2024", "") : "";
+    note.textContent = (full
+      ? "Full calendar years by incident date. The latest year is incomplete after " + A.formatLong(latestEnd) + "."
+      : "Each year runs from January 1 through " + (latestEnd ? A.sameMonthDay(latestEnd, 2025).slice(5).replace("-", "/") : "the latest report day") + ", matching the latest report end date.") +
+      " The first row counts each reported incident once. Leap years keep February 29 when that day falls inside the window. Search, category, and block filters apply; the year dropdown does not hide other year columns. Coverage gaps are left in the counts and named on this page.";
+    var buttons = document.querySelectorAll("[data-yoy-window]");
+    var b;
+    for (b = 0; b < buttons.length; b++) {
+      var on = (buttons[b].getAttribute("data-yoy-window") === "full") === full;
+      buttons[b].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var head = "<tr><th>Category</th>" + years.map(function (y) {
+      return '<th class="num">' + y + "</th>";
+    }).join("") + '<th class="num">Change</th></tr>';
+    document.getElementById("yoy-head").innerHTML = head;
+    function countYear(year, catIndex) {
+      var n = 0;
+      rows.forEach(function (r) {
+        if (!A.inYearWindow(r.date, year, full, latestEnd)) return;
+        if (catIndex == null) n++;
+        else if (r.categories.indexOf(catIndex) !== -1) n++;
+      });
+      return n;
+    }
+    function changeCell(yearCounts) {
+      if (years.length < 2) return "—";
+      var cur = yearCounts[years.length - 1];
+      var prev = yearCounts[years.length - 2];
+      var gap = A.periodHasGap(coverage, A.yearWindow(years[years.length - 1], full, latestEnd).start, A.yearWindow(years[years.length - 1], full, latestEnd).end) ||
+        A.periodHasGap(coverage, A.yearWindow(years[years.length - 2], full, latestEnd).start, A.yearWindow(years[years.length - 2], full, latestEnd).end);
+      return A.changeText(cur, prev, gap || prev === 0).text;
+    }
+    var body = [];
+    var allCounts = years.map(function (y) { return countYear(y, null); });
+    body.push('<tr class="allyear"><td>All reported incidents</td>' +
+      allCounts.map(function (n) { return '<td class="num">' + n.toLocaleString() + "</td>"; }).join("") +
+      '<td class="num">' + esc(changeCell(allCounts)) + "</td></tr>");
+    D.categories.forEach(function (name, idx) {
+      var counts = years.map(function (y) { return countYear(y, idx); });
+      if (counts.every(function (n) { return n === 0; })) return;
+      body.push("<tr><td>" + esc(name) + "</td>" +
+        counts.map(function (n) { return '<td class="num">' + n.toLocaleString() + "</td>"; }).join("") +
+        '<td class="num">' + esc(changeCell(counts)) + "</td></tr>");
+    });
+    document.getElementById("yoy-body").innerHTML = body.join("");
+
+    var catEl = document.getElementById("yoy-cat");
+    var yearAEl = document.getElementById("yoy-year-a");
+    var yearBEl = document.getElementById("yoy-year-b");
+    if (!state.yoyYearA) state.yoyYearA = years.length > 1 ? years[years.length - 2] : years[0];
+    if (!state.yoyYearB) state.yoyYearB = years[years.length - 1];
+    if (!catEl.options.length) {
+      catEl.innerHTML = '<option value="">All reported incidents</option>' + D.categories.map(function (name, i) {
+        return '<option value="' + i + '">' + esc(name) + "</option>";
+      }).join("");
+    }
+    catEl.value = state.yoyCat;
+    fillYearSelect(yearAEl, years, state.yoyYearA);
+    fillYearSelect(yearBEl, years, state.yoyYearB);
+    state.yoyYearA = yearAEl.value;
+    state.yoyYearB = yearBEl.value;
+    drawYoyChart(rows, latestEnd, full);
+  }
+
+  function drawYoyChart(rows, latestEnd, full) {
+    var svg = document.getElementById("yoy-chart");
+    var note = document.getElementById("yoy-chart-note");
+    var catIndex = state.yoyCat === "" ? null : +state.yoyCat;
+    var yearA = state.yoyYearA;
+    var yearB = state.yoyYearB;
+    var months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+    function monthCount(year, month) {
+      var n = 0;
+      rows.forEach(function (r) {
+        if (!A.inYearWindow(r.date, year, full, latestEnd)) return;
+        if (+r.date.slice(5, 7) !== month) return;
+        if (catIndex != null && r.categories.indexOf(catIndex) === -1) return;
+        n++;
+      });
+      return n;
+    }
+    var seriesA = months.map(function (m) { return monthCount(yearA, m); });
+    var seriesB = months.map(function (m) { return monthCount(yearB, m); });
+    var max = 1;
+    seriesA.concat(seriesB).forEach(function (n) { if (n > max) max = n; });
+    var W = Math.max(280, (document.getElementById("yoy-panel") || {}).clientWidth - 32 || 640);
+    var H = 220;
+    var padL = 36, padR = 8, padT = 16, padB = 36;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var slot = plotW / 12;
+    var parts = [];
+    var baseY = padT + plotH;
+    parts.push('<line class="baseline" x1="' + padL + '" y1="' + baseY + '" x2="' + (padL + plotW) + '" y2="' + baseY + '"></line>');
+    parts.push('<text class="axis" x="4" y="' + (padT + 4) + '">' + max + "</text>");
+    months.forEach(function (m, i) {
+      var a = seriesA[i], b = seriesB[i];
+      var bw = Math.max(4, slot * 0.32);
+      var x0 = padL + i * slot + slot * 0.16;
+      var ha = a ? Math.max(2, (a / max) * plotH) : 0;
+      var hb = b ? Math.max(2, (b / max) * plotH) : 0;
+      var covA = A.bucketCoverage(coverage, yearA + "-" + pad2(m), "month", coverage.first, coverage.last);
+      var covB = A.bucketCoverage(coverage, yearB + "-" + pad2(m), "month", coverage.first, coverage.last);
+      parts.push('<g><title>' + esc(monthFull(m - 1) + " " + yearA + ": " + a + (covA.incomplete ? " (coverage incomplete)" : "") + "; " + yearB + ": " + b + (covB.incomplete ? " (coverage incomplete)" : "")) + "</title>");
+      if (ha) parts.push('<rect class="bar' + (covA.incomplete ? " incomplete" : "") + '" x="' + x0.toFixed(1) + '" y="' + (baseY - ha).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + ha.toFixed(1) + '"></rect>');
+      else if (covA.incomplete) parts.push('<rect class="gapmark" x="' + x0.toFixed(1) + '" y="' + (baseY - 4) + '" width="' + bw.toFixed(1) + '" height="4"></rect>');
+      if (hb) parts.push('<rect class="bar' + (covB.incomplete ? " incomplete" : "") + '" x="' + (x0 + bw + 2).toFixed(1) + '" y="' + (baseY - hb).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hb.toFixed(1) + '" fill="#b8612a"></rect>');
+      else if (covB.incomplete) parts.push('<rect class="gapmark" x="' + (x0 + bw + 2).toFixed(1) + '" y="' + (baseY - 4) + '" width="' + bw.toFixed(1) + '" height="4"></rect>');
+      parts.push("</g>");
+      parts.push('<text class="ticklabel" text-anchor="middle" x="' + (padL + (i + 0.5) * slot).toFixed(1) + '" y="' + (H - 10) + '">' + monthShort(m - 1) + "</text>");
+    });
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = parts.join("");
+    var catName = catIndex == null ? "All reported incidents" : D.categories[catIndex];
+    note.textContent = catName + " by month: " + yearA + " in blue, " + yearB + " in brown. Hatched or gray bars include days with no published report. February 29 is included in leap-year February counts.";
   }
 
   function renderCatList(rows) {

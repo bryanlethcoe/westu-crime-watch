@@ -260,6 +260,20 @@
     latestReport: latestReport,
     yoyWindows: yoyWindows,
     formatLong: formatLong,
-    formatRange: formatRange
+    formatRange: formatRange,
+    yearWindow: yearWindow,
+    inYearWindow: inYearWindow
   };
+
+  function yearWindow(year, fullYear, latestEnd) {
+    var start = year + "-01-01";
+    var end = fullYear ? year + "-12-31" : sameMonthDay(latestEnd, +year);
+    return { start: start, end: end };
+  }
+
+  function inYearWindow(date, year, fullYear, latestEnd) {
+    if (!date || date.slice(0, 4) !== String(year)) return false;
+    var win = yearWindow(year, fullYear, latestEnd);
+    return date >= win.start && date <= win.end;
+  }
 })(typeof window !== "undefined" ? window : global);
