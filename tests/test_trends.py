@@ -25,6 +25,30 @@ class TrendsPageTest(unittest.TestCase):
         self.assertIn("Compare views", html)
         self.assertIn("All reported incidents", html)
 
+    def test_trends_filters_lead_with_category_year_and_dates(self) -> None:
+        html = (ROOT / "trends.html").read_text(encoding="utf-8")
+        self.assertIn('id="category-btn"', html)
+        self.assertIn('aria-haspopup="true"', html)
+        self.assertIn('id="category-all"', html)
+        self.assertIn('id="from-month"', html)
+        self.assertIn('id="to-month"', html)
+        self.assertIn('id="year"', html)
+        self.assertIn('id="street"', html)
+        self.assertIn('id="more-filters"', html)
+        self.assertIn("Search text", html)
+        self.assertIn("Reset filters", html)
+        self.assertIn("history.replaceState", html)
+        self.assertIn('params.push("cats="', html)
+        self.assertIn('params.get("from")', html)
+        self.assertIn('params.get("to")', html)
+        self.assertIn('params.get("street")', html)
+        self.assertNotIn('<select id="category"', html)
+        filter_html = html.split('class="panel panel-filter"', 1)[1].split('id="time-panel"', 1)[0]
+        self.assertLess(filter_html.find('id="category"'), filter_html.find('id="q"'))
+        self.assertIn(".barrow .fill { display: block;", html)
+        self.assertIn("overflow-x: auto", html)
+        self.assertIn('class="table-scroll"', html)
+
     def test_homepage_links_trends_at_top_and_bottom(self) -> None:
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="trends.html"', html)

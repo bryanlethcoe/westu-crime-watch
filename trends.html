@@ -45,21 +45,92 @@
   .lede { margin: 0 0 12px; max-width: 46rem; }
   .panel {
     background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-    padding: 16px; margin: 14px 0;
+    padding: 16px; margin: 14px 0; min-width: 0; max-width: 100%;
   }
   .panel h2 { margin: 0 0 10px; font-size: 15px; color: var(--muted); font-weight: 600; }
-  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .controls input[type="search"], .controls select {
-    padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px;
-    background: #fff; font-size: 14px; min-height: 40px;
+  .panel-filter { position: relative; z-index: 2; padding: 12px 14px; }
+  .panel-filter h2 { margin: 0 0 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .controls select, .controls input[type="month"], .more-panel input[type="search"] {
+    padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: #fff; font-size: 14px; min-height: 40px; max-width: 100%;
   }
-  .controls input[type="search"] { flex: 1 1 260px; min-width: 0; }
+  .filter-primary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(88px, 0.7fr) minmax(0, 0.95fr) minmax(0, 0.95fr) minmax(0, 1.1fr) auto;
+    gap: 8px; align-items: end;
+  }
+  .filter-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .filter-field > span, .filter-label {
+    font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .02em;
+  }
+  .filter-field select, .filter-field input[type="month"] { width: 100%; }
+  .filter-actions { display: flex; align-items: center; min-height: 40px; }
+  .catmenu { position: relative; min-width: 0; }
+  .catmenu-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line);
+    border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 14px;
+    text-align: left; cursor: pointer;
+  }
+  .catmenu-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .catmenu-caret {
+    width: 0; height: 0; flex: 0 0 auto;
+    border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-top: 5px solid var(--muted);
+  }
+  .catmenu-panel {
+    position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0;
+    display: flex; flex-direction: column; max-height: min(320px, 60vh);
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(26, 35, 51, .12);
+  }
+  .catmenu-panel[hidden] { display: none; }
+  .catmenu-bar {
+    display: flex; justify-content: space-between; gap: 8px; flex: 0 0 auto;
+    padding: 8px 10px; border-bottom: 1px solid var(--line);
+  }
+  .catmenu-bar button {
+    background: none; border: 0; color: var(--accent); font: inherit; font-size: 13px;
+    padding: 4px 2px; cursor: pointer; text-decoration: underline;
+  }
+  .catmenu-bar button[aria-pressed="true"] { font-weight: 700; text-decoration: none; color: var(--ink); }
+  .catmenu-bar button:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+  .catmenu-list { overflow-y: auto; padding: 4px 0; }
+  .catopt {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 8px 10px; cursor: pointer; font-size: 14px; line-height: 1.3;
+  }
+  .catopt:hover { background: var(--accent-soft); }
+  .catopt input { width: 16px; height: 16px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--accent); }
+  .catopt-name { flex: 1 1 auto; min-width: 0; }
+  .catopt-n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .more-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .more-toggle {
+    background: none; border: 0; color: var(--accent); cursor: pointer;
+    font: inherit; font-size: 13px; padding: 2px 0; text-decoration: underline;
+  }
+  .more-panel { flex: 1 1 220px; min-width: 0; }
+  .more-panel input[type="search"] {
+    width: 100%; height: 36px; min-height: 36px; max-height: 36px;
+    appearance: none; -webkit-appearance: none;
+  }
+  .more-panel[hidden] { display: none; }
+  .catmenu-btn:focus-visible, .more-toggle:focus-visible,
+  .filter-field select:focus-visible, .filter-field input:focus-visible,
+  .more-panel input:focus-visible, .controls select:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
   button.linklike {
     background: none; border: none; color: var(--accent); cursor: pointer;
     font-size: 13px; padding: 4px 6px; text-decoration: underline;
   }
   .chart-note { margin: 0 0 8px; color: var(--muted); font-size: 12.5px; }
-  .table-scroll { overflow-x: auto; }
+  .scroll-hint { display: none; margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+  .table-scroll {
+    display: block; width: 100%; max-width: 100%; min-width: 0;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th {
     text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
@@ -67,12 +138,23 @@
   }
   td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .heat td { text-align: center; min-width: 28px; }
+  table.fit th { white-space: normal; }
+  table.wide { width: 100%; }
+  table.wide td, table.wide th { overflow-wrap: anywhere; white-space: normal; }
+  #compare-table td, #compare-table th { max-width: 240px; }
+  .heat { width: max-content; min-width: 100%; }
+  .heat td, .heat th { text-align: center; min-width: 28px; padding: 6px 4px; }
+  .heat th:first-child, .heat tbody th {
+    position: sticky; left: 0; z-index: 1; background: #fff; text-align: left; min-width: 84px;
+  }
   .heat .h0 { background: #f4f7fa; }
   .heat .h1 { background: #d5e4f0; }
   .heat .h2 { background: #8fb0cc; }
   .heat .h3 { background: #1f4e79; color: #fff; }
-  svg.chart { width: 100%; height: auto; display: block; }
+  #compare-table th:first-child, #compare-table td:first-child {
+    position: sticky; left: 0; z-index: 1; background: #fff; min-width: 92px;
+  }
+  svg.chart { width: 100%; height: auto; display: block; max-width: 100%; }
   svg.chart .bar { fill: var(--accent); opacity: .85; }
   svg.chart .axis, svg.chart .ticklabel { fill: var(--muted); font-size: 11px; }
   .charthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 8px; }
@@ -84,20 +166,20 @@
   }
   .periods button:last-child { border-right: 0; }
   .periods button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-  .multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
   .spark {
     border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; cursor: pointer; text-align: left;
-    font: inherit; color: inherit; width: 100%;
+    font: inherit; color: inherit; width: 100%; min-width: 0;
   }
   .spark:hover { border-color: #b7c9da; background: var(--accent-soft); }
   .spark h3 { margin: 0 0 4px; font-size: 13px; }
   .spark .n { color: var(--muted); font-size: 12px; }
-  .spark svg { width: 100%; height: 72px; display: block; }
+  .spark svg { width: 100%; height: 72px; max-width: 100%; display: block; }
   .spark .bar { fill: var(--accent); }
   .bars { display: grid; gap: 6px; }
-  .barrow { display: grid; grid-template-columns: 88px 1fr 48px; gap: 8px; align-items: center; font-size: 13px; }
-  .barrow .track { background: #eef2f6; border-radius: 99px; height: 10px; overflow: hidden; }
-  .barrow .fill { background: var(--accent); height: 100%; }
+  .barrow { display: grid; grid-template-columns: 88px minmax(0, 1fr) 48px; gap: 8px; align-items: center; font-size: 13px; }
+  .barrow .track { display: block; background: #eef2f6; border-radius: 99px; height: 10px; overflow: hidden; min-width: 0; }
+  .barrow .fill { display: block; background: var(--accent); height: 100%; min-height: 10px; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 18px 20px 40px; }
   footer a { color: var(--accent); }
   .footnav { margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -109,9 +191,37 @@
   @media (max-width: 700px) {
     header { padding: 22px 16px 18px; }
     header h1 { font-size: 22px; }
-    .controls { flex-direction: column; align-items: stretch; }
-    .controls input[type="search"], .controls select { width: 100%; }
-    .barrow { grid-template-columns: 72px 1fr 40px; }
+    .wrap { padding: 0 16px; }
+    .panel { padding: 12px; }
+    .filter-primary {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "category category"
+        "year street"
+        "from to"
+        "reset reset";
+    }
+    .filter-primary .catmenu { grid-area: category; }
+    .filter-primary .year-field { grid-area: year; }
+    .filter-primary .street-field { grid-area: street; }
+    .filter-primary label[for="from-month"] { grid-area: from; }
+    .filter-primary label[for="to-month"] { grid-area: to; }
+    .filter-actions { grid-area: reset; }
+    .filter-actions { min-height: 32px; }
+    .more-row { margin-top: 4px; }
+    .more-toggle { display: inline-block; }
+    table.wide { width: max-content; min-width: 100%; }
+    #compare-table td, #compare-table th { min-width: 132px; max-width: 180px; }
+    .controls { align-items: stretch; }
+    .controls select { width: 100%; }
+    .scroll-hint { display: block; }
+    .barrow { grid-template-columns: 72px minmax(0, 1fr) 40px; }
+    table.fit { font-size: 12px; }
+    table.fit th, table.fit td { padding: 6px 4px; }
+  }
+  @media (min-width: 701px) {
+    .more-toggle { display: none; }
+    .more-panel[hidden] { display: block; }
   }
 </style>
 </head>
@@ -139,19 +249,51 @@
   <h2 class="page-title">Trends</h2>
   <p class="lede">These views describe alleged offenses from official West University Place PD weekly reports. They are not safety ratings or forecasts. Each chart says what it leaves out.</p>
 
-  <div class="panel">
+  <div class="panel panel-filter">
     <h2>Filter</h2>
-    <div class="controls">
-      <input type="search" id="q" placeholder="Search offense, summary, case number&hellip;" autocomplete="off" aria-label="Search incidents">
-      <select id="category" aria-label="Category"></select>
-      <select id="year" aria-label="Year"></select>
-      <button class="linklike" id="reset" type="button">Reset filters</button>
+    <div class="filter-primary">
+      <div class="catmenu filter-field" id="category">
+        <span class="filter-label">Category</span>
+        <button type="button" class="catmenu-btn" id="category-btn" aria-haspopup="true" aria-expanded="false" aria-controls="category-panel" aria-label="Crime categories, All categories">
+          <span class="catmenu-label" id="category-label">All categories</span>
+          <span class="catmenu-caret" aria-hidden="true"></span>
+        </button>
+        <div class="catmenu-panel" id="category-panel" role="group" aria-label="Crime categories" hidden>
+          <div class="catmenu-bar">
+            <button type="button" id="category-all" aria-pressed="true">All categories</button>
+            <button type="button" id="category-clear" disabled>Clear</button>
+          </div>
+          <div class="catmenu-list" id="category-list"></div>
+        </div>
+      </div>
+      <label class="filter-field year-field" for="year"><span>Year</span>
+        <select id="year" aria-label="Year"></select>
+      </label>
+      <label class="filter-field" for="from-month"><span>From</span>
+        <input type="month" id="from-month" aria-label="From month">
+      </label>
+      <label class="filter-field" for="to-month"><span>To</span>
+        <input type="month" id="to-month" aria-label="To month">
+      </label>
+      <label class="filter-field street-field" for="street"><span>Street</span>
+        <select id="street" aria-label="Street"></select>
+      </label>
+      <div class="filter-actions">
+        <button class="linklike" id="reset" type="button">Reset filters</button>
+      </div>
+    </div>
+    <div class="more-row">
+      <button type="button" class="more-toggle" id="more-filters" aria-expanded="false" aria-controls="more-filters-panel">Search text</button>
+      <div class="more-panel" id="more-filters-panel" hidden>
+        <input type="search" id="q" placeholder="Offense, summary, or case number" autocomplete="off" aria-label="Search incidents">
+      </div>
     </div>
   </div>
 
   <div class="panel" id="time-panel">
     <h2>Day of week and recorded time</h2>
     <p class="chart-note" id="time-note"></p>
+    <p class="scroll-hint">Swipe sideways to see every hour.</p>
     <div class="table-scroll">
       <table class="heat" id="hour-grid"></table>
     </div>
@@ -184,7 +326,7 @@
     <h2>Most frequent specific offenses</h2>
     <p class="chart-note" id="offense-note">Ranked by the original offense wording in the current filters. Spelling and capitalization variants are grouped; incident details keep the posted wording.</p>
     <div class="table-scroll">
-      <table>
+      <table class="fit">
         <thead><tr>
           <th>Offense wording</th>
           <th class="num">Reported incidents</th>
@@ -205,7 +347,7 @@
       <select id="season-cat" aria-label="Seasonal category"></select>
     </div>
     <div class="table-scroll">
-      <table>
+      <table class="fit">
         <thead><tr>
           <th>Month</th>
           <th class="num">Reported incidents</th>
@@ -216,7 +358,7 @@
       </table>
     </div>
     <div class="table-scroll" style="margin-top:12px">
-      <table>
+      <table class="fit">
         <thead><tr>
           <th>Season</th>
           <th class="num">Reported incidents</th>
@@ -240,8 +382,9 @@
       <select id="compare-a" aria-label="First comparison"></select>
       <select id="compare-b" aria-label="Second comparison"></select>
     </div>
+    <p class="scroll-hint">Swipe sideways to see every comparison column.</p>
     <div class="table-scroll">
-      <table>
+      <table class="wide" id="compare-table">
         <thead id="compare-head"></thead>
         <tbody id="compare-body"></tbody>
       </table>
@@ -284,10 +427,25 @@
   var coverage = A.buildCoverage(D.reports || []);
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var state = { q: "", year: "", cat: "", multiPeriod: "quarter", multiScale: "shared", multiAll: false, seasonYear: "2024+", seasonCat: "", compareMode: "period", compareA: "", compareB: "" };
+  var state = { q: "", year: "", from: "", to: "", street: "", cats: new Set(), multiPeriod: "quarter", multiScale: "shared", multiAll: false, seasonYear: "2024+", seasonCat: "", compareMode: "period", compareA: "", compareB: "" };
   var qEl = document.getElementById("q");
   var yearEl = document.getElementById("year");
-  var catEl = document.getElementById("category");
+  var fromEl = document.getElementById("from-month");
+  var toEl = document.getElementById("to-month");
+  var streetEl = document.getElementById("street");
+  var categoryEl = document.getElementById("category");
+  var categoryBtn = document.getElementById("category-btn");
+  var categoryPanel = document.getElementById("category-panel");
+  var categoryLabelEl = document.getElementById("category-label");
+  var categoryListEl = document.getElementById("category-list");
+  var categoryAllBtn = document.getElementById("category-all");
+  var categoryClearBtn = document.getElementById("category-clear");
+  var moreBtn = document.getElementById("more-filters");
+  var morePanel = document.getElementById("more-filters-panel");
+  incidents.forEach(function (r, i) {
+    var b = Array.isArray(D.blockAt) ? D.blockAt[i] : null;
+    r.block = (typeof b === "number" && D.blocks && D.blocks[b]) ? b : null;
+  });
   var years = {};
   incidents.forEach(function (r) {
     var y = r.date ? r.date.slice(0, 4) : "";
@@ -296,20 +454,193 @@
   yearEl.innerHTML = '<option value="">All years</option>' + Object.keys(years).sort().map(function (y) {
     return '<option value="' + y + '">' + y + "</option>";
   }).join("");
-  catEl.innerHTML = '<option value="">All categories</option>' + D.categories.map(function (name, i) {
-    return '<option value="' + i + '">' + name.replace(/[&<>]/g, "") + "</option>";
-  }).join("");
   var seasonYearEl = document.getElementById("season-year");
   Object.keys(years).sort().forEach(function (y) {
     seasonYearEl.innerHTML += '<option value="' + y + '">' + y + "</option>";
   });
-  document.getElementById("season-cat").innerHTML = catEl.innerHTML;
+  document.getElementById("season-cat").innerHTML = '<option value="">All categories</option>' + D.categories.map(function (name, i) {
+    return '<option value="' + i + '">' + name.replace(/[&<>]/g, "") + "</option>";
+  }).join("");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function categorySummary(selectedNames) {
+    if (!selectedNames.length) return "All categories";
+    if (selectedNames.length === 1) return selectedNames[0];
+    return selectedNames.length + " categories";
+  }
+
+  function incidentMatchesCategories(categoryIndexes, selected) {
+    if (!selected.length) return true;
+    var i, j;
+    for (i = 0; i < categoryIndexes.length; i++) {
+      for (j = 0; j < selected.length; j++) {
+        if (categoryIndexes[i] === selected[j]) return true;
+      }
+    }
+    return false;
+  }
+
+  function selectedIndexes() {
+    var list = [];
+    state.cats.forEach(function (i) { list.push(i); });
+    return list;
+  }
+
+  function blockLabel(index) {
+    return D.blocks && D.blocks[index] ? D.blocks[index][0] : "";
+  }
+
+  function isIntersectionLabel(label) {
+    return /^intersection of /i.test(label || "");
+  }
+
+  function streetNameFromLabel(label) {
+    if (!label || isIntersectionLabel(label)) return "";
+    var marker = " block of ";
+    var at = label.indexOf(marker);
+    return at === -1 ? label : label.slice(at + marker.length);
+  }
+
+  function incidentOnStreet(row, street) {
+    if (row.block == null) return false;
+    var label = blockLabel(row.block);
+    if (isIntersectionLabel(street)) return label === street;
+    return streetNameFromLabel(label) === street;
+  }
+
+  function fillStreetSelect() {
+    var seen = {};
+    (D.blocks || []).forEach(function (entry) {
+      var street = streetNameFromLabel(entry[0]);
+      if (street) seen[street] = 1;
+    });
+    streetEl.innerHTML = '<option value="">All streets</option>' + Object.keys(seen).sort().map(function (name) {
+      return '<option value="' + esc(name) + '">' + esc(name) + "</option>";
+    }).join("");
+  }
+
+  function renderCategorySelect() {
+    var counts = {};
+    incidents.forEach(function (r) {
+      r.categories.forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; });
+    });
+    var options = D.categories.map(function (name, i) {
+      return { name: name, i: i, n: counts[i] || 0 };
+    });
+    options.sort(function (a, b) {
+      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+    });
+    categoryListEl.innerHTML = options.map(function (o) {
+      return '<label class="catopt"><input type="checkbox" value="' + o.i + '"><span class="catopt-name">' +
+        esc(o.name) + '</span><span class="catopt-n">' + o.n.toLocaleString() + "</span></label>";
+    }).join("");
+  }
+
+  function syncCategoryMenu() {
+    var boxes = categoryListEl.querySelectorAll('input[type="checkbox"]');
+    var i;
+    for (i = 0; i < boxes.length; i++) boxes[i].checked = state.cats.has(+boxes[i].value);
+    var names = [];
+    state.cats.forEach(function (idx) { names.push(D.categories[idx]); });
+    names.sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+    var label = categorySummary(names);
+    categoryLabelEl.textContent = label;
+    categoryBtn.setAttribute("aria-label", "Crime categories, " + label);
+    categoryAllBtn.setAttribute("aria-pressed", state.cats.size ? "false" : "true");
+    categoryClearBtn.disabled = state.cats.size === 0;
+  }
+
+  function clearCategories() {
+    if (!state.cats.size) return;
+    state.cats.clear();
+    if (document.activeElement === categoryClearBtn) categoryAllBtn.focus();
+    render();
+  }
+
+  function setMenuOpen(open) {
+    if (open) categoryPanel.removeAttribute("hidden");
+    else categoryPanel.setAttribute("hidden", "");
+    categoryBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function menuIsOpen() {
+    return !categoryPanel.hasAttribute("hidden");
+  }
+
+  function focusMenuItem(which) {
+    var nodes = categoryPanel.querySelectorAll("button, input");
+    var items = [];
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      if (!nodes[i].disabled) items.push(nodes[i]);
+    }
+    if (!items.length) return;
+    items[which === "last" ? items.length - 1 : 0].focus();
+  }
+
+  function mobileFilters() {
+    return window.matchMedia("(max-width: 700px)").matches;
+  }
+
+  function setMoreOpen(open) {
+    if (open) morePanel.removeAttribute("hidden");
+    else morePanel.setAttribute("hidden", "");
+    moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function currentParams() {
+    var params = [];
+    if (state.q) params.push("q=" + encodeURIComponent(state.q));
+    if (state.year) params.push("year=" + encodeURIComponent(state.year));
+    if (state.from) params.push("from=" + encodeURIComponent(state.from));
+    if (state.to) params.push("to=" + encodeURIComponent(state.to));
+    if (state.cats.size) {
+      var cats = [];
+      state.cats.forEach(function (i) { cats.push(i); });
+      params.push("cats=" + cats.join(","));
+    }
+    if (state.street) params.push("street=" + encodeURIComponent(state.street));
+    return params.join("&");
+  }
+
+  function writeUrl(clear) {
+    try {
+      var query = clear ? "" : currentParams();
+      var next = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+      if (window.history && history.replaceState) history.replaceState(null, "", next);
+    } catch (err) {}
+  }
+
+  function readUrl() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("q")) { state.q = params.get("q").trim().toLowerCase(); qEl.value = params.get("q"); }
+      if (params.get("year") && years[params.get("year")]) { state.year = params.get("year"); yearEl.value = state.year; }
+      if (params.get("from")) { state.from = params.get("from"); fromEl.value = state.from; }
+      if (params.get("to")) { state.to = params.get("to"); toEl.value = state.to; }
+      if (params.get("cats")) {
+        params.get("cats").split(",").forEach(function (part) {
+          var i = +part;
+          if (i >= 0 && i < D.categories.length) state.cats.add(i);
+        });
+      }
+      if (params.get("street")) { state.street = params.get("street"); streetEl.value = state.street; }
+    } catch (err) {}
+  }
 
   function filtered() {
-    var q = state.q, yr = state.year, cat = state.cat === "" ? null : +state.cat;
+    var q = state.q, yr = state.year, selected = selectedIndexes();
     return incidents.filter(function (r) {
       if (yr && !(r.date && r.date.slice(0, 4) === yr)) return false;
-      if (cat != null && r.categories.indexOf(cat) === -1) return false;
+      if (state.from && !(r.date && r.date.slice(0, 7) >= state.from)) return false;
+      if (state.to && !(r.date && r.date.slice(0, 7) <= state.to)) return false;
+      if (!incidentMatchesCategories(r.categories, selected)) return false;
+      if (state.street && !incidentOnStreet(r, state.street)) return false;
       if (q) {
         var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -480,6 +811,8 @@
   }
 
   function render() {
+    syncCategoryMenu();
+    writeUrl(false);
     var rows = filtered();
     renderTime(rows);
     renderMultiples(rows);
@@ -493,10 +826,6 @@
     if (/^intersection of /i.test(label)) return label;
     var at = label.indexOf(" block of ");
     return at === -1 ? label : label.slice(at + 10);
-  }
-
-  function blockLabel(index) {
-    return D.blocks && D.blocks[index] ? D.blocks[index][0] : "";
   }
 
   function compareChoices(mode) {
@@ -593,6 +922,14 @@
     var boundsB = mode === "period" ? periodBounds(state.compareB) : { start: coverage.first, end: coverage.last };
     var allBounds = { start: coverage.first, end: coverage.last };
     if (state.year) allBounds = periodBounds(state.year);
+    if (state.from) {
+      var fromStart = state.from + "-01";
+      if (!allBounds.start || fromStart > allBounds.start) allBounds.start = fromStart;
+    }
+    if (state.to) {
+      var toEnd = A.monthEnd(state.to);
+      if (!allBounds.end || toEnd < allBounds.end) allBounds.end = toEnd;
+    }
     var sumAll = summarizeCompare(base, allBounds.start, allBounds.end);
     var sumA = summarizeCompare(rowsA, boundsA.start, boundsA.end);
     var sumB = summarizeCompare(rowsB, boundsB.start, boundsB.end);
@@ -718,12 +1055,78 @@
     }).join("") || '<tr><td colspan="2">No reported incidents match the current filters.</td></tr>';
   }
 
+  renderCategorySelect();
+  fillStreetSelect();
+  readUrl();
+  setMoreOpen(!mobileFilters() || !!state.q);
+  categoryBtn.addEventListener("click", function () {
+    setMenuOpen(!menuIsOpen());
+  });
+  categoryBtn.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menuIsOpen()) {
+      e.preventDefault();
+      setMenuOpen(false);
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    if (!menuIsOpen()) setMenuOpen(true);
+    focusMenuItem(e.key === "ArrowUp" ? "last" : "first");
+  });
+  categoryPanel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setMenuOpen(false);
+      categoryBtn.focus();
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var nodes = categoryPanel.querySelectorAll("button, input");
+    var items = [];
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      if (!nodes[i].disabled) items.push(nodes[i]);
+    }
+    if (!items.length) return;
+    var idx = items.indexOf(document.activeElement);
+    if (idx === -1) idx = e.key === "ArrowDown" ? 0 : items.length - 1;
+    else idx = e.key === "ArrowDown" ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+    e.preventDefault();
+    items[idx].focus();
+  });
+  categoryListEl.addEventListener("change", function (e) {
+    var input = e.target;
+    if (!input || input.type !== "checkbox") return;
+    var i = +input.value;
+    if (input.checked) state.cats.add(i);
+    else state.cats.delete(i);
+    render();
+  });
+  categoryAllBtn.addEventListener("click", clearCategories);
+  categoryClearBtn.addEventListener("click", clearCategories);
+  document.addEventListener("mousedown", function (e) {
+    if (!menuIsOpen() || categoryEl.contains(e.target)) return;
+    setMenuOpen(false);
+  });
+  categoryEl.addEventListener("focusout", function (e) {
+    if (!menuIsOpen()) return;
+    if (e.relatedTarget && categoryEl.contains(e.relatedTarget)) return;
+    setMenuOpen(false);
+  });
+  moreBtn.addEventListener("click", function () {
+    setMoreOpen(morePanel.hasAttribute("hidden"));
+  });
   qEl.addEventListener("input", function () { state.q = qEl.value.trim().toLowerCase(); render(); });
   yearEl.addEventListener("change", function () { state.year = yearEl.value; render(); });
-  catEl.addEventListener("change", function () { state.cat = catEl.value; render(); });
+  fromEl.addEventListener("change", function () { state.from = fromEl.value; render(); });
+  toEl.addEventListener("change", function () { state.to = toEl.value; render(); });
+  streetEl.addEventListener("change", function () { state.street = streetEl.value; render(); });
   document.getElementById("reset").addEventListener("click", function () {
-    state.q = ""; state.year = ""; state.cat = "";
-    qEl.value = ""; yearEl.value = ""; catEl.value = "";
+    state.q = ""; state.year = ""; state.from = ""; state.to = ""; state.street = "";
+    state.cats.clear();
+    qEl.value = ""; yearEl.value = ""; fromEl.value = ""; toEl.value = ""; streetEl.value = "";
+    setMoreOpen(!mobileFilters());
+    writeUrl(true);
     render();
   });
   document.querySelectorAll("[data-multi-period]").forEach(function (btn) {
@@ -767,8 +1170,8 @@
   document.getElementById("multiples").addEventListener("click", function (e) {
     var btn = e.target.closest("[data-cat]");
     if (!btn) return;
-    state.cat = btn.getAttribute("data-cat");
-    catEl.value = state.cat;
+    state.cats.clear();
+    state.cats.add(+btn.getAttribute("data-cat"));
     render();
   });
   render();
