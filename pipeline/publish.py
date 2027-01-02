@@ -146,6 +146,12 @@ def main():
     incident_summaries = []
     skipped = 0
 
+    report_ends = {}
+    for rid, w_end in conn.execute(
+            "SELECT newsflash_id, week_end FROM reports"):
+        if rid in keep:
+            report_ends[rid] = w_end or ""
+
     q = conn.execute("""
         SELECT i.newsflash_id, i.incident_date, i.incident_time,
                i.case_number, i.offense, i.summary, r.week_start
@@ -195,6 +201,16 @@ def main():
         summary_strings[v] = k
 
     weeks = sorted(w for w in week_counter if w)
+    reports_meta = []
+    for w in weeks:
+        week_ids = sorted({row[7] for row in rows if row[6] == w})
+        end = ""
+        for rid in week_ids:
+            candidate = report_ends.get(rid) or ""
+            if candidate > end:
+                end = candidate
+        reports_meta.append([w, end, week_ids[0] if week_ids else None])
+    last_week_end = reports_meta[-1][1] if reports_meta else None
     cache = block_locations.load_cache()
     block_rows, block_at, block_stats = block_locations.publish_fields(
         incident_summaries, cache)
@@ -210,11 +226,15 @@ def main():
             "total_weeks": len(weeks),
             "first_week": weeks[0] if weeks else None,
             "last_week": weeks[-1] if weeks else None,
+            "last_week_end": last_week_end,
         },
         "categories": order,
         "offenses": offense_strings,
         "summaries": summary_strings,
         "weeks": [[w, week_counter[w]] for w in weeks],
+        # Parallel coverage for each published week: [week_start, week_end, report_id].
+        # week_end is stored on the report row; the incident tuple stays 8 fields.
+        "reports": reports_meta,
         "incidents": rows,
         # Parallel to incidents. Not a CSV column: the data contract keeps
         # the 8-field incident tuple, and blockAt is only an index into blocks.

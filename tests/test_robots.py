@@ -33,12 +33,13 @@ class RobotsTxtTest(unittest.TestCase):
         self.assertIn("Allow: /", self.lines)
         self.assertNotIn("Disallow: /", self.lines)
         self.assertNotIn("Disallow: /sources.html", self.lines)
+        self.assertNotIn("Disallow: /trends.html", self.lines)
         self.assertNotIn("Disallow: /data.csv", self.lines)
         self.assertNotIn("Disallow: /data.js", self.lines)
 
     def test_api_and_search_or_year_filters_are_disallowed(self) -> None:
         self.assertIn("Disallow: /api/", self.lines)
-        for param in ("q", "year"):
+        for param in ("q", "year", "from", "to", "cats", "block", "street", "offense", "dir"):
             self.assertIn(f"Disallow: /*?{param}=", self.lines)
             self.assertIn(f"Disallow: /*&{param}=", self.lines)
 

@@ -5,6 +5,20 @@ Disallow: /*?q=
 Disallow: /*&q=
 Disallow: /*?year=
 Disallow: /*&year=
+Disallow: /*?from=
+Disallow: /*&from=
+Disallow: /*?to=
+Disallow: /*&to=
+Disallow: /*?cats=
+Disallow: /*&cats=
+Disallow: /*?block=
+Disallow: /*&block=
+Disallow: /*?street=
+Disallow: /*&street=
+Disallow: /*?offense=
+Disallow: /*&offense=
+Disallow: /*?dir=
+Disallow: /*&dir=
 Crawl-delay: 10
 
 Host: https://www.westucrimewatch.com

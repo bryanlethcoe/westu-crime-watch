@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trends · West University Place Crime Watch</title>
+<meta name="description" content="Reported-incident patterns from West University Place PD weekly crime reports. Unofficial.">
+<style>
+  :root {
+    --ink: #1a2333;
+    --muted: #5b6878;
+    --line: #dfe4ea;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f4e79;
+    --accent-soft: #e8f0f7;
+    --warn-bg: #fdf6e3;
+    --warn-line: #e8d9a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header { background: var(--accent); color: #fff; padding: 28px 20px 22px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header h1 { margin: 0 0 4px; font-size: 24px; font-weight: 700; }
+  header .sub { opacity: .85; font-size: 14px; }
+  .mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+  .mast-title { flex: 1 1 280px; min-width: 0; }
+  .mastnav { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mastlink {
+    display: inline-block; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
+    border: 1px solid rgba(255,255,255,.75); border-radius: 999px; padding: 8px 16px;
+    background: rgba(255,255,255,.12); white-space: nowrap;
+  }
+  .mastlink:hover { background: rgba(255,255,255,.22); }
+  .disclaimer {
+    background: var(--warn-bg); border-bottom: 1px solid var(--warn-line);
+    font-size: 13px; color: #6b5d1f; padding: 10px 20px;
+  }
+  .disclaimer .wrap { display: flex; gap: 8px; align-items: baseline; }
+  main { padding: 20px 0 60px; }
+  .page-title { margin: 6px 0 8px; font-size: 22px; line-height: 1.25; font-weight: 700; }
+  .lede { margin: 0 0 12px; max-width: 46rem; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px; margin: 14px 0;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 15px; color: var(--muted); font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .controls input[type="search"], .controls select {
+    padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: #fff; font-size: 14px; min-height: 40px;
+  }
+  .controls input[type="search"] { flex: 1 1 260px; min-width: 0; }
+  button.linklike {
+    background: none; border: none; color: var(--accent); cursor: pointer;
+    font-size: 13px; padding: 4px 6px; text-decoration: underline;
+  }
+  .chart-note { margin: 0 0 8px; color: var(--muted); font-size: 12.5px; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--muted); padding: 6px 8px; border-bottom: 2px solid var(--line); white-space: nowrap;
+  }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .heat td { text-align: center; min-width: 28px; }
+  .heat .h0 { background: #f4f7fa; }
+  .heat .h1 { background: #d5e4f0; }
+  .heat .h2 { background: #8fb0cc; }
+  .heat .h3 { background: #1f4e79; color: #fff; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  svg.chart .bar { fill: var(--accent); opacity: .85; }
+  svg.chart .axis, svg.chart .ticklabel { fill: var(--muted); font-size: 11px; }
+  .charthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 8px; }
+  .charthead h2 { margin: 0; }
+  .periods { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+  .periods button {
+    appearance: none; border: 0; border-right: 1px solid var(--line); background: #fff; color: var(--ink);
+    font: inherit; font-size: 13px; padding: 7px 12px; cursor: pointer;
+  }
+  .periods button:last-child { border-right: 0; }
+  .periods button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .spark {
+    border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; cursor: pointer; text-align: left;
+    font: inherit; color: inherit; width: 100%;
+  }
+  .spark:hover { border-color: #b7c9da; background: var(--accent-soft); }
+  .spark h3 { margin: 0 0 4px; font-size: 13px; }
+  .spark .n { color: var(--muted); font-size: 12px; }
+  .spark svg { width: 100%; height: 72px; display: block; }
+  .spark .bar { fill: var(--accent); }
+  .bars { display: grid; gap: 6px; }
+  .barrow { display: grid; grid-template-columns: 88px 1fr 48px; gap: 8px; align-items: center; font-size: 13px; }
+  .barrow .track { background: #eef2f6; border-radius: 99px; height: 10px; overflow: hidden; }
+  .barrow .fill { background: var(--accent); height: 100%; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 18px 20px 40px; }
+  footer a { color: var(--accent); }
+  .footnav { margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .footcta {
+    display: inline-block; color: var(--accent); background: var(--accent-soft);
+    border: 1px solid #c5d7e8; border-radius: 999px; padding: 8px 14px;
+    font-weight: 600; font-size: 13px; text-decoration: none;
+  }
+  @media (max-width: 700px) {
+    header { padding: 22px 16px 18px; }
+    header h1 { font-size: 22px; }
+    .controls { flex-direction: column; align-items: stretch; }
+    .controls input[type="search"], .controls select { width: 100%; }
+    .barrow { grid-template-columns: 72px 1fr 40px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mast">
+      <div class="mast-title">
+        <h1>West University Place Crime Watch</h1>
+        <div class="sub">Trends &mdash; reported incidents from weekly police reports</div>
+      </div>
+      <div class="mastnav">
+        <a class="mastlink" href="index.html">Archive</a>
+        <a class="mastlink" href="sources.html">Source Data</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="disclaimer">
+  <div class="wrap">
+    <span><strong>Unofficial community project.</strong> Data is scraped from publicly posted West University Place PD weekly crime reports. Listed incidents are alleged offenses reported to police; they are not evidence of guilt, and not all reported incidents result in charges. This site is not affiliated with or endorsed by the City of West University Place or its police department.</span>
+  </div>
+</div>
+<main class="wrap">
+  <h2 class="page-title">Trends</h2>
+  <p class="lede">These views describe alleged offenses from official West University Place PD weekly reports. They are not safety ratings or forecasts. Each chart says what it leaves out.</p>
+
+  <div class="panel">
+    <h2>Filter</h2>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search offense, summary, case number&hellip;" autocomplete="off" aria-label="Search incidents">
+      <select id="category" aria-label="Category"></select>
+      <select id="year" aria-label="Year"></select>
+      <button class="linklike" id="reset" type="button">Reset filters</button>
+    </div>
+  </div>
+
+  <div class="panel" id="time-panel">
+    <h2>Day of week and recorded time</h2>
+    <p class="chart-note" id="time-note"></p>
+    <div class="table-scroll">
+      <table class="heat" id="hour-grid"></table>
+    </div>
+    <h2 style="margin-top:16px">Recorded incidents by day of week</h2>
+    <div class="bars" id="dow-bars"></div>
+    <h2 style="margin-top:16px">Recorded incidents by hour</h2>
+    <div class="bars" id="hour-bars"></div>
+  </div>
+
+  <div class="panel" id="multiples-panel">
+    <div class="charthead">
+      <h2>Category trend small multiples</h2>
+      <div class="periods" role="group" aria-label="Small multiple period">
+        <button type="button" data-multi-period="quarter" aria-pressed="true">Quarter</button>
+        <button type="button" data-multi-period="year" aria-pressed="false">Year</button>
+      </div>
+    </div>
+    <p class="chart-note" id="multi-note">Each chart shows reported incidents for one category. Click a chart to filter to that category.</p>
+    <div class="controls" style="margin-bottom:10px">
+      <label><input type="checkbox" id="multi-all"> Show every category</label>
+      <div class="periods" role="group" aria-label="Vertical scale">
+        <button type="button" data-multi-scale="shared" aria-pressed="true">Shared scale</button>
+        <button type="button" data-multi-scale="independent" aria-pressed="false">Independent scale</button>
+      </div>
+    </div>
+    <div class="multiples" id="multiples"></div>
+  </div>
+
+  <div class="panel" id="offense-panel">
+    <h2>Most frequent specific offenses</h2>
+    <p class="chart-note" id="offense-note">Ranked by the original offense wording in the current filters. Spelling and capitalization variants are grouped; incident details keep the posted wording.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>Offense wording</th>
+          <th class="num">Reported incidents</th>
+        </tr></thead>
+        <tbody id="offense-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="season-panel">
+    <h2>Seasonal patterns</h2>
+    <p class="chart-note" id="season-note">Average daily reported incidents by calendar month and season. This is a description of published reports, not a forecast.</p>
+    <div class="controls" style="margin-bottom:10px">
+      <select id="season-year" aria-label="Seasonal year range">
+        <option value="2024+" >2024 onward</option>
+        <option value="">All years</option>
+      </select>
+      <select id="season-cat" aria-label="Seasonal category"></select>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>Month</th>
+          <th class="num">Reported incidents</th>
+          <th class="num">Covered days</th>
+          <th class="num">Average per covered day</th>
+        </tr></thead>
+        <tbody id="season-month-body"></tbody>
+      </table>
+    </div>
+    <div class="table-scroll" style="margin-top:12px">
+      <table>
+        <thead><tr>
+          <th>Season</th>
+          <th class="num">Reported incidents</th>
+          <th class="num">Covered days</th>
+          <th class="num">Average per covered day</th>
+        </tr></thead>
+        <tbody id="season-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="compare-panel">
+    <h2>Compare views</h2>
+    <p class="chart-note" id="compare-note">Compare two periods, two categories, or two streets. Places, periods, and categories only.</p>
+    <div class="controls" style="margin-bottom:10px">
+      <select id="compare-mode" aria-label="Compare mode">
+        <option value="period">Two periods</option>
+        <option value="category">Two categories</option>
+        <option value="street">Two streets</option>
+      </select>
+      <select id="compare-a" aria-label="First comparison"></select>
+      <select id="compare-b" aria-label="Second comparison"></select>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead id="compare-head"></thead>
+        <tbody id="compare-body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="footnav">
+      <a class="footcta" href="index.html">Back to archive</a>
+      <a class="footcta" href="sources.html">Source Data</a>
+    </p>
+    <p>
+      Alleged offenses from official West University Place PD weekly reports.
+      This site is not affiliated with or endorsed by the City of West University Place or its police department.
+    </p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="assets/analytics.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.WESTU_DATA;
+  var A = window.WESTU_ANALYTICS;
+  if (!D || !A) return;
+  function fields(row) {
+    return {
+      date: row[0],
+      time: row[1],
+      caseNo: row[2],
+      offense: row[3],
+      categories: row[4],
+      summary: row[5],
+      week: row[6],
+      report: row[7]
+    };
+  }
+  var incidents = D.incidents.map(fields);
+  var coverage = A.buildCoverage(D.reports || []);
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var state = { q: "", year: "", cat: "", multiPeriod: "quarter", multiScale: "shared", multiAll: false, seasonYear: "2024+", seasonCat: "", compareMode: "period", compareA: "", compareB: "" };
+  var qEl = document.getElementById("q");
+  var yearEl = document.getElementById("year");
+  var catEl = document.getElementById("category");
+  var years = {};
+  incidents.forEach(function (r) {
+    var y = r.date ? r.date.slice(0, 4) : "";
+    if (y) years[y] = (years[y] || 0) + 1;
+  });
+  yearEl.innerHTML = '<option value="">All years</option>' + Object.keys(years).sort().map(function (y) {
+    return '<option value="' + y + '">' + y + "</option>";
+  }).join("");
+  catEl.innerHTML = '<option value="">All categories</option>' + D.categories.map(function (name, i) {
+    return '<option value="' + i + '">' + name.replace(/[&<>]/g, "") + "</option>";
+  }).join("");
+  var seasonYearEl = document.getElementById("season-year");
+  Object.keys(years).sort().forEach(function (y) {
+    seasonYearEl.innerHTML += '<option value="' + y + '">' + y + "</option>";
+  });
+  document.getElementById("season-cat").innerHTML = catEl.innerHTML;
+
+  function filtered() {
+    var q = state.q, yr = state.year, cat = state.cat === "" ? null : +state.cat;
+    return incidents.filter(function (r) {
+      if (yr && !(r.date && r.date.slice(0, 4) === yr)) return false;
+      if (cat != null && r.categories.indexOf(cat) === -1) return false;
+      if (q) {
+        var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function heatClass(n, max) {
+    if (!n) return "h0";
+    if (n >= max * 0.66) return "h3";
+    if (n >= max * 0.33) return "h2";
+    return "h1";
+  }
+
+  function renderBars(host, labels, values) {
+    var max = 1;
+    values.forEach(function (n) { if (n > max) max = n; });
+    host.innerHTML = labels.map(function (label, i) {
+      var n = values[i];
+      var w = Math.round((n / max) * 100);
+      return '<div class="barrow"><span>' + label + '</span><span class="track"><span class="fill" style="width:' + w + '%"></span></span><span>' + n.toLocaleString() + "</span></div>";
+    }).join("");
+  }
+
+  function renderTime(rows) {
+    var usable = [];
+    var blank = 0, unclear = 0;
+    rows.forEach(function (r) {
+      var parsed = A.parseRecordedTime(r.time);
+      if (parsed.status === "clear") usable.push({ row: r, hour: parsed.hour, day: A.weekdayIndex(r.date) });
+      else if (parsed.status === "blank") blank++;
+      else unclear++;
+    });
+    document.getElementById("time-note").textContent =
+      usable.length.toLocaleString() + " of " + rows.length.toLocaleString() +
+      " filtered reported incidents have a usable recorded time. " +
+      blank.toLocaleString() + " have a blank time and " + unclear.toLocaleString() +
+      " have an unclear or invalid time, including times missing AM/PM. Those rows are left out of the grid and hour charts. Recorded time is the time stored on the report; many summaries say the incident had already occurred. Coverage gaps in the weekly reports still apply.";
+    var grid = [];
+    var d, h;
+    for (d = 0; d < 7; d++) {
+      grid[d] = [];
+      for (h = 0; h < 24; h++) grid[d][h] = 0;
+    }
+    var dow = [0, 0, 0, 0, 0, 0, 0];
+    var hours = [];
+    for (h = 0; h < 24; h++) hours[h] = 0;
+    usable.forEach(function (item) {
+      if (item.day == null) return;
+      grid[item.day][item.hour]++;
+      dow[item.day]++;
+      hours[item.hour]++;
+    });
+    var max = 1;
+    for (d = 0; d < 7; d++) for (h = 0; h < 24; h++) if (grid[d][h] > max) max = grid[d][h];
+    var html = "<thead><tr><th>Day</th>";
+    for (h = 0; h < 24; h++) html += '<th class="num">' + h + "</th>";
+    html += "</tr></thead><tbody>";
+    for (d = 0; d < 7; d++) {
+      html += "<tr><th>" + DAYS[d] + "</th>";
+      for (h = 0; h < 24; h++) {
+        html += '<td class="' + heatClass(grid[d][h], max) + '">' + (grid[d][h] || "") + "</td>";
+      }
+      html += "</tr>";
+    }
+    html += "</tbody>";
+    document.getElementById("hour-grid").innerHTML = html;
+    renderBars(document.getElementById("dow-bars"), DAYS, dow);
+    renderBars(document.getElementById("hour-bars"), hours.map(function (_, i) { return String(i); }), hours);
+  }
+
+  function quarterKey(iso) {
+    var m = +iso.slice(5, 7);
+    return iso.slice(0, 4) + "-Q" + (Math.floor((m - 1) / 3) + 1);
+  }
+
+  function nextQuarter(key) {
+    var y = +key.slice(0, 4);
+    var q = +key.slice(6);
+    q += 1;
+    if (q > 4) { q = 1; y += 1; }
+    return y + "-Q" + q;
+  }
+
+  function fillKeys(keys, period) {
+    if (!keys.length) return [];
+    var out = [];
+    if (period === "year") {
+      var y;
+      for (y = +keys[0]; y <= +keys[keys.length - 1]; y++) out.push(String(y));
+      return out;
+    }
+    var cur = keys[0];
+    var end = keys[keys.length - 1];
+    var guard = 0;
+    while (cur <= end && guard < 400) {
+      out.push(cur);
+      cur = nextQuarter(cur);
+      guard++;
+    }
+    return out;
+  }
+
+  function sparkSvg(keys, counts, max) {
+    var W = 220, H = 72, pad = 4;
+    var plotW = W - pad * 2, plotH = H - pad * 2;
+    var slot = plotW / Math.max(keys.length, 1);
+    var parts = [];
+    keys.forEach(function (key, i) {
+      var n = counts[key] || 0;
+      var h = n ? Math.max(2, (n / Math.max(max, 1)) * plotH) : 0;
+      var x = pad + i * slot + slot * 0.15;
+      var bw = Math.max(1, slot * 0.7);
+      if (h) parts.push('<rect class="bar" x="' + x.toFixed(1) + '" y="' + (pad + plotH - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '"></rect>');
+    });
+    return '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + parts.join("") + "</svg>";
+  }
+
+  function renderMultiples(rows) {
+    var period = state.multiPeriod === "year" ? "year" : "quarter";
+    var buttons = document.querySelectorAll("[data-multi-period]");
+    var i;
+    for (i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-multi-period") === period ? "true" : "false");
+    }
+    var scaleButtons = document.querySelectorAll("[data-multi-scale]");
+    for (i = 0; i < scaleButtons.length; i++) {
+      scaleButtons[i].setAttribute("aria-pressed", scaleButtons[i].getAttribute("data-multi-scale") === state.multiScale ? "true" : "false");
+    }
+    document.getElementById("multi-all").checked = !!state.multiAll;
+    var catCounts = D.categories.map(function (name, idx) {
+      var n = 0;
+      rows.forEach(function (r) { if (r.categories.indexOf(idx) !== -1) n++; });
+      return { name: name, idx: idx, n: n };
+    }).filter(function (item) { return item.n > 0; })
+      .sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); });
+    var shown = state.multiAll ? catCounts : catCounts.slice(0, 6);
+    var allKeys = {};
+    rows.forEach(function (r) {
+      if (!r.date) return;
+      allKeys[period === "year" ? r.date.slice(0, 4) : quarterKey(r.date)] = 1;
+    });
+    var keys = fillKeys(Object.keys(allKeys).sort(), period);
+    var series = shown.map(function (item) {
+      var counts = {};
+      rows.forEach(function (r) {
+        if (!r.date || r.categories.indexOf(item.idx) === -1) return;
+        var key = period === "year" ? r.date.slice(0, 4) : quarterKey(r.date);
+        counts[key] = (counts[key] || 0) + 1;
+      });
+      var max = 1;
+      keys.forEach(function (key) { if ((counts[key] || 0) > max) max = counts[key]; });
+      return { item: item, counts: counts, max: max };
+    });
+    var sharedMax = 1;
+    series.forEach(function (s) { if (s.max > sharedMax) sharedMax = s.max; });
+    document.getElementById("multi-note").textContent =
+      (state.multiAll ? "Every category" : "The six most frequently reported categories") +
+      " in the current filters, by " + period + ". Counts are reported incidents. Empty " + period +
+      "s can include coverage gaps; those gaps are not quiet periods. Click a chart to filter to that category.";
+    document.getElementById("multiples").innerHTML = series.map(function (s) {
+      var max = state.multiScale === "independent" ? s.max : sharedMax;
+      return '<button type="button" class="spark" data-cat="' + s.item.idx + '"><h3>' + s.item.name.replace(/[&<>]/g, "") +
+        '</h3><div class="n">' + s.item.n.toLocaleString() + " reported incidents</div>" +
+        sparkSvg(keys, s.counts, max) + "</button>";
+    }).join("") || '<p class="chart-note">No reported incidents match the current filters.</p>';
+  }
+
+  function render() {
+    var rows = filtered();
+    renderTime(rows);
+    renderMultiples(rows);
+    renderOffenses(rows);
+    renderSeasons();
+    renderCompare();
+  }
+
+  function streetFromLabel(label) {
+    if (!label) return "";
+    if (/^intersection of /i.test(label)) return label;
+    var at = label.indexOf(" block of ");
+    return at === -1 ? label : label.slice(at + 10);
+  }
+
+  function blockLabel(index) {
+    return D.blocks && D.blocks[index] ? D.blocks[index][0] : "";
+  }
+
+  function compareChoices(mode) {
+    if (mode === "category") {
+      return D.categories.map(function (name, i) { return { value: String(i), label: name }; });
+    }
+    if (mode === "street") {
+      var seen = {};
+      (D.blocks || []).forEach(function (entry) {
+        var street = streetFromLabel(entry[0]);
+        if (street) seen[street] = 1;
+      });
+      return Object.keys(seen).sort().map(function (name) { return { value: name, label: name }; });
+    }
+    return Object.keys(years).sort().map(function (y) { return { value: y, label: y }; });
+  }
+
+  function fillCompareSelect(el, choices, value) {
+    el.innerHTML = choices.map(function (c) {
+      return '<option value="' + String(c.value).replace(/"/g, "") + '">' + c.label.replace(/[&<>]/g, "") + "</option>";
+    }).join("");
+    var i;
+    for (i = 0; i < choices.length; i++) {
+      if (choices[i].value === value) { el.value = value; return; }
+    }
+    if (choices.length) el.value = choices[0].value;
+  }
+
+  function periodBounds(year) {
+    var start = year + "-01-01";
+    var end = year + "-12-31";
+    if (coverage.first && start < coverage.first) start = coverage.first;
+    if (coverage.last && end > coverage.last) end = coverage.last;
+    return { start: start, end: end };
+  }
+
+  function rowsForCompare(base, mode, value) {
+    return base.filter(function (r) {
+      if (mode === "period") return r.date && r.date.slice(0, 4) === value;
+      if (mode === "category") return r.categories.indexOf(+value) !== -1;
+      if (r._block == null) return false;
+      return streetFromLabel(blockLabel(r._block)) === value;
+    });
+  }
+
+  function summarizeCompare(rows, start, end) {
+    var mapped = 0;
+    var blocks = {};
+    var cats = {};
+    rows.forEach(function (r) {
+      r.categories.forEach(function (ci) { cats[ci] = (cats[ci] || 0) + 1; });
+      if (r._block != null) {
+        mapped++;
+        blocks[r._block] = (blocks[r._block] || 0) + 1;
+      }
+    });
+    var days = start && end ? A.coveredCount(coverage, start, end) : 0;
+    var topCats = Object.keys(cats).map(function (k) { return [D.categories[+k], cats[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3)
+      .map(function (p) { return p[0] + " " + (rows.length ? ((p[1] / rows.length) * 100).toFixed(1) : "0") + "%"; })
+      .join("; ");
+    var topBlocks = Object.keys(blocks).map(function (k) { return [blockLabel(+k), blocks[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3)
+      .map(function (p) { return p[0] + " (" + p[1] + ")"; }).join("; ");
+    return {
+      n: rows.length,
+      days: days,
+      perDay: days ? (rows.length / days).toFixed(2) : "—",
+      cats: topCats || "—",
+      mapped: rows.length ? ((mapped / rows.length) * 100).toFixed(1) + "%" : "—",
+      blocks: topBlocks || "—"
+    };
+  }
+
+  function renderCompare() {
+    incidents.forEach(function (r, i) {
+      var b = Array.isArray(D.blockAt) ? D.blockAt[i] : null;
+      r._block = (typeof b === "number" && D.blocks && D.blocks[b]) ? b : null;
+    });
+    var mode = state.compareMode;
+    var choices = compareChoices(mode);
+    var aEl = document.getElementById("compare-a");
+    var bEl = document.getElementById("compare-b");
+    if (!state.compareA) state.compareA = choices.length > 1 ? choices[choices.length - 2].value : (choices[0] && choices[0].value);
+    if (!state.compareB) state.compareB = choices.length ? choices[choices.length - 1].value : "";
+    fillCompareSelect(aEl, choices, state.compareA);
+    fillCompareSelect(bEl, choices, state.compareB);
+    state.compareA = aEl.value;
+    state.compareB = bEl.value;
+    var base = filtered();
+    var rowsA = rowsForCompare(base, mode, state.compareA);
+    var rowsB = rowsForCompare(base, mode, state.compareB);
+    var boundsA = mode === "period" ? periodBounds(state.compareA) : { start: coverage.first, end: coverage.last };
+    var boundsB = mode === "period" ? periodBounds(state.compareB) : { start: coverage.first, end: coverage.last };
+    var allBounds = { start: coverage.first, end: coverage.last };
+    if (state.year) allBounds = periodBounds(state.year);
+    var sumAll = summarizeCompare(base, allBounds.start, allBounds.end);
+    var sumA = summarizeCompare(rowsA, boundsA.start, boundsA.end);
+    var sumB = summarizeCompare(rowsB, boundsB.start, boundsB.end);
+    function labelFor(value) {
+      var hit = null;
+      choices.forEach(function (c) { if (c.value === value) hit = c; });
+      return hit ? hit.label : value;
+    }
+    function linkFor(value) {
+      if (mode === "period") return "index.html?year=" + encodeURIComponent(value);
+      if (mode === "category") return "index.html?cats=" + encodeURIComponent(value);
+      return "index.html?street=" + encodeURIComponent(value);
+    }
+    document.getElementById("compare-head").innerHTML =
+      "<tr><th></th><th>All reported incidents</th><th><a href=\"" + linkFor(state.compareA) + "\">" +
+      labelFor(state.compareA).replace(/[&<>]/g, "") + "</a></th><th><a href=\"" + linkFor(state.compareB) + "\">" +
+      labelFor(state.compareB).replace(/[&<>]/g, "") + "</a></th></tr>";
+    var dateRow = mode === "period"
+      ? "<tr><td>Exact dates</td><td>" + A.formatRange(allBounds.start, allBounds.end) + "</td><td>" +
+        A.formatRange(boundsA.start, boundsA.end) + "</td><td>" + A.formatRange(boundsB.start, boundsB.end) + "</td></tr>"
+      : "";
+    document.getElementById("compare-body").innerHTML = dateRow +
+      "<tr><td>Reported incidents</td><td>" + sumAll.n.toLocaleString() + "</td><td>" + sumA.n.toLocaleString() + "</td><td>" + sumB.n.toLocaleString() + "</td></tr>" +
+      "<tr><td>Incidents per covered day</td><td>" + sumAll.perDay + "</td><td>" + sumA.perDay + "</td><td>" + sumB.perDay + "</td></tr>" +
+      "<tr><td>Covered days</td><td>" + sumAll.days.toLocaleString() + "</td><td>" + sumA.days.toLocaleString() + "</td><td>" + sumB.days.toLocaleString() + "</td></tr>" +
+      "<tr><td>Category shares</td><td>" + sumAll.cats.replace(/[&<>]/g, "") + "</td><td>" + sumA.cats.replace(/[&<>]/g, "") + "</td><td>" + sumB.cats.replace(/[&<>]/g, "") + "</td></tr>" +
+      "<tr><td>Mapped share</td><td>" + sumAll.mapped + "</td><td>" + sumA.mapped + "</td><td>" + sumB.mapped + "</td></tr>" +
+      "<tr><td>Most frequent blocks</td><td>" + sumAll.blocks.replace(/[&<>]/g, "") + "</td><td>" + sumA.blocks.replace(/[&<>]/g, "") + "</td><td>" + sumB.blocks.replace(/[&<>]/g, "") + "</td></tr>";
+    var unequal = mode === "period" && (sumA.days !== sumB.days);
+    document.getElementById("compare-note").textContent =
+      "All reported incidents is the reference column for the current filters. " +
+      (unequal ? "The periods cover different numbers of published days, so both raw counts and incidents per covered day are shown with the exact dates. " : "") +
+      "Mapped share leaves out station walk-in reports and other unmapped incidents. Coverage gaps are excluded from covered-day rates. Places, periods, and categories only.";
+  }
+
+  function seasonRows() {
+    var cat = state.seasonCat === "" ? null : +state.seasonCat;
+    return incidents.filter(function (r) {
+      if (state.seasonYear === "2024+" && !(r.date && r.date >= "2024-01-01")) return false;
+      if (state.seasonYear && state.seasonYear !== "2024+" && !(r.date && r.date.slice(0, 4) === state.seasonYear)) return false;
+      if (cat != null && r.categories.indexOf(cat) === -1) return false;
+      return true;
+    });
+  }
+
+  function coveredDaysInMonth(year, month) {
+    var start = year + "-" + A.pad2(month) + "-01";
+    var end = A.monthEnd(year + "-" + A.pad2(month));
+    if (coverage.first && start < coverage.first) start = coverage.first;
+    if (coverage.last && end > coverage.last) end = coverage.last;
+    if (start > end) return 0;
+    return A.coveredCount(coverage, start, end);
+  }
+
+  function renderSeasons() {
+    var rows = seasonRows();
+    var monthInc = [0,0,0,0,0,0,0,0,0,0,0,0];
+    var monthDays = [0,0,0,0,0,0,0,0,0,0,0,0];
+    var yearStart = 2021;
+    var yearEnd = +(coverage.last || "2026").slice(0, 4);
+    var y, m;
+    if (state.seasonYear === "2024+") yearStart = 2024;
+    else if (state.seasonYear) { yearStart = +state.seasonYear; yearEnd = +state.seasonYear; }
+    rows.forEach(function (r) {
+      if (!r.date || !coverage.covered[r.date]) return;
+      monthInc[+r.date.slice(5, 7) - 1]++;
+    });
+    for (y = yearStart; y <= yearEnd; y++) {
+      for (m = 1; m <= 12; m++) monthDays[m - 1] += coveredDaysInMonth(y, m);
+    }
+    var monthBody = [];
+    for (m = 0; m < 12; m++) {
+      if (!monthDays[m]) continue;
+      monthBody.push("<tr><td>" + MONTHS[m] + '</td><td class="num">' + monthInc[m].toLocaleString() +
+        '</td><td class="num">' + monthDays[m].toLocaleString() +
+        '</td><td class="num">' + (monthInc[m] / monthDays[m]).toFixed(2) + "</td></tr>");
+    }
+    document.getElementById("season-month-body").innerHTML = monthBody.join("") ||
+      '<tr><td colspan="4">No covered days in this selection.</td></tr>';
+    var seasons = [
+      ["Winter (Dec–Feb)", [11, 0, 1]],
+      ["Spring (Mar–May)", [2, 3, 4]],
+      ["Summer (Jun–Aug)", [5, 6, 7]],
+      ["Fall (Sep–Nov)", [8, 9, 10]]
+    ];
+    document.getElementById("season-body").innerHTML = seasons.map(function (season) {
+      var inc = 0, days = 0;
+      season[1].forEach(function (idx) { inc += monthInc[idx]; days += monthDays[idx]; });
+      if (!days) return "";
+      return "<tr><td>" + season[0] + '</td><td class="num">' + inc.toLocaleString() +
+        '</td><td class="num">' + days.toLocaleString() +
+        '</td><td class="num">' + (inc / days).toFixed(2) + "</td></tr>";
+    }).join("");
+    document.getElementById("season-note").textContent =
+      "Average daily reported incidents for " +
+      (state.seasonYear === "2024+" ? "2024 onward" : (state.seasonYear || "all years")) +
+      ". Each average divides reported incidents by covered days only. Months or seasons with no published reports are left out rather than counted as zero. This describes the archive; it is not a forecast. Coverage gaps remain excluded from the day counts.";
+  }
+
+  function renderOffenses(rows) {
+    var groups = {};
+    rows.forEach(function (r) {
+      var raw = D.offenses[r.offense] || "";
+      var key = A.offenseGroupKey(raw) || "(blank)";
+      if (!groups[key]) groups[key] = { key: key, n: 0, labels: {} };
+      groups[key].n++;
+      var label = raw || "(blank)";
+      groups[key].labels[label] = (groups[key].labels[label] || 0) + 1;
+    });
+    var items = Object.keys(groups).map(function (key) {
+      var g = groups[key];
+      var label = Object.keys(g.labels).sort(function (a, b) {
+        return g.labels[b] - g.labels[a] || (a < b ? -1 : 1);
+      })[0];
+      return { key: key, label: label, n: g.n };
+    }).sort(function (a, b) { return b.n - a.n || (a.label < b.label ? -1 : 1); });
+    document.getElementById("offense-note").textContent =
+      "Showing " + items.length.toLocaleString() + " offense wordings from " +
+      rows.length.toLocaleString() + " filtered reported incidents. Ranking uses the original posted wording inside the selected categories. Spelling and capitalization variants are grouped. Coverage gaps still apply.";
+    document.getElementById("offense-body").innerHTML = items.slice(0, 40).map(function (item) {
+      return '<tr><td><a href="index.html?offense=' + encodeURIComponent(item.key) + '">' +
+        item.label.replace(/[&<>]/g, "") + "</a></td><td class=\"num\">" + item.n.toLocaleString() + "</td></tr>";
+    }).join("") || '<tr><td colspan="2">No reported incidents match the current filters.</td></tr>';
+  }
+
+  qEl.addEventListener("input", function () { state.q = qEl.value.trim().toLowerCase(); render(); });
+  yearEl.addEventListener("change", function () { state.year = yearEl.value; render(); });
+  catEl.addEventListener("change", function () { state.cat = catEl.value; render(); });
+  document.getElementById("reset").addEventListener("click", function () {
+    state.q = ""; state.year = ""; state.cat = "";
+    qEl.value = ""; yearEl.value = ""; catEl.value = "";
+    render();
+  });
+  document.querySelectorAll("[data-multi-period]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.multiPeriod = btn.getAttribute("data-multi-period");
+      render();
+    });
+  });
+  document.querySelectorAll("[data-multi-scale]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.multiScale = btn.getAttribute("data-multi-scale");
+      render();
+    });
+  });
+  document.getElementById("multi-all").addEventListener("change", function () {
+    state.multiAll = this.checked;
+    render();
+  });
+  document.getElementById("compare-mode").addEventListener("change", function () {
+    state.compareMode = this.value;
+    state.compareA = "";
+    state.compareB = "";
+    renderCompare();
+  });
+  document.getElementById("compare-a").addEventListener("change", function () {
+    state.compareA = this.value;
+    renderCompare();
+  });
+  document.getElementById("compare-b").addEventListener("change", function () {
+    state.compareB = this.value;
+    renderCompare();
+  });
+  document.getElementById("season-year").addEventListener("change", function () {
+    state.seasonYear = this.value;
+    renderSeasons();
+  });
+  document.getElementById("season-cat").addEventListener("change", function () {
+    state.seasonCat = this.value;
+    renderSeasons();
+  });
+  document.getElementById("multiples").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    state.cat = btn.getAttribute("data-cat");
+    catEl.value = state.cat;
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
