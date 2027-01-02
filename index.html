@@ -34,6 +34,7 @@
     justify-content: space-between; gap: 12px 20px;
   }
   .mast-title { flex: 1 1 280px; min-width: 0; }
+  .mastnav { display: flex; flex-wrap: wrap; gap: 8px; }
   .mastlink {
     flex: 0 0 auto;
     display: inline-block;
@@ -323,7 +324,10 @@
         <h1>West University Place Crime Watch</h1>
         <div class="sub">Community archive of weekly police crime reports &mdash; West University Place, Texas</div>
       </div>
-      <a class="mastlink" href="sources.html">Source Data</a>
+      <div class="mastnav">
+        <a class="mastlink" href="trends.html">Trends</a>
+        <a class="mastlink" href="sources.html">Source Data</a>
+      </div>
     </div>
   </div>
 </header>
@@ -482,6 +486,7 @@
 <footer>
   <div class="wrap">
     <p class="footnav">
+      <a class="footcta" href="trends.html">Trends</a>
       <a class="footcta" href="sources.html">Source Data</a>
     </p>
     <p>

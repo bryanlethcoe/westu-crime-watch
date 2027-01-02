@@ -262,8 +262,35 @@
     formatLong: formatLong,
     formatRange: formatRange,
     yearWindow: yearWindow,
-    inYearWindow: inYearWindow
+    inYearWindow: inYearWindow,
+    parseRecordedTime: parseRecordedTime,
+    weekdayIndex: weekdayIndex,
+    offenseGroupKey: offenseGroupKey
   };
+
+  function parseRecordedTime(value) {
+    var text = String(value || "").trim();
+    if (!text) return { status: "blank" };
+    var match = text.match(/^(\d{1,2}):(\d{2})\s*([AaPp][Mm])$/);
+    if (!match) return { status: "unclear" };
+    var hour = +match[1];
+    var minute = +match[2];
+    var ap = match[3].toUpperCase();
+    if (!(hour >= 1 && hour <= 12 && minute >= 0 && minute <= 59)) return { status: "unclear" };
+    if (ap === "AM") hour = hour === 12 ? 0 : hour;
+    else hour = hour === 12 ? 12 : hour + 12;
+    return { status: "clear", hour: hour, minute: minute };
+  }
+
+  function weekdayIndex(iso) {
+    var p = parseISO(iso);
+    if (!p) return null;
+    return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
+  }
+
+  function offenseGroupKey(text) {
+    return String(text || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
 
   function yearWindow(year, fullYear, latestEnd) {
     var start = year + "-01-01";

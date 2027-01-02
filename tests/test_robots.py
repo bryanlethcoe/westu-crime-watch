@@ -33,6 +33,7 @@ class RobotsTxtTest(unittest.TestCase):
         self.assertIn("Allow: /", self.lines)
         self.assertNotIn("Disallow: /", self.lines)
         self.assertNotIn("Disallow: /sources.html", self.lines)
+        self.assertNotIn("Disallow: /trends.html", self.lines)
         self.assertNotIn("Disallow: /data.csv", self.lines)
         self.assertNotIn("Disallow: /data.js", self.lines)
 

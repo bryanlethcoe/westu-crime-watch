@@ -16,7 +16,7 @@ DISCLAIMER = (
     "West University Place or its police department."
 )
 
-PAGES = ("index.html", "sources.html")
+PAGES = ("index.html", "sources.html", "trends.html")
 MARK = "Unofficial community project"
 
 
