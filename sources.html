@@ -144,6 +144,10 @@
     <div class="copy">
       <p>Coverage runs from 2021 onward, starting with the June 2021 weekly reports. Through about spring 2025, those reports were HTML tables inside the News Flash articles. Newer weekly reports are PDFs attached to the articles. Both eras are included.</p>
       <p>The archive is updated weekly. An automated parser reads the official West U PD postings and republishes the site when a new report is available. Each incident row keeps a direct link to the original official report. Open a row on the <a href="index.html">archive homepage</a> and follow “source report” to the News Flash posting it came from.</p>
+      <p>Days without a published weekly report are coverage gaps. They are not quiet periods, and charts that fill empty months with zeros mark those incomplete stretches.</p>
+      <ul id="coverage-gaps">
+        <li>Coverage gaps are listed from the published report weeks when this page is opened with JavaScript.</li>
+      </ul>
     </div>
   </section>
 
@@ -181,5 +185,28 @@
     </p>
   </div>
 </footer>
+<script src="data.js"></script>
+<script src="assets/analytics.js"></script>
+<script>
+(function () {
+  var D = window.WESTU_DATA;
+  var A = window.WESTU_ANALYTICS;
+  var list = document.getElementById("coverage-gaps");
+  if (!D || !A || !list) return;
+  var coverage = A.buildCoverage(D.reports || []);
+  var gaps = A.coverageGaps(coverage);
+  var items = [];
+  if (coverage.first) {
+    items.push("<li>The first published report week starts " + A.formatLong(coverage.first) + ".</li>");
+  }
+  gaps.forEach(function (gap) {
+    items.push("<li>No published reports from " + A.formatRange(gap.start, gap.end) + ".</li>");
+  });
+  if (coverage.last) {
+    items.push("<li>The latest published report ends " + A.formatLong(coverage.last) + ".</li>");
+  }
+  if (items.length) list.innerHTML = items.join("");
+})();
+</script>
 </body>
 </html>

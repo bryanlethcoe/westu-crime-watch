@@ -69,10 +69,23 @@
   }
   .disclaimer .wrap { display: flex; gap: 8px; align-items: baseline; }
   main { padding: 20px 0 60px; }
-  .stats {
+  .stats, .cards {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 12px; margin: 18px 0;
   }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .card .n { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .card .subn { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .card .delta { margin: 6px 0 0; font-size: 14px; }
+  .coverage-list { margin: 8px 0 0; padding-left: 1.2em; }
+  .coverage-list li { margin: 4px 0; }
+  svg.chart .bar.incomplete { fill: #8aa0b5; }
+  svg.chart .gapmark { fill: #c5ced6; }
   .stat {
     background: var(--card); border: 1px solid var(--line); border-radius: 8px;
     padding: 12px 16px;
@@ -313,6 +326,12 @@
 </div>
 <main class="wrap">
   <div class="stats" id="stats"></div>
+  <div class="cards" id="yoy-cards"></div>
+  <div class="panel" id="coverage-panel">
+    <h2>Coverage notes</h2>
+    <p class="chart-note" id="coverage-note">Counts use alleged offenses from published weekly reports. Days without a report are coverage gaps, not quiet periods.</p>
+    <ul class="coverage-list" id="coverage-gaps"></ul>
+  </div>
 
   <div class="panel panel-filter">
     <h2>Filter</h2>
@@ -420,6 +439,7 @@
 <script src="assets/vendor/leaflet/leaflet.js"></script>
 <script src="assets/vendor/leaflet-heat/leaflet-heat.js"></script>
 <script src="data.js"></script>
+<script src="assets/analytics.js"></script>
 <script>
 (function () {
   "use strict";
@@ -445,6 +465,9 @@
   var HEAT_GRADIENT = { 0.3: "#d5e4f0", 0.5: "#5d8ab4", 0.7: "#1f4e79", 0.85: "#b8612a", 1: "#7a261c" };
   var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null };
   var incidents = D.incidents.map(fields);
+  var A = window.WESTU_ANALYTICS || {};
+  var reportRows = Array.isArray(D.reports) ? D.reports : [];
+  var coverage = A.buildCoverage ? A.buildCoverage(reportRows) : { spans: [], covered: {}, first: "", last: "" };
   var blockList = Array.isArray(D.blocks) ? D.blocks : [];
   var blockAt = Array.isArray(D.blockAt) ? D.blockAt : [];
   incidents.forEach(function (rec, i) {
@@ -571,7 +594,8 @@
     if (period === "month") grain = "Calendar months by incident date. Empty months stay on the axis.";
     else if (period === "quarter") grain = "Calendar quarters by incident date. Empty quarters stay on the axis.";
     else if (period === "year") grain = "Calendar years by incident date. Empty years stay on the axis.";
-    return grain + " Counts follow the filters above.";
+    var gap = " Hatched bars include days with no published weekly report; a zero there is not a quiet period.";
+    return grain + " Counts follow the filters above." + (period === "week" ? "" : gap);
   }
 
   function monthShort(index) {
@@ -608,13 +632,14 @@
     return showYear ? month + " " + year : month;
   }
 
-  function tooltipText(key, period, n) {
+  function tooltipText(key, period, n, incomplete) {
     var noun = n === 1 ? "incident" : "incidents";
     var label = key;
     if (period === "week") label = "Week of " + fullDate(key);
     else if (period === "month") label = fullMonth(key);
     else if (period === "quarter") label = "Q" + key.charAt(6) + " " + key.slice(0, 4);
-    return label + ": " + n + " " + noun;
+    var extra = incomplete ? " (coverage incomplete)" : "";
+    return label + ": " + n + " " + noun + extra;
   }
 
   function chooseTicks(count, plotW, minGap) {
@@ -920,6 +945,8 @@
     document.getElementById("count").textContent =
       "(" + rows.length.toLocaleString() + " of " + incidents.length.toLocaleString() + " incidents)";
     renderStats(rows);
+    renderYoyCards();
+    renderCoverageNotes();
     renderTrend(rows);
     renderMap(rows);
     renderCatList(rows);
@@ -938,6 +965,65 @@
   }
   function stat(n, label) {
     return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + label + "</div></div>";
+  }
+
+  function renderYoyCards() {
+    var host = document.getElementById("yoy-cards");
+    if (!host || !A.latestReport) { if (host) host.innerHTML = ""; return; }
+    var latest = A.latestReport(reportRows);
+    var latestCount = 0;
+    if (latest) {
+      incidents.forEach(function (r) { if (r.report === latest.id) latestCount++; });
+    }
+    var windows = A.yoyWindows({ reports: reportRows, meta: D.meta, year: state.year });
+    var html = "";
+    if (latest) {
+      html += '<div class="card"><h2>Latest weekly report</h2><div class="n">' +
+        latestCount.toLocaleString() + '</div><p class="subn">Reported incidents from ' +
+        esc(A.formatRange(latest.start, latest.end)) +
+        ". Anchored to the latest published report, not today's date.</p></div>";
+    }
+    if (windows) {
+      var cur = A.countInRange(incidents, windows.currentStart, windows.currentEnd);
+      var prev = A.countInRange(incidents, windows.prevStart, windows.prevEnd);
+      var gap = A.periodHasGap(coverage, windows.currentStart, windows.currentEnd) ||
+        A.periodHasGap(coverage, windows.prevStart, windows.prevEnd);
+      var change = A.changeText(cur, prev, gap);
+      html += '<div class="card"><h2>Year over year</h2><div class="n">' +
+        cur.toLocaleString() + '</div><p class="subn">' + windows.year + " through " +
+        esc(A.formatLong(windows.currentEnd)) + " versus " +
+        esc(A.formatRange(windows.prevStart, windows.prevEnd)) +
+        " (" + prev.toLocaleString() + " reported incidents).</p><p class=\"delta\">Change: " +
+        esc(change.text) + (gap ? ". Percentage hidden because a compared period has a coverage gap." :
+          (prev === 0 ? ". Percentage hidden because the earlier count is zero." : ".")) +
+        (windows.leapNote ? " February 29 is kept on the leap-year side; the other year uses February 28 when the window ends that day." : "") +
+        "</p></div>";
+    }
+    host.innerHTML = html;
+  }
+
+  function renderCoverageNotes() {
+    var list = document.getElementById("coverage-gaps");
+    var note = document.getElementById("coverage-note");
+    if (!list || !A.coverageGaps) return;
+    var gaps = A.coverageGaps(coverage);
+    var first = coverage.first || D.meta.first_week || "";
+    var last = coverage.last || D.meta.last_week_end || "";
+    note.textContent = "Published reports run from " + (first ? A.formatLong(first) : "?") +
+      " through " + (last ? A.formatLong(last) : "?") +
+      ". Days without a report are coverage gaps, not quiet periods. Charts that fill empty months with zeros mark those incomplete periods.";
+    var items = [];
+    if (first && first > first.slice(0, 4) + "-01-01") {
+      items.push("<li>" + first.slice(0, 4) + " starts on " + esc(A.formatLong(first)) +
+        "; earlier days that year have no published report in this archive.</li>");
+    }
+    gaps.forEach(function (gap) {
+      items.push("<li>No published reports from " + esc(A.formatRange(gap.start, gap.end)) + ".</li>");
+    });
+    if (last && last < last.slice(0, 4) + "-12-31") {
+      items.push("<li>" + last.slice(0, 4) + " is covered through " + esc(A.formatLong(last)) + ".</li>");
+    }
+    list.innerHTML = items.join("") || "<li>No internal coverage gaps were found in the published report weeks.</li>";
   }
 
   function chartPixelWidth() {
@@ -998,15 +1084,19 @@
     parts.push('<text class="axis" x="4" y="' + (padT + 4) + '">' + max + "</text>");
     for (i = 0; i < buckets.length; i++) {
       var n = buckets[i].n;
-      var h = n === 0 ? 0 : Math.max(2, (n / max) * plotH);
+      var cov = A.bucketCoverage ? A.bucketCoverage(coverage, buckets[i].key, period, coverage.first, coverage.last) : { incomplete: false };
+      var incomplete = period !== "week" && cov.incomplete;
+      var h = n === 0 ? 0 : Math.max(2, (n / Math.max(max, 1)) * plotH);
       var bw = slot < 3 ? Math.max(0.6, slot * 0.8) : Math.min(72, slot * 0.7);
       var x = padL + i * slot + (slot - bw) / 2;
-      var tip = tooltipText(buckets[i].key, period, n);
+      var tip = tooltipText(buckets[i].key, period, n, incomplete);
       parts.push('<g><title>' + esc(tip) + "</title>");
       parts.push('<rect class="hit" x="' + (padL + i * slot).toFixed(1) + '" y="' + padT + '" width="' + Math.max(slot, 0.5).toFixed(1) + '" height="' + plotH + '"></rect>');
       if (h > 0) {
         var rx = bw >= 8 ? 2 : 0;
-        parts.push('<rect class="bar" x="' + x.toFixed(1) + '" y="' + (baseY - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + rx + '"></rect>');
+        parts.push('<rect class="bar' + (incomplete ? " incomplete" : "") + '" x="' + x.toFixed(1) + '" y="' + (baseY - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + rx + '"></rect>');
+      } else if (incomplete) {
+        parts.push('<rect class="gapmark" x="' + x.toFixed(1) + '" y="' + (baseY - 4).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="4"></rect>');
       }
       parts.push("</g>");
     }
