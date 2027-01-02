@@ -243,6 +243,8 @@
   th[data-sort] { cursor: pointer; }
   td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   tr.incident:hover { background: var(--accent-soft); cursor: pointer; }
+  tr.place-row { cursor: pointer; }
+  tr.place-row:hover { background: var(--accent-soft); }
   td.date { white-space: nowrap; color: var(--muted); }
   td.case { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--muted); white-space: nowrap; }
   td.offense { font-weight: 600; }
@@ -390,6 +392,28 @@
   </div>
   </div>
 
+  <div class="panel" id="places-panel">
+    <div class="charthead">
+      <h2 id="places-title">Reported incidents by block</h2>
+      <div class="periods" role="group" aria-label="Block or street view">
+        <button type="button" data-place-view="block" aria-pressed="true">Blocks</button>
+        <button type="button" data-place-view="street" aria-pressed="false">Streets</button>
+      </div>
+    </div>
+    <p class="chart-note" id="places-note">Counts use mapped block locations from the current filters. Station walk-in reports stay excluded.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>Location</th>
+          <th class="num">Reported incidents</th>
+          <th class="num">Share of mapped</th>
+          <th>Most common categories</th>
+        </tr></thead>
+        <tbody id="places-body"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="panel">
     <h2>Incidents by category <span class="hint">(click to add or remove)</span></h2>
     <div class="catlist" id="catlist"></div>
@@ -499,7 +523,7 @@
   }
   var PERIODS = ["week", "month", "quarter", "year"];
   var HEAT_GRADIENT = { 0.3: "#d5e4f0", 0.5: "#5d8ab4", 0.7: "#1f4e79", 0.85: "#b8612a", 1: "#7a261c" };
-  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null, yoyFull: false, yoyCat: "", yoyYearA: "", yoyYearB: "" };
+  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null, street: null, placeView: "block", yoyFull: false, yoyCat: "", yoyYearA: "", yoyYearB: "" };
   var incidents = D.incidents.map(fields);
   var A = window.WESTU_ANALYTICS || {};
   var reportRows = Array.isArray(D.reports) ? D.reports : [];
@@ -849,6 +873,7 @@
   document.getElementById("reset").addEventListener("click", function () {
     state.q = ""; state.year = ""; state.cats.clear(); state.page = 0; state.dir = "desc";
     state.block = null;
+    state.street = null;
     state.pageSize = defaultPageSize();
     qEl.value = ""; yearEl.value = ""; sortEl.value = "desc";
     render();
@@ -871,10 +896,34 @@
     state.yoyYearB = this.value;
     renderYoyCategory();
   });
+  document.querySelectorAll("[data-place-view]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.placeView = btn.getAttribute("data-place-view");
+      renderPlaces(filtered());
+    });
+  });
+  document.getElementById("places-panel").addEventListener("click", function (e) {
+    var blockBtn = e.target.closest("[data-block]");
+    if (blockBtn && blockBtn.getAttribute("data-block") != null && e.target.closest("#places-body")) {
+      state.block = +blockBtn.getAttribute("data-block");
+      state.street = null;
+      state.page = 0;
+      render();
+      return;
+    }
+    var streetBtn = e.target.closest("[data-street]");
+    if (streetBtn && e.target.closest("#places-body")) {
+      state.street = streetBtn.getAttribute("data-street");
+      state.block = null;
+      state.page = 0;
+      render();
+    }
+  });
   document.getElementById("map-panel").addEventListener("click", function (e) {
     var clear = e.target.closest("#clear-block");
     if (clear) {
       state.block = null;
+      state.street = null;
       state.page = 0;
       render();
       return;
@@ -925,6 +974,7 @@
       if (yr && !(r.date && r.date.slice(0, 4) === yr)) return false;
       if (!incidentMatchesCategories(r.categories, selected)) return false;
       if (state.block != null && r.block !== state.block) return false;
+      if (state.street && !incidentOnStreet(r, state.street)) return false;
       if (q) {
         var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -1003,6 +1053,7 @@
     renderCoverageNotes();
     renderTrend(rows);
     renderMap(rows);
+    renderPlaces(rows);
     renderCatList(rows);
     renderYoyCategory(rows);
     renderTable(rows);
@@ -1248,6 +1299,10 @@
       focus.hidden = false;
       focus.innerHTML = "Block filter: <strong>" + esc(blockList[state.block][0]) +
         '</strong>. <button type="button" class="linklike" id="clear-block">Clear block</button>';
+    } else if (state.street) {
+      focus.hidden = false;
+      focus.innerHTML = "Street filter: <strong>" + esc(state.street) +
+        '</strong>. <button type="button" class="linklike" id="clear-block">Clear street</button>';
     } else {
       focus.hidden = true;
       focus.textContent = "";
@@ -1315,6 +1370,7 @@
     return incidents.filter(function (r) {
       if (!incidentMatchesCategories(r.categories, selected)) return false;
       if (state.block != null && r.block !== state.block) return false;
+      if (state.street && !incidentOnStreet(r, state.street)) return false;
       if (q) {
         var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -1456,6 +1512,87 @@
     svg.innerHTML = parts.join("");
     var catName = catIndex == null ? "All reported incidents" : D.categories[catIndex];
     note.textContent = catName + " by month: " + yearA + " in blue, " + yearB + " in brown. Hatched or gray bars include days with no published report. February 29 is included in leap-year February counts.";
+  }
+
+  function blockLabel(index) {
+    return blockList[index] ? blockList[index][0] : "";
+  }
+
+  function isIntersectionLabel(label) {
+    return /^intersection of /i.test(label || "");
+  }
+
+  function streetFromLabel(label) {
+    if (!label || isIntersectionLabel(label)) return "";
+    var marker = " block of ";
+    var at = label.indexOf(marker);
+    return at === -1 ? label : label.slice(at + marker.length);
+  }
+
+  function incidentOnStreet(row, street) {
+    if (row.block == null) return false;
+    var label = blockLabel(row.block);
+    if (isIntersectionLabel(street)) return label === street;
+    return streetFromLabel(label) === street;
+  }
+
+  function topCategories(rows, limit) {
+    var counts = {};
+    rows.forEach(function (r) {
+      r.categories.forEach(function (ci) { counts[ci] = (counts[ci] || 0) + 1; });
+    });
+    return Object.keys(counts).map(function (k) { return [D.categories[+k], counts[k]]; })
+      .sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); })
+      .slice(0, limit || 3)
+      .map(function (pair) { return pair[0] + " (" + pair[1] + ")"; })
+      .join(", ");
+  }
+
+  function renderPlaces(rows) {
+    var view = state.placeView === "street" ? "street" : "block";
+    var buttons = document.querySelectorAll("[data-place-view]");
+    var b;
+    for (b = 0; b < buttons.length; b++) {
+      buttons[b].setAttribute("aria-pressed", buttons[b].getAttribute("data-place-view") === view ? "true" : "false");
+    }
+    document.getElementById("places-title").textContent = view === "street"
+      ? "Reported incidents by street"
+      : "Reported incidents by block";
+    var mappedRows = rows.filter(function (r) { return r.block != null; });
+    var mapped = mappedRows.length;
+    var unmapped = rows.length - mapped;
+    var note = document.getElementById("places-note");
+    note.textContent = "Showing " + mapped.toLocaleString() + " mapped reported incidents from the current filters. " +
+      unmapped.toLocaleString() + " filtered incidents have no mapped block, including station walk-in reports. " +
+      (view === "street"
+        ? "Street totals add block counts on that street. Intersections are listed separately so a report is not counted on two streets. Long or busy streets naturally have more reports."
+        : "Click a block to reuse the map block filter.");
+    var groups = {};
+    mappedRows.forEach(function (r) {
+      var label = blockLabel(r.block);
+      var key = view === "street"
+        ? (isIntersectionLabel(label) ? label : streetFromLabel(label))
+        : String(r.block);
+      if (!key) return;
+      if (!groups[key]) groups[key] = { key: key, label: view === "street" ? key : label, rows: [], block: view === "block" ? r.block : null };
+      groups[key].rows.push(r);
+    });
+    var items = Object.keys(groups).map(function (k) { return groups[k]; })
+      .sort(function (a, b) { return b.rows.length - a.rows.length || (a.label < b.label ? -1 : 1); });
+    var body = document.getElementById("places-body");
+    if (!items.length) {
+      body.innerHTML = '<tr><td colspan="4" class="empty">No mapped incidents match the current filters.</td></tr>';
+      return;
+    }
+    body.innerHTML = items.map(function (item) {
+      var share = mapped ? ((item.rows.length / mapped) * 100).toFixed(1) + "%" : "—";
+      var action = view === "block"
+        ? ' data-block="' + item.block + '"'
+        : ' data-street="' + esc(item.label) + '"';
+      return '<tr class="place-row"' + action + '><td><button type="button" class="linklike place-btn"' + action + ">" +
+        esc(item.label) + "</button></td><td class=\"num\">" + item.rows.length.toLocaleString() +
+        '</td><td class="num">' + share + "</td><td>" + esc(topCategories(item.rows, 3) || "—") + "</td></tr>";
+    }).join("");
   }
 
   function renderCatList(rows) {

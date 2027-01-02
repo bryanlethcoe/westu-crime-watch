@@ -200,6 +200,8 @@ class PublishedMapTest(unittest.TestCase):
         self.assertIn("tile.openstreetmap.org", self.html)
         self.assertIn("state.block = null", self.html)
         self.assertIn("renderMap(rows)", self.html)
+        self.assertIn("Reported incidents by block", self.html)
+        self.assertIn('data-place-view="street"', self.html)
 
     def test_archive_extracts_blocks_and_walkins(self):
         incidents = self.data["incidents"]
