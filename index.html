@@ -71,7 +71,7 @@
   .disclaimer .wrap { display: flex; gap: 8px; align-items: baseline; }
   main { padding: 20px 0 60px; }
   .stats, .cards {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 12px; margin: 18px 0;
   }
   .cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -1192,7 +1192,7 @@
       stat(rows.length.toLocaleString(), "incidents match") +
       stat(Object.keys(weeks).length.toLocaleString(), "reporting weeks") +
       stat(withCase.toLocaleString(), "with case numbers") +
-      stat((D.meta.first_week || "?") + " &rarr; " + (D.meta.last_week || "?"), "date range");
+      stat((D.meta.first_week || "?") + " to " + (D.meta.last_week_end || D.meta.last_week || "?"), "date range");
   }
   function stat(n, label) {
     return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + label + "</div></div>";
