@@ -193,6 +193,40 @@
       </table>
     </div>
   </div>
+
+  <div class="panel" id="season-panel">
+    <h2>Seasonal patterns</h2>
+    <p class="chart-note" id="season-note">Average daily reported incidents by calendar month and season. This is a description of published reports, not a forecast.</p>
+    <div class="controls" style="margin-bottom:10px">
+      <select id="season-year" aria-label="Seasonal year range">
+        <option value="2024+" >2024 onward</option>
+        <option value="">All years</option>
+      </select>
+      <select id="season-cat" aria-label="Seasonal category"></select>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>Month</th>
+          <th class="num">Reported incidents</th>
+          <th class="num">Covered days</th>
+          <th class="num">Average per covered day</th>
+        </tr></thead>
+        <tbody id="season-month-body"></tbody>
+      </table>
+    </div>
+    <div class="table-scroll" style="margin-top:12px">
+      <table>
+        <thead><tr>
+          <th>Season</th>
+          <th class="num">Reported incidents</th>
+          <th class="num">Covered days</th>
+          <th class="num">Average per covered day</th>
+        </tr></thead>
+        <tbody id="season-body"></tbody>
+      </table>
+    </div>
+  </div>
 </main>
 <footer>
   <div class="wrap">
@@ -227,8 +261,10 @@
     };
   }
   var incidents = D.incidents.map(fields);
+  var coverage = A.buildCoverage(D.reports || []);
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  var state = { q: "", year: "", cat: "", multiPeriod: "quarter", multiScale: "shared", multiAll: false };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var state = { q: "", year: "", cat: "", multiPeriod: "quarter", multiScale: "shared", multiAll: false, seasonYear: "2024+", seasonCat: "" };
   var qEl = document.getElementById("q");
   var yearEl = document.getElementById("year");
   var catEl = document.getElementById("category");
@@ -243,6 +279,11 @@
   catEl.innerHTML = '<option value="">All categories</option>' + D.categories.map(function (name, i) {
     return '<option value="' + i + '">' + name.replace(/[&<>]/g, "") + "</option>";
   }).join("");
+  var seasonYearEl = document.getElementById("season-year");
+  Object.keys(years).sort().forEach(function (y) {
+    seasonYearEl.innerHTML += '<option value="' + y + '">' + y + "</option>";
+  });
+  document.getElementById("season-cat").innerHTML = catEl.innerHTML;
 
   function filtered() {
     var q = state.q, yr = state.year, cat = state.cat === "" ? null : +state.cat;
@@ -423,6 +464,71 @@
     renderTime(rows);
     renderMultiples(rows);
     renderOffenses(rows);
+    renderSeasons();
+  }
+
+  function seasonRows() {
+    var cat = state.seasonCat === "" ? null : +state.seasonCat;
+    return incidents.filter(function (r) {
+      if (state.seasonYear === "2024+" && !(r.date && r.date >= "2024-01-01")) return false;
+      if (state.seasonYear && state.seasonYear !== "2024+" && !(r.date && r.date.slice(0, 4) === state.seasonYear)) return false;
+      if (cat != null && r.categories.indexOf(cat) === -1) return false;
+      return true;
+    });
+  }
+
+  function coveredDaysInMonth(year, month) {
+    var start = year + "-" + A.pad2(month) + "-01";
+    var end = A.monthEnd(year + "-" + A.pad2(month));
+    if (coverage.first && start < coverage.first) start = coverage.first;
+    if (coverage.last && end > coverage.last) end = coverage.last;
+    if (start > end) return 0;
+    return A.coveredCount(coverage, start, end);
+  }
+
+  function renderSeasons() {
+    var rows = seasonRows();
+    var monthInc = [0,0,0,0,0,0,0,0,0,0,0,0];
+    var monthDays = [0,0,0,0,0,0,0,0,0,0,0,0];
+    var yearStart = 2021;
+    var yearEnd = +(coverage.last || "2026").slice(0, 4);
+    var y, m;
+    if (state.seasonYear === "2024+") yearStart = 2024;
+    else if (state.seasonYear) { yearStart = +state.seasonYear; yearEnd = +state.seasonYear; }
+    rows.forEach(function (r) {
+      if (!r.date || !coverage.covered[r.date]) return;
+      monthInc[+r.date.slice(5, 7) - 1]++;
+    });
+    for (y = yearStart; y <= yearEnd; y++) {
+      for (m = 1; m <= 12; m++) monthDays[m - 1] += coveredDaysInMonth(y, m);
+    }
+    var monthBody = [];
+    for (m = 0; m < 12; m++) {
+      if (!monthDays[m]) continue;
+      monthBody.push("<tr><td>" + MONTHS[m] + '</td><td class="num">' + monthInc[m].toLocaleString() +
+        '</td><td class="num">' + monthDays[m].toLocaleString() +
+        '</td><td class="num">' + (monthInc[m] / monthDays[m]).toFixed(2) + "</td></tr>");
+    }
+    document.getElementById("season-month-body").innerHTML = monthBody.join("") ||
+      '<tr><td colspan="4">No covered days in this selection.</td></tr>';
+    var seasons = [
+      ["Winter (Dec–Feb)", [11, 0, 1]],
+      ["Spring (Mar–May)", [2, 3, 4]],
+      ["Summer (Jun–Aug)", [5, 6, 7]],
+      ["Fall (Sep–Nov)", [8, 9, 10]]
+    ];
+    document.getElementById("season-body").innerHTML = seasons.map(function (season) {
+      var inc = 0, days = 0;
+      season[1].forEach(function (idx) { inc += monthInc[idx]; days += monthDays[idx]; });
+      if (!days) return "";
+      return "<tr><td>" + season[0] + '</td><td class="num">' + inc.toLocaleString() +
+        '</td><td class="num">' + days.toLocaleString() +
+        '</td><td class="num">' + (inc / days).toFixed(2) + "</td></tr>";
+    }).join("");
+    document.getElementById("season-note").textContent =
+      "Average daily reported incidents for " +
+      (state.seasonYear === "2024+" ? "2024 onward" : (state.seasonYear || "all years")) +
+      ". Each average divides reported incidents by covered days only. Months or seasons with no published reports are left out rather than counted as zero. This describes the archive; it is not a forecast. Coverage gaps remain excluded from the day counts.";
   }
 
   function renderOffenses(rows) {
@@ -474,6 +580,14 @@
   document.getElementById("multi-all").addEventListener("change", function () {
     state.multiAll = this.checked;
     render();
+  });
+  document.getElementById("season-year").addEventListener("change", function () {
+    state.seasonYear = this.value;
+    renderSeasons();
+  });
+  document.getElementById("season-cat").addEventListener("change", function () {
+    state.seasonCat = this.value;
+    renderSeasons();
   });
   document.getElementById("multiples").addEventListener("click", function (e) {
     var btn = e.target.closest("[data-cat]");

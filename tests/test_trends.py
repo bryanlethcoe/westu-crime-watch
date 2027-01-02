@@ -20,6 +20,8 @@ class TrendsPageTest(unittest.TestCase):
         self.assertIn("Category trend small multiples", html)
         self.assertIn("reported incidents", html)
         self.assertIn("Most frequent specific offenses", html)
+        self.assertIn("Seasonal patterns", html)
+        self.assertIn("not a forecast", html)
 
     def test_homepage_links_trends_at_top_and_bottom(self) -> None:
         html = (ROOT / "index.html").read_text(encoding="utf-8")
