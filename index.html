@@ -390,6 +390,7 @@
     <h2 id="map-title">Incident locations</h2>
     <p class="chart-note" id="map-note">Block locations follow the filters above.</p>
     <p class="chart-note" id="map-focus" hidden></p>
+    <p class="chart-note" id="offense-focus" hidden></p>
     <div id="map" class="map-frame" role="region" aria-labelledby="map-title"></div>
     <div class="map-legend" aria-hidden="true"><span>Fewer</span><span class="ramp"></span><span>More</span></div>
     <p class="chart-note">Locations are approximate block midpoints from West U PD weekly reports. Hover a block for its count.</p>
@@ -528,7 +529,7 @@
   }
   var PERIODS = ["week", "month", "quarter", "year"];
   var HEAT_GRADIENT = { 0.3: "#d5e4f0", 0.5: "#5d8ab4", 0.7: "#1f4e79", 0.85: "#b8612a", 1: "#7a261c" };
-  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null, street: null, placeView: "block", yoyFull: false, yoyCat: "", yoyYearA: "", yoyYearB: "" };
+  var state = { q: "", year: "", cats: new Set(), dir: "desc", page: 0, pageSize: defaultPageSize(), period: "week", block: null, street: null, offense: "", placeView: "block", yoyFull: false, yoyCat: "", yoyYearA: "", yoyYearB: "" };
   var incidents = D.incidents.map(fields);
   var A = window.WESTU_ANALYTICS || {};
   var reportRows = Array.isArray(D.reports) ? D.reports : [];
@@ -879,6 +880,7 @@
     state.q = ""; state.year = ""; state.cats.clear(); state.page = 0; state.dir = "desc";
     state.block = null;
     state.street = null;
+    state.offense = "";
     state.pageSize = defaultPageSize();
     qEl.value = ""; yearEl.value = ""; sortEl.value = "desc";
     render();
@@ -933,6 +935,13 @@
       render();
       return;
     }
+    var clearOffense = e.target.closest("#clear-offense");
+    if (clearOffense) {
+      state.offense = "";
+      state.page = 0;
+      render();
+      return;
+    }
     var focus = e.target.closest(".map-focus-btn");
     if (!focus) return;
     state.block = +focus.getAttribute("data-block");
@@ -980,6 +989,7 @@
       if (!incidentMatchesCategories(r.categories, selected)) return false;
       if (state.block != null && r.block !== state.block) return false;
       if (state.street && !incidentOnStreet(r, state.street)) return false;
+      if (state.offense && A.offenseGroupKey(D.offenses[r.offense] || "") !== state.offense) return false;
       if (q) {
         var hay = (D.offenses[r.offense] + " " + D.summaries[r.summary] + " " + r.caseNo).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -1058,6 +1068,17 @@
     renderCoverageNotes();
     renderTrend(rows);
     renderMap(rows);
+    var offenseFocus = document.getElementById("offense-focus");
+    if (offenseFocus) {
+      if (state.offense) {
+        offenseFocus.hidden = false;
+        offenseFocus.innerHTML = "Offense wording filter: <strong>" + esc(state.offense) +
+          '</strong>. <button type="button" class="linklike" id="clear-offense">Clear offense</button>';
+      } else {
+        offenseFocus.hidden = true;
+        offenseFocus.textContent = "";
+      }
+    }
     renderPlaces(rows);
     renderCatList(rows);
     renderYoyCategory(rows);
@@ -1676,6 +1697,10 @@
   });
 
   document.getElementById("generated").textContent = (D.meta.generated || "").replace("T", " ");
+  try {
+    var offenseParam = new URLSearchParams(window.location.search).get("offense");
+    if (offenseParam) state.offense = offenseParam.toLowerCase();
+  } catch (err) {}
   renderCategorySelect();
   render();
 })();

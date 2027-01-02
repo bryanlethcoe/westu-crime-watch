@@ -179,6 +179,20 @@
     </div>
     <div class="multiples" id="multiples"></div>
   </div>
+
+  <div class="panel" id="offense-panel">
+    <h2>Most frequent specific offenses</h2>
+    <p class="chart-note" id="offense-note">Ranked by the original offense wording in the current filters. Spelling and capitalization variants are grouped; incident details keep the posted wording.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>Offense wording</th>
+          <th class="num">Reported incidents</th>
+        </tr></thead>
+        <tbody id="offense-body"></tbody>
+      </table>
+    </div>
+  </div>
 </main>
 <footer>
   <div class="wrap">
@@ -408,6 +422,33 @@
     var rows = filtered();
     renderTime(rows);
     renderMultiples(rows);
+    renderOffenses(rows);
+  }
+
+  function renderOffenses(rows) {
+    var groups = {};
+    rows.forEach(function (r) {
+      var raw = D.offenses[r.offense] || "";
+      var key = A.offenseGroupKey(raw) || "(blank)";
+      if (!groups[key]) groups[key] = { key: key, n: 0, labels: {} };
+      groups[key].n++;
+      var label = raw || "(blank)";
+      groups[key].labels[label] = (groups[key].labels[label] || 0) + 1;
+    });
+    var items = Object.keys(groups).map(function (key) {
+      var g = groups[key];
+      var label = Object.keys(g.labels).sort(function (a, b) {
+        return g.labels[b] - g.labels[a] || (a < b ? -1 : 1);
+      })[0];
+      return { key: key, label: label, n: g.n };
+    }).sort(function (a, b) { return b.n - a.n || (a.label < b.label ? -1 : 1); });
+    document.getElementById("offense-note").textContent =
+      "Showing " + items.length.toLocaleString() + " offense wordings from " +
+      rows.length.toLocaleString() + " filtered reported incidents. Ranking uses the original posted wording inside the selected categories. Spelling and capitalization variants are grouped. Coverage gaps still apply.";
+    document.getElementById("offense-body").innerHTML = items.slice(0, 40).map(function (item) {
+      return '<tr><td><a href="index.html?offense=' + encodeURIComponent(item.key) + '">' +
+        item.label.replace(/[&<>]/g, "") + "</a></td><td class=\"num\">" + item.n.toLocaleString() + "</td></tr>";
+    }).join("") || '<tr><td colspan="2">No reported incidents match the current filters.</td></tr>';
   }
 
   qEl.addEventListener("input", function () { state.q = qEl.value.trim().toLowerCase(); render(); });
